@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import {
   CheckCircle2,
+  Copy,
   KeyRound,
   Loader2,
   Shield,
@@ -19,8 +20,16 @@ interface AdminAccountModalProps {
 }
 
 export const AdminAccountModal: React.FC<AdminAccountModalProps> = ({ open, onClose }) => {
-  const { user, isSuperAdmin, fetchUsers, createUser, updateUser, deleteUser, changePassword } =
-    useAuth();
+  const {
+    user,
+    isSuperAdmin,
+    fetchUsers,
+    createUser,
+    updateUser,
+    deleteUser,
+    changePassword,
+    exportEncryptedUsersSnippet,
+  } = useAuth();
 
   const [users, setUsers] = useState<AuthUser[]>([]);
   const [loading, setLoading] = useState(false);
@@ -290,7 +299,9 @@ export const AdminAccountModal: React.FC<AdminAccountModalProps> = ({ open, onCl
                 <UserPlus className="w-4 h-4 text-[#E66F33]" />
                 <span>新增授权下载账号</span>
               </div>
-              <span className="text-[11px] text-slate-500">密码经服务端加盐哈希存储，不落明文</span>
+              <span className="text-[11px] text-slate-500">
+                密码经 PBKDF2-SHA256 加盐加密存储，不落明文
+              </span>
             </div>
             <div className="grid grid-cols-12 gap-2.5">
               <div className="col-span-3">
@@ -511,12 +522,31 @@ export const AdminAccountModal: React.FC<AdminAccountModalProps> = ({ open, onCl
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-3 bg-[#F7F9FE] border-t border-[#E2E8F6] flex items-center justify-between text-[11px] text-slate-500 shrink-0">
-          <span>所有新增、停用或改密操作实时生效</span>
+        <div className="px-6 py-3 bg-[#F7F9FE] border-t border-[#E2E8F6] flex items-center justify-between gap-3 text-[11px] text-slate-500 shrink-0">
+          <div className="flex items-center gap-2 min-w-0">
+            <button
+              type="button"
+              onClick={async () => {
+                try {
+                  await navigator.clipboard.writeText(exportEncryptedUsersSnippet());
+                  setSuccessMsg(
+                    '已复制加密账号配置，可直接更新至项目 src/data/authorizedUsers.ts 并推送到 GitHub / Vercel 同步全员。'
+                  );
+                } catch {
+                  setErrorMsg('剪贴板复制失败，请检查浏览器权限。');
+                }
+              }}
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-[#C9D8FC] bg-white hover:bg-[#EEF3FE] text-[#3559E0] font-semibold cursor-pointer shrink-0"
+            >
+              <Copy className="w-3 h-3" />
+              <span>复制加密配置（同步 GitHub）</span>
+            </button>
+            <span className="truncate">本机实时生效，复制配置推送后全员生效</span>
+          </div>
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-1.5 rounded-lg bg-[#262E5C] hover:bg-[#1B2246] text-white text-xs font-semibold cursor-pointer"
+            className="px-4 py-1.5 rounded-lg bg-[#262E5C] hover:bg-[#1B2246] text-white text-xs font-semibold cursor-pointer shrink-0"
           >
             完成
           </button>
