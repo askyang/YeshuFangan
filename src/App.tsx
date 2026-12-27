@@ -11,6 +11,7 @@ import {
   ChevronRight,
   ClipboardList,
   Download,
+  GraduationCap,
   Grid,
   LogOut,
   Maximize2,
@@ -43,7 +44,7 @@ function AppWorkspace() {
   const [edition, setEditionState] = useState<DeckEdition>(() => {
     try {
       const saved = localStorage.getItem(EDITION_STORAGE_KEY);
-      if (saved === 'xiongan' || saved === 'chongqing') return saved;
+      if (saved === 'xiongan' || saved === 'chongqing' || saved === 'university') return saved;
     } catch {
       // Ignore storage errors
     }
@@ -97,14 +98,22 @@ function AppWorkspace() {
     return {
       xiongan: readMap(`${NOTES_STORAGE_KEY}_xiongan`),
       chongqing: readMap(NOTES_STORAGE_KEY),
+      university: readMap(`${NOTES_STORAGE_KEY}_university`),
     };
   });
 
   const customNotes = customNotesByEdition[edition];
 
   const stageRef = useRef<HTMLDivElement>(null);
-  const currentSlide = slides[currentIndex] ?? slides[0];
   const totalSlides = slides.length;
+  const safeIndex = Math.min(currentIndex, Math.max(0, totalSlides - 1));
+  const currentSlide = slides[safeIndex] ?? slides[0];
+
+  useEffect(() => {
+    if (currentIndex >= totalSlides) {
+      setCurrentIndex(Math.max(0, totalSlides - 1));
+    }
+  }, [currentIndex, totalSlides]);
 
   const goPrev = useCallback(() => {
     setCurrentIndex((prev) => Math.max(0, prev - 1));
@@ -342,6 +351,19 @@ function AppWorkspace() {
                   <Archive className="w-3 h-3" />
                   <span>重庆专版 V3.1</span>
                 </button>
+                <button
+                  type="button"
+                  onClick={() => setEdition('university')}
+                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded text-[11px] font-bold transition-colors cursor-pointer ${
+                    edition === 'university'
+                      ? 'bg-[#6D5CE7] text-white shadow-2xs'
+                      : 'text-slate-600 hover:text-[#5B48D9]'
+                  }`}
+                  title="雄安高校版 V1.0：面向首批4所疏解高校雄安校区（北交大/北科大/北林大/中国地大）产教融合合作方案"
+                >
+                  <GraduationCap className="w-3.5 h-3.5" />
+                  <span>雄安高校版 V1.0</span>
+                </button>
               </div>
             </div>
 
@@ -451,7 +473,7 @@ function AppWorkspace() {
                           active ? 'text-[#E66F33]' : 'text-[#3559E0]/75'
                         }`}
                       >
-                        {String(s.id).padStart(2, '0')}
+                        {String(s.displayNumber ?? s.id).padStart(2, '0')}
                       </span>
                       <div className="min-w-0 flex-1">
                         <div className="text-xs font-semibold truncate">{s.shortTitle}</div>
@@ -494,7 +516,7 @@ function AppWorkspace() {
                   transformOrigin: 'top left',
                 }}
               >
-                <SlideRenderer slide={currentSlide} />
+                <SlideRenderer slide={currentSlide} totalSlides={totalSlides} />
               </div>
             </div>
 
@@ -504,19 +526,19 @@ function AppWorkspace() {
                 <button
                   type="button"
                   onClick={goPrev}
-                  disabled={currentIndex === 0}
+                  disabled={safeIndex === 0}
                   className="p-1 disabled:opacity-30 hover:text-[#FF9B6A] cursor-pointer"
                   aria-label="上一页"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
                 <span className="text-xs font-mono-num font-semibold">
-                  {String(currentSlide.id).padStart(2, '0')} / {String(totalSlides).padStart(2, '0')}
+                  {String(currentSlide.displayNumber ?? currentSlide.id).padStart(2, '0')} / {String(totalSlides).padStart(2, '0')}
                 </span>
                 <button
                   type="button"
                   onClick={goNext}
-                  disabled={currentIndex === totalSlides - 1}
+                  disabled={safeIndex === totalSlides - 1}
                   className="p-1 disabled:opacity-30 hover:text-[#FF9B6A] cursor-pointer"
                   aria-label="下一页"
                 >
@@ -576,12 +598,12 @@ function AppWorkspace() {
                   <ChevronLeft className="w-4 h-4" />
                 </button>
                 <span className="px-2.5 text-xs font-mono-num font-bold text-[#262E5C]">
-                  {String(currentSlide.id).padStart(2, '0')} / {String(totalSlides).padStart(2, '0')}
+                  {String(currentSlide.displayNumber ?? currentSlide.id).padStart(2, '0')} / {String(totalSlides).padStart(2, '0')}
                 </span>
                 <button
                   type="button"
                   onClick={goNext}
-                  disabled={currentIndex === totalSlides - 1}
+                  disabled={safeIndex === totalSlides - 1}
                   className="p-1.5 rounded border border-[#E2E8F6] text-[#262E5C] hover:bg-[#F7F9FE] disabled:opacity-35 cursor-pointer"
                   aria-label="下一页"
                 >
@@ -596,7 +618,7 @@ function AppWorkspace() {
                     key={s.id}
                     type="button"
                     onClick={() => setCurrentIndex(idx)}
-                    title={`P${String(s.id).padStart(2, '0')} ${s.shortTitle}`}
+                    title={`P${String(s.displayNumber ?? s.id).padStart(2, '0')} ${s.shortTitle}`}
                     className={`h-1.5 rounded-full transition-all cursor-pointer ${
                       idx === currentIndex
                         ? 'w-5 bg-[#E66F33]'
@@ -737,7 +759,7 @@ function AppWorkspace() {
         <div className="print-deck">
           {slides.map((s) => (
             <div key={`${edition}-${s.id}`} className="print-slide-page">
-              <SlideRenderer slide={s} />
+              <SlideRenderer slide={s} totalSlides={totalSlides} />
             </div>
           ))}
         </div>

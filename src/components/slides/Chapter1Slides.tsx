@@ -4,7 +4,7 @@ import { DualCityBackdrop } from '../DualCityBackdrop';
 import { useDeckEdition } from '../../context/DeckEditionContext';
 
 export const Slide01Cover: React.FC = () => {
-  const { isXiongan } = useDeckEdition();
+  const { isXiongan, isUniversity } = useDeckEdition();
 
   return (
     <div className="relative w-full h-full flex flex-col justify-between p-10 xl:p-12 overflow-hidden bg-[#263175]">
@@ -16,16 +16,20 @@ export const Slide01Cover: React.FC = () => {
         <div className="flex items-center gap-3 text-xs tracking-widest text-[#DCE5FF] font-medium">
           <span className="inline-block w-2.5 h-2.5 bg-[#E66F33]" />
           <span>
-            {isXiongan
-              ? '国家具身智能战略 · 雄安示范 → 区域复制'
-              : '国家具身智能战略 · 雄安示范 → 重庆复制'}
+            {isUniversity
+              ? '雄安新区首批疏解高校 · 具身智能产教融合合作方案'
+              : isXiongan
+                ? '国家具身智能战略 · 雄安示范 → 区域复制'
+                : '国家具身智能战略 · 雄安示范 → 重庆复制'}
           </span>
         </div>
         <div className="flex items-center gap-4 text-xs font-mono-num text-[#DCE5FF] tracking-wider">
           <span>
-            {isXiongan
-              ? '2026年12月 ｜ 雄安示范标准建设版'
-              : '2026年12月 ｜ 重庆专项汇报版'}
+            {isUniversity
+              ? '2026年12月 ｜ 雄安高校产教融合专版 V1.0'
+              : isXiongan
+                ? '2026年12月 ｜ 雄安示范标准建设版'
+                : '2026年12月 ｜ 重庆专项汇报版'}
           </span>
           <div className="bg-white/95 rounded-md px-2.5 py-1 shadow-md border border-white/40 flex items-center justify-center">
             <img
@@ -40,12 +44,20 @@ export const Slide01Cover: React.FC = () => {
       {/* Main Hero Headline */}
       <div className="relative z-10 my-auto max-w-4xl">
         <p className="text-xs font-semibold tracking-[0.22em] text-[#B8CCFF] mb-3 font-mono-num">
-          {isXiongan
-            ? "EMBODIED AI TRAINING FIELD · XIONG'AN FLAGSHIP STANDARD"
-            : 'EMBODIED AI TRAINING FIELD · NATIONAL DUAL-HUB ARCHITECTURE'}
+          {isUniversity
+            ? "EMBODIED AI INDUSTRY-EDUCATION FUSION · XIONG'AN UNIVERSITIES EDITION"
+            : isXiongan
+              ? "EMBODIED AI TRAINING FIELD · XIONG'AN FLAGSHIP STANDARD"
+              : 'EMBODIED AI TRAINING FIELD · NATIONAL DUAL-HUB ARCHITECTURE'}
         </p>
         <h1 className="text-4xl xl:text-[46px] font-bold tracking-tight text-white leading-[1.16]">
-          {isXiongan ? (
+          {isUniversity ? (
+            <>
+              具身智能训练场
+              <br />
+              <span className="text-[#C7D8FF]">雄安高校产教融合合作方案</span>
+            </>
+          ) : isXiongan ? (
             <>
               具身智能训练场
               <br />
@@ -61,43 +73,74 @@ export const Slide01Cover: React.FC = () => {
         </h1>
         <div className="w-24 h-1.5 bg-digitwin-gradient my-6 rounded-full" />
         <p className="text-lg xl:text-xl text-white/95 font-medium leading-relaxed">
-          训人 · 训机器 · 训模型 —— 以可信高质量数据集为核心的训练场生产系统
+          {isUniversity
+            ? '面向北京交通大学 · 北京科技大学 · 北京林业大学 · 中国地质大学（北京）雄安校区'
+            : '训人 · 训机器 · 训模型 —— 以可信高质量数据集为核心的训练场生产系统'}
         </p>
         <p className="mt-2.5 text-sm text-[#E0E7FA]/90 max-w-3xl leading-relaxed">
-          {isXiongan
-            ? '基于雄安新区已投运旗舰范式，沉淀可模块化复制的实景载体、56门课程与可信数据底座，跑通“培训人 → 留下人 → 服务产业 → 聚集产业”高质量聚产闭环'
-            : '复制雄安新区已投运旗舰范式，锚定重庆“33618”现代制造业集群，跑通“培训人 → 留下人 → 服务产业 → 聚集产业”高质量聚产闭环'}
+          {isUniversity
+            ? '以已投运的「设备 · 场景 · 存储 · 基地 · 培训」五大核心资源，精准对接高校实习实训、科研课题与算力需求，打通校企联合研发与央国企高质量就业出口'
+            : isXiongan
+              ? '基于雄安新区已投运旗舰范式，沉淀可模块化复制的实景载体、56门课程与可信数据底座，跑通“培训人 → 留下人 → 服务产业 → 聚集产业”高质量聚产闭环'
+              : '复制雄安新区已投运旗舰范式，锚定重庆“33618”现代制造业集群，跑通“培训人 → 留下人 → 服务产业 → 聚集产业”高质量聚产闭环'}
         </p>
       </div>
 
       {/* Bottom 4 Strategic Anchors */}
       <div className="relative z-10 grid grid-cols-4 gap-5 pt-4 pb-2 px-5 -mx-4 rounded-md bg-[#1F2760]/55 backdrop-blur-[2px] border-t border-white/20">
-        <div>
-          <div className="text-[11px] text-[#B8CCFF] mb-1">旗舰样板底座</div>
-          <div className="text-base font-bold font-mono-num text-white">
-            7万㎡ / 1000㎡核心
-          </div>
-          <div className="text-[11px] text-[#DCE5FF]/85 mt-0.5">多形态异构本体 · 已实景投运</div>
-        </div>
-        <div>
-          <div className="text-[11px] text-[#B8CCFF] mb-1">确权加密平台</div>
-          <div className="text-base font-bold text-white">OPC数据可信空间</div>
-          <div className="text-[11px] text-[#DCE5FF]/85 mt-0.5">采集即加密 · 平台不见明文</div>
-        </div>
-        <div>
-          <div className="text-[11px] text-[#B8CCFF] mb-1">实景生态共建</div>
-          <div className="text-base font-bold font-mono-num text-white">7大行业已落位</div>
-          <div className="text-[11px] text-[#DCE5FF]/85 mt-0.5">央国企与世界500强联合实训</div>
-        </div>
-        <div>
-          <div className="text-[11px] text-[#B8CCFF] mb-1">
-            {isXiongan ? '标准快建周期' : '重庆快建周期'}
-          </div>
-          <div className="text-base font-bold font-mono-num text-[#FF9B6A]">90天标准复刻</div>
-          <div className="text-[11px] text-[#DCE5FF]/85 mt-0.5">
-            {isXiongan ? '雄安示范引领 · 模块化区域复制' : '赋能“33618”集群与成渝双核'}
-          </div>
-        </div>
+        {isUniversity ? (
+          <>
+            <div>
+              <div className="text-[11px] text-[#B8CCFF] mb-1">我方五大核心资源</div>
+              <div className="text-base font-bold text-white">设备·场景·存储·基地·培训</div>
+              <div className="text-[11px] text-[#DCE5FF]/85 mt-0.5">7万㎡基地+1000㎡实景已投运</div>
+            </div>
+            <div>
+              <div className="text-[11px] text-[#B8CCFF] mb-1">高校四大刚需</div>
+              <div className="text-base font-bold text-white">实习·实训·课题·算力</div>
+              <div className="text-[11px] text-[#DCE5FF]/85 mt-0.5">免重资产自建 · 数量质量并重</div>
+            </div>
+            <div>
+              <div className="text-[11px] text-[#B8CCFF] mb-1">三大校企合作模式</div>
+              <div className="text-base font-bold text-white">实践 · 研发 · 硕博讲师</div>
+              <div className="text-[11px] text-[#DCE5FF]/85 mt-0.5">高阶实训 · 联合课题 · 双师共建</div>
+            </div>
+            <div>
+              <div className="text-[11px] text-[#B8CCFF] mb-1">高质量就业出口</div>
+              <div className="text-base font-bold font-mono-num text-[#FF9B6A]">央国企 & 500强直通</div>
+              <div className="text-[11px] text-[#DCE5FF]/85 mt-0.5">真实产线联合研发 · 定向实习录用</div>
+            </div>
+          </>
+        ) : (
+          <>
+            <div>
+              <div className="text-[11px] text-[#B8CCFF] mb-1">旗舰样板底座</div>
+              <div className="text-base font-bold font-mono-num text-white">
+                7万㎡ / 1000㎡核心
+              </div>
+              <div className="text-[11px] text-[#DCE5FF]/85 mt-0.5">多形态异构本体 · 已实景投运</div>
+            </div>
+            <div>
+              <div className="text-[11px] text-[#B8CCFF] mb-1">确权加密平台</div>
+              <div className="text-base font-bold text-white">OPC数据可信空间</div>
+              <div className="text-[11px] text-[#DCE5FF]/85 mt-0.5">采集即加密 · 平台不见明文</div>
+            </div>
+            <div>
+              <div className="text-[11px] text-[#B8CCFF] mb-1">实景生态共建</div>
+              <div className="text-base font-bold font-mono-num text-white">7大行业已落位</div>
+              <div className="text-[11px] text-[#DCE5FF]/85 mt-0.5">央国企与世界500强联合实训</div>
+            </div>
+            <div>
+              <div className="text-[11px] text-[#B8CCFF] mb-1">
+                {isXiongan ? '标准快建周期' : '重庆快建周期'}
+              </div>
+              <div className="text-base font-bold font-mono-num text-[#FF9B6A]">90天标准复刻</div>
+              <div className="text-[11px] text-[#DCE5FF]/85 mt-0.5">
+                {isXiongan ? '雄安示范引领 · 模块化区域复制' : '赋能“33618”集群与成渝双核'}
+              </div>
+            </div>
+          </>
+        )}
       </div>
     </div>
   );
@@ -387,7 +430,7 @@ export const Slide02Strategy: React.FC = () => {
 };
 
 export const Slide03TopDesign: React.FC = () => {
-  const { isXiongan } = useDeckEdition();
+  const { isXiongan, isUniversity } = useDeckEdition();
 
   const commercialSteps = [
     {
@@ -467,9 +510,11 @@ export const Slide03TopDesign: React.FC = () => {
               具身智能创新发展高地
             </text>
             <text x="190" y="45" textAnchor="middle" fill="#C9D8FF" fontSize="10">
-              {isXiongan
-                ? '国家具身智能战略 · 雄安示范 → 区域复制'
-                : '国家具身智能战略 · 雄安示范 × 重庆复制'}
+              {isUniversity
+                ? '国家具身智能战略 · 雄安首批疏解高校产教协同'
+                : isXiongan
+                  ? '国家具身智能战略 · 雄安示范 → 区域复制'
+                  : '国家具身智能战略 · 雄安示范 × 重庆复制'}
             </text>
 
             {/* Left Prong */}
@@ -600,12 +645,18 @@ export const Slide03TopDesign: React.FC = () => {
           <span className="text-lg font-bold font-mono-num text-[#E66F33]">01</span>
           <div>
             <div className="text-xs font-bold text-[#262E5C]">
-              {isXiongan ? '雄安示范 · 跑通全链路标准' : '立足重庆 · 精准赋能“33618”'}
+              {isUniversity
+                ? '五大资源打包 · 直供雄安四校'
+                : isXiongan
+                  ? '雄安示范 · 跑通全链路标准'
+                  : '立足重庆 · 精准赋能“33618”'}
             </div>
             <div className="text-[10.5px] text-slate-600">
-              {isXiongan
-                ? '沉淀载体、56门课、7大实景与可信数据标杆'
-                : '紧扣智能网联汽车、电子制造与山地治理'}
+              {isUniversity
+                ? '设备、场景、存储、基地、培训全量开放共享'
+                : isXiongan
+                  ? '沉淀载体、56门课、7大实景与可信数据标杆'
+                  : '紧扣智能网联汽车、电子制造与山地治理'}
             </div>
           </div>
         </div>
@@ -613,12 +664,18 @@ export const Slide03TopDesign: React.FC = () => {
           <span className="text-lg font-bold font-mono-num text-[#3559E0]">02</span>
           <div>
             <div className="text-xs font-bold text-[#262E5C]">
-              {isXiongan ? '区域复制 · 精准锚定主导产业' : '辐射成渝 · 打造西部具身枢纽'}
+              {isUniversity
+                ? '数量与质量并重 · 补齐四大刚需'
+                : isXiongan
+                  ? '区域复制 · 精准锚定主导产业'
+                  : '辐射成渝 · 打造西部具身枢纽'}
             </div>
             <div className="text-[10.5px] text-slate-600">
-              {isXiongan
-                ? '模块化快速复制，联动区域高校与本地链主'
-                : '联动川渝高校与陆海新通道构建区域标准'}
+              {isUniversity
+                ? '全面承接高校实习、实训、科研课题与算力需求'
+                : isXiongan
+                  ? '模块化快速复制，联动区域高校与本地链主'
+                  : '联动川渝高校与陆海新通道构建区域标准'}
             </div>
           </div>
         </div>
@@ -626,10 +683,16 @@ export const Slide03TopDesign: React.FC = () => {
           <span className="text-lg font-bold font-mono-num text-[#6A56D6]">03</span>
           <div>
             <div className="text-xs font-bold text-[#262E5C]">
-              {isXiongan ? '服务国家 · 跨区标准与数据互联' : '服务国家 · 雄安×重庆南北双核'}
+              {isUniversity
+                ? '名企就业出口 · 夯实高质量就业'
+                : isXiongan
+                  ? '服务国家 · 跨区标准与数据互联'
+                  : '服务国家 · 雄安×重庆南北双核'}
             </div>
             <div className="text-[10.5px] text-slate-600">
-              多基地标准互通、数据可信互联、领跑国家战略
+              {isUniversity
+                ? '联合研发与实训直通昆仑数智、华能、施耐德等央国企'
+                : '多基地标准互通、数据可信互联、领跑国家战略'}
             </div>
           </div>
         </div>

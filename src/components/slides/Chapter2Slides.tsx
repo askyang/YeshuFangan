@@ -10,6 +10,7 @@ import { CAD_ZONES } from '../../data/deckData';
 import { useDeckEdition } from '../../context/DeckEditionContext';
 
 export const Slide04FlagshipBaseline: React.FC = () => {
+  const { isUniversity } = useDeckEdition();
   const pipeline = [
     {
       step: '01',
@@ -233,7 +234,9 @@ export const Slide04FlagshipBaseline: React.FC = () => {
             多视角数采 → 统一 GPU 训练 → 2Sim 虚实评估 → 9 工位真机下发 → DTStudio 三维拆装与健康台账
           </span>
           <span className="font-mono-num font-semibold text-[#3559E0] shrink-0">
-            开放中立 · 多品牌异构本体统一适配
+            {isUniversity
+              ? '已全面建成投运 · 四校零重资产自建即可拎包共享'
+              : '开放中立 · 多品牌异构本体统一适配'}
           </span>
         </div>
       </div>
@@ -242,43 +245,109 @@ export const Slide04FlagshipBaseline: React.FC = () => {
 };
 
 export const Slide05CadLayout: React.FC = () => {
-  const { isXiongan } = useDeckEdition();
+  const { isXiongan, isUniversity } = useDeckEdition();
   const [selectedZoneId, setSelectedZoneId] = useState<string | null>(null);
   const [imgError, setImgError] = useState<boolean>(false);
 
   const scenarioZones = CAD_ZONES.filter((z) => z.areaType === '实景落地测训区');
   const baseZones = CAD_ZONES.filter((z) => z.areaType === '基础能力实训区');
 
+  const universityHardwareRows = [
+    {
+      type: '旗舰服务器',
+      codes: 'S1–S2',
+      qty: '2 台',
+      spec: 'i9 · 64GB 内存 · RTX 5090',
+      area: 'B特种 / C石化消防',
+      usage: '运营管理主服 + VLA 大模型本地训练平台',
+      badgeCls: 'bg-[#323D7A] text-white',
+    },
+    {
+      type: '仿真推理机',
+      codes: 'T01–T20',
+      qty: '20 台',
+      spec: 'i7 24核32线程 · 64G · 32G显存',
+      area: '部署9 + 场景8 + 采/运/迎3',
+      usage: '9工位模型烧写与真机联调、仿真推理及产线实训',
+      badgeCls: 'bg-[#3559E0] text-white',
+    },
+    {
+      type: '数采标注清洗',
+      codes: 'D1–D3',
+      qty: '3 台',
+      spec: 'i7 20核28线程 · 32G · 24G显存',
+      area: '异构本体操作实训区',
+      usage: '机械臂多视角真机数据采集、帧级标注与清洗',
+      badgeCls: 'bg-[#E66F33] text-white',
+    },
+    {
+      type: '运维保障机',
+      codes: 'W1–W2',
+      qty: '2 台',
+      spec: 'i7 20核28线程 · 32G · 24G显存',
+      area: '异构本体操作实训区',
+      usage: '本体数据采集标注清洗及多机集群运维保障',
+      badgeCls: 'bg-[#7862E8] text-white',
+    },
+  ];
+
   return (
     <div className="h-full flex flex-col justify-between gap-2.5">
       {/* Top Static Summary & Hardware Inventory Bar */}
-      <div className="shrink-0 flex items-center justify-between gap-4 bg-[#F7F9FE] border border-[#E2E8F6] rounded px-3.5 py-1.5">
-        <div className="flex items-center gap-3 text-[11.5px] font-bold text-[#262E5C]">
-          <span className="flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-xs bg-[#3559E0] inline-block" />
-            左半区 · 实景落地测训区 (6区 · 10台)
-          </span>
-          <span className="text-slate-300">|</span>
-          <span className="flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-xs bg-[#7862E8] inline-block" />
-            右半区 · 基础能力实训区 (5区 · 17台)
-          </span>
-        </div>
+      <div className="shrink-0 flex items-center justify-between gap-3 bg-[#F7F9FE] border border-[#E2E8F6] rounded px-3.5 py-1.5">
+        {isUniversity ? (
+          <>
+            <div className="flex items-center gap-2.5 text-[11.5px] font-bold text-[#262E5C]">
+              <span className="px-2 py-0.5 rounded bg-[#323D7A] text-white text-[10px] font-mono-num">
+                共 27 台 · 均可移动
+              </span>
+              <span>教学区 17 台 ＋ 场景区 10 台</span>
+            </div>
+            <div className="flex items-center gap-3 text-[11px] text-slate-700 font-mono-num">
+              <span>
+                <strong className="text-[#262E5C]">RTX 5090</strong> 主服 ×2
+              </span>
+              <span>
+                <strong className="text-[#3559E0]">32G显存</strong> 仿真推理 ×20
+              </span>
+              <span>
+                <strong className="text-[#E66F33]">24G显存</strong> 数采/运维 ×5
+              </span>
+              <span className="px-2 py-0.5 rounded bg-[#EEF3FE] border border-[#C6D6FB] font-bold text-[#3559E0]">
+                824GB 本地总显存池
+              </span>
+            </div>
+          </>
+        ) : (
+          <>
+            <div className="flex items-center gap-3 text-[11.5px] font-bold text-[#262E5C]">
+              <span className="flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 rounded-xs bg-[#3559E0] inline-block" />
+                左半区 · 实景落地测训区 (6区 · 10台)
+              </span>
+              <span className="text-slate-300">|</span>
+              <span className="flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 rounded-xs bg-[#7862E8] inline-block" />
+                右半区 · 基础能力实训区 (5区 · 17台)
+              </span>
+            </div>
 
-        <div className="flex items-center gap-3.5 text-[11px] text-slate-700 font-mono-num">
-          <span>
-            <strong className="text-[#3559E0]">T01–T20</strong> 仿真推理机(20)
-          </span>
-          <span>
-            <strong className="text-[#E66F33]">D1–D3</strong> 数采标注清洗(3)
-          </span>
-          <span>
-            <strong className="text-[#262E5C]">S1–S2</strong> RTX5090服务器(2)
-          </span>
-          <span>
-            <strong className="text-[#7862E8]">W1–W2</strong> 运维机(2)
-          </span>
-        </div>
+            <div className="flex items-center gap-3.5 text-[11px] text-slate-700 font-mono-num">
+              <span>
+                <strong className="text-[#3559E0]">T01–T20</strong> 仿真推理机(20)
+              </span>
+              <span>
+                <strong className="text-[#E66F33]">D1–D3</strong> 数采标注清洗(3)
+              </span>
+              <span>
+                <strong className="text-[#262E5C]">S1–S2</strong> RTX5090服务器(2)
+              </span>
+              <span>
+                <strong className="text-[#7862E8]">W1–W2</strong> 运维机(2)
+              </span>
+            </div>
+          </>
+        )}
       </div>
 
       {/* Upper Full-Width Panoramic CAD Blueprint on Crisp Pure-White Background */}
@@ -336,112 +405,211 @@ export const Slide05CadLayout: React.FC = () => {
         </div>
       </div>
 
-      {/* Lower Full-Width 2-Column Complete Static 11-Zone × 27-Node Hardware Matrix */}
-      <div className="flex-1 min-h-0 grid grid-cols-2 gap-3">
-        {/* Left 6 cols: 实景落地测训区 (6 Zones, 10 Nodes) */}
-        <div className="bg-white border border-[#E2E8F6] rounded-md p-2.5 flex flex-col justify-between min-h-0">
-          <div className="flex items-center justify-between pb-1.5 border-b border-[#E6ECFA]">
-            <span className="text-[11.5px] font-bold text-[#3559E0]">
-              A–F · 实景落地测训区（6大区 · 10台节点）
-            </span>
-            <span className="text-[10px] text-slate-500 font-mono-num">左半区 · 行业真实工位</span>
-          </div>
-          <div className="grid grid-cols-2 gap-1.5 flex-1 mt-1.5">
-            {scenarioZones.map((z) => {
-              const isSelected = z.id === selectedZoneId;
-              return (
-                <button
-                  key={z.id}
-                  type="button"
-                  onClick={() => setSelectedZoneId(isSelected ? null : z.id)}
-                  className={`text-left px-2.5 py-1.5 rounded border flex flex-col justify-between transition-colors cursor-pointer ${
-                    isSelected
-                      ? 'bg-[#FFF8F4] border-[#E66F33] ring-1 ring-[#E66F33]/30'
-                      : 'bg-[#F7F9FE] border-[#E6ECFA] hover:border-[#3559E0]/50'
-                  }`}
+      {/* Lower Section: University GPU Workstation Spec Showcase vs Standard 11-Zone Hardware Matrix */}
+      {isUniversity ? (
+        <div className="flex-1 min-h-0 grid grid-cols-12 gap-3">
+          {/* Left 7 cols: Full 27-Workstation GPU Hardware Configuration Table */}
+          <div className="col-span-7 bg-white border border-[#C9D6FF] rounded-md p-2.5 flex flex-col justify-between min-h-0">
+            <div className="flex items-center justify-between pb-1.5 border-b border-[#E6ECFA] shrink-0">
+              <span className="text-[11.5px] font-bold text-[#262E5C]">
+                27 台可移动 GPU 算力工作站硬核配置清单（已全部落位）
+              </span>
+              <span className="text-[9.5px] font-mono-num font-bold text-[#3559E0]">
+                机械臂必配独显机 · UMI/Ego 免配主机
+              </span>
+            </div>
+
+            <div className="flex-1 min-h-0 mt-1.5 flex flex-col justify-between gap-1.5">
+              {universityHardwareRows.map((row) => (
+                <div
+                  key={row.codes}
+                  className="flex-1 bg-[#F7F9FE] border border-[#E6ECFA] rounded px-2.5 py-1.5 grid grid-cols-12 gap-2 items-center"
                 >
-                  <div className="flex items-center justify-between gap-1.5">
+                  <div className="col-span-3 flex items-center gap-1.5 min-w-0">
+                    <span
+                      className={`px-1.5 py-0.5 rounded text-[9px] font-mono-num font-bold shrink-0 ${row.badgeCls}`}
+                    >
+                      {row.codes}
+                    </span>
+                    <div className="min-w-0">
+                      <div className="text-[10.5px] font-bold text-[#262E5C] leading-tight truncate">
+                        {row.type}
+                      </div>
+                      <div className="text-[9px] font-mono-num font-bold text-[#E66F33] leading-tight">
+                        {row.qty}
+                      </div>
+                    </div>
+                  </div>
+                  <div className="col-span-4 text-[10px] font-mono-num font-bold text-[#3559E0] leading-snug">
+                    {row.spec}
+                  </div>
+                  <div className="col-span-5 text-[9.5px] text-slate-700 leading-snug">
+                    <span className="font-semibold text-[#262E5C]">{row.area}：</span>
+                    {row.usage}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Right 5 cols: Area Distribution + Direct Value to Four Universities */}
+          <div className="col-span-5 flex flex-col justify-between gap-2 min-h-0">
+            {/* Two Area Distribution Cards */}
+            <div className="grid grid-cols-2 gap-2 shrink-0">
+              <div className="bg-white border border-[#D8CCFF] rounded-md p-2.5">
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-bold text-[#7862E8]">教学实训区</span>
+                  <span className="text-[11px] font-mono-num font-bold text-[#262E5C]">17 台</span>
+                </div>
+                <ul className="mt-1.5 space-y-0.5 text-[9.5px] text-slate-600 leading-snug">
+                  <li>• <strong>部署实训 9 台</strong>（T05–T13 · 烧写联调）</li>
+                  <li>• <strong>本体数采 6 台</strong>（W1/W2/D1–D3/T03）</li>
+                  <li>• <strong>运维 1 台 + 迎宾 1 台</strong>（T02 / T04）</li>
+                </ul>
+              </div>
+              <div className="bg-white border border-[#C9D6FF] rounded-md p-2.5">
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-bold text-[#3559E0]">工业场景区</span>
+                  <span className="text-[11px] font-mono-num font-bold text-[#262E5C]">10 台</span>
+                </div>
+                <ul className="mt-1.5 space-y-0.5 text-[9.5px] text-slate-600 leading-snug">
+                  <li>• <strong>制造装配 4 台</strong>（T01/T14/T15/T16）</li>
+                  <li>• <strong>旗舰主服 2 台</strong>（特种S1 / 石化消防S2）</li>
+                  <li>• <strong>管廊2 + 能源1 + 物流1</strong>（T17–T20）</li>
+                </ul>
+              </div>
+            </div>
+
+            {/* University Leadership Value Highlight Box */}
+            <div className="flex-1 bg-[#323D7A] text-white rounded-md p-3 flex flex-col justify-between">
+              <div className="flex items-center justify-between">
+                <span className="text-[11.5px] font-bold text-[#FFB088]">
+                  对四校教学与科研的核心算力价值
+                </span>
+                <span className="text-[9.5px] font-mono-num px-1.5 py-0.5 rounded bg-white/15 text-[#C7D8FF]">
+                  零自建机房成本
+                </span>
+              </div>
+              <div className="space-y-1.5 text-[10px] text-[#E6ECFF] leading-snug mt-1">
+                <div>
+                  <strong className="text-white">01 整班并发实训：</strong>
+                  9工位独立 32G 显存部署机 + 6台数采清洗机，支持 50 人班同步跑仿真、模型烧写与真机联调。
+                </div>
+                <div>
+                  <strong className="text-white">02 科研弹性编组：</strong>
+                  27 台全配独显且按桌可移动，支持高校教研组按课题灵活编排，叠加 2 台 RTX 5090 主服直接跑 VLA 微调。
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      ) : (
+        <div className="flex-1 min-h-0 grid grid-cols-2 gap-3">
+          {/* Left 6 cols: 实景落地测训区 (6 Zones, 10 Nodes) */}
+          <div className="bg-white border border-[#E2E8F6] rounded-md p-2.5 flex flex-col justify-between min-h-0">
+            <div className="flex items-center justify-between pb-1.5 border-b border-[#E6ECFA]">
+              <span className="text-[11.5px] font-bold text-[#3559E0]">
+                A–F · 实景落地测训区（6大区 · 10台节点）
+              </span>
+              <span className="text-[10px] text-slate-500 font-mono-num">左半区 · 行业真实工位</span>
+            </div>
+            <div className="grid grid-cols-2 gap-1.5 flex-1 mt-1.5">
+              {scenarioZones.map((z) => {
+                const isSelected = z.id === selectedZoneId;
+                return (
+                  <button
+                    key={z.id}
+                    type="button"
+                    onClick={() => setSelectedZoneId(isSelected ? null : z.id)}
+                    className={`text-left px-2.5 py-1.5 rounded border flex flex-col justify-between transition-colors cursor-pointer ${
+                      isSelected
+                        ? 'bg-[#FFF8F4] border-[#E66F33] ring-1 ring-[#E66F33]/30'
+                        : 'bg-[#F7F9FE] border-[#E6ECFA] hover:border-[#3559E0]/50'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-1.5">
+                      <div className="flex items-center gap-1.5 min-w-0">
+                        <span
+                          className={`text-[9.5px] font-mono-num font-bold px-1.5 py-0.5 rounded shrink-0 ${
+                            isSelected ? 'bg-[#E66F33] text-white' : 'bg-[#3559E0] text-white'
+                          }`}
+                        >
+                          {z.code}
+                        </span>
+                        <span className="text-[11px] font-bold text-[#262E5C] truncate">
+                          {z.name.replace(/^[A-F]区\s*·\s*/, '')}
+                        </span>
+                      </div>
+                    </div>
+                    <div className="text-[10px] font-mono-num font-semibold text-[#3559E0] mt-1 truncate">
+                      节点：{z.stations.join(' / ')}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Right 6 cols: 基础能力实训区 (5 Zones, 17 Nodes) + Replication Strip */}
+          <div className="bg-white border border-[#E2E8F6] rounded-md p-2.5 flex flex-col justify-between min-h-0">
+            <div className="flex items-center justify-between pb-1.5 border-b border-[#E6ECFA]">
+              <span className="text-[11.5px] font-bold text-[#7862E8]">
+                基础能力实训区（5大区 · 17台节点）
+              </span>
+              <span className="text-[10px] text-slate-500 font-mono-num">右半区 · 教/采/修/部核心</span>
+            </div>
+            <div className="grid grid-cols-2 gap-1.5 flex-1 mt-1.5">
+              {baseZones.map((z) => {
+                const isSelected = z.id === selectedZoneId;
+                return (
+                  <button
+                    key={z.id}
+                    type="button"
+                    onClick={() => setSelectedZoneId(isSelected ? null : z.id)}
+                    className={`text-left px-2.5 py-1.5 rounded border flex flex-col justify-between transition-colors cursor-pointer ${
+                      isSelected
+                        ? 'bg-[#FFF8F4] border-[#E66F33] ring-1 ring-[#E66F33]/30'
+                        : 'bg-[#F7F9FE] border-[#E6ECFA] hover:border-[#7862E8]/50'
+                    }`}
+                  >
                     <div className="flex items-center gap-1.5 min-w-0">
                       <span
-                        className={`text-[9.5px] font-mono-num font-bold px-1.5 py-0.5 rounded shrink-0 ${
-                          isSelected ? 'bg-[#E66F33] text-white' : 'bg-[#3559E0] text-white'
+                        className={`text-[9.5px] font-bold px-1.5 py-0.5 rounded shrink-0 ${
+                          isSelected ? 'bg-[#E66F33] text-white' : 'bg-[#7862E8] text-white'
                         }`}
                       >
                         {z.code}
                       </span>
                       <span className="text-[11px] font-bold text-[#262E5C] truncate">
-                        {z.name.replace(/^[A-F]区\s*·\s*/, '')}
+                        {z.name}
                       </span>
                     </div>
-                  </div>
-                  <div className="text-[10px] font-mono-num font-semibold text-[#3559E0] mt-1 truncate">
-                    节点：{z.stations.join(' / ')}
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-        </div>
+                    <div className="text-[10px] font-mono-num font-semibold text-[#6A56D6] mt-1 truncate">
+                      节点：{z.stations.join(' / ')}
+                    </div>
+                  </button>
+                );
+              })}
 
-        {/* Right 6 cols: 基础能力实训区 (5 Zones, 17 Nodes) + Replication Strip */}
-        <div className="bg-white border border-[#E2E8F6] rounded-md p-2.5 flex flex-col justify-between min-h-0">
-          <div className="flex items-center justify-between pb-1.5 border-b border-[#E6ECFA]">
-            <span className="text-[11.5px] font-bold text-[#7862E8]">
-              基础能力实训区（5大区 · 17台节点）
-            </span>
-            <span className="text-[10px] text-slate-500 font-mono-num">右半区 · 教/采/修/部核心</span>
-          </div>
-          <div className="grid grid-cols-2 gap-1.5 flex-1 mt-1.5">
-            {baseZones.map((z) => {
-              const isSelected = z.id === selectedZoneId;
-              return (
-                <button
-                  key={z.id}
-                  type="button"
-                  onClick={() => setSelectedZoneId(isSelected ? null : z.id)}
-                  className={`text-left px-2.5 py-1.5 rounded border flex flex-col justify-between transition-colors cursor-pointer ${
-                    isSelected
-                      ? 'bg-[#FFF8F4] border-[#E66F33] ring-1 ring-[#E66F33]/30'
-                      : 'bg-[#F7F9FE] border-[#E6ECFA] hover:border-[#7862E8]/50'
-                  }`}
-                >
-                  <div className="flex items-center gap-1.5 min-w-0">
-                    <span
-                      className={`text-[9.5px] font-bold px-1.5 py-0.5 rounded shrink-0 ${
-                        isSelected ? 'bg-[#E66F33] text-white' : 'bg-[#7862E8] text-white'
-                      }`}
-                    >
-                      {z.code}
-                    </span>
-                    <span className="text-[11px] font-bold text-[#262E5C] truncate">
-                      {z.name}
-                    </span>
-                  </div>
-                  <div className="text-[10px] font-mono-num font-semibold text-[#6A56D6] mt-1 truncate">
-                    节点：{z.stations.join(' / ')}
-                  </div>
-                </button>
-              );
-            })}
-
-            {/* 6th slot in 2x3 grid: Modular 90-Day Replication Callout */}
-            <div className="bg-[#EEF3FE] border border-[#C6D6FB] rounded px-2.5 py-1.5 flex flex-col justify-between">
-              <div className="text-[10.5px] font-bold text-[#262E5C]">模块化快速复刻</div>
-              <div className="text-[10px] text-[#E66F33] font-semibold leading-snug">
-                {isXiongan
-                  ? '可移动防静电工位 · 区域 90 天标准复刻'
-                  : '可移动防静电工位 · 重庆 90 天标准复刻'}
+              {/* 6th slot in 2x3 grid: Modular 90-Day Replication Callout */}
+              <div className="bg-[#EEF3FE] border border-[#C6D6FB] rounded px-2.5 py-1.5 flex flex-col justify-between">
+                <div className="text-[10.5px] font-bold text-[#262E5C]">模块化快速复刻</div>
+                <div className="text-[10px] text-[#E66F33] font-semibold leading-snug">
+                  {isXiongan
+                    ? '可移动防静电工位 · 区域 90 天标准复刻'
+                    : '可移动防静电工位 · 重庆 90 天标准复刻'}
+                </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
+      )}
     </div>
   );
 };
 
 export const Slide06ProductionSystem: React.FC = () => {
-  const { isXiongan } = useDeckEdition();
+  const { isXiongan, isUniversity } = useDeckEdition();
   return (
     <div className="h-full flex flex-col justify-between gap-2.5">
       {/* Top Static 3-Color Route Legend Bar (Zero Interactive Tabs — Ready for Single-Slide PPT) */}
@@ -449,23 +617,33 @@ export const Slide06ProductionSystem: React.FC = () => {
         <div className="flex items-center gap-4 text-[11px] font-bold">
           <span className="flex items-center gap-1.5 text-[#E66F33]">
             <span className="w-5 h-[3px] rounded-full bg-[#E66F33] inline-block" />
-            橙线 · 训人（技能与考证）
+            {isUniversity ? '橙线 · 育人才（实战与认证）' : '橙线 · 训人（技能与考证）'}
           </span>
           <span className="text-slate-300">|</span>
           <span className="flex items-center gap-1.5 text-[#3559E0]">
             <span className="w-5 h-[3px] rounded-full bg-[#3559E0] inline-block" />
-            蓝线 · 训机器（工位与外循环）
+            {isUniversity ? '蓝线 · 训策略（真机与产线）' : '蓝线 · 训机器（工位与外循环）'}
           </span>
           <span className="text-slate-300">|</span>
           <span className="flex items-center gap-1.5 text-[#7862E8]">
             <span className="w-5 h-[3px] rounded-full bg-[#7862E8] inline-block" />
-            紫线 · 训模型（数采与内循环）
+            {isUniversity ? '紫线 · 产科研数据（模型与论文）' : '紫线 · 训模型（数采与内循环）'}
           </span>
         </div>
         <span className="text-[11.5px] font-bold text-[#262E5C] shrink-0">
-          一次任务执行 ＝ <span className="text-[#E66F33]">训人</span> ＋{' '}
-          <span className="text-[#3559E0]">训机器</span> ＋{' '}
-          <span className="text-[#7862E8]">训模型</span> 三份成果
+          {isUniversity ? (
+            <>
+              一次进场实训 ＝ <span className="text-[#E66F33]">育人才</span> ＋{' '}
+              <span className="text-[#3559E0]">训策略</span> ＋{' '}
+              <span className="text-[#7862E8]">产科研数据</span> 三项产出
+            </>
+          ) : (
+            <>
+              一次任务执行 ＝ <span className="text-[#E66F33]">训人</span> ＋{' '}
+              <span className="text-[#3559E0]">训机器</span> ＋{' '}
+              <span className="text-[#7862E8]">训模型</span> 三份成果
+            </>
+          )}
         </span>
       </div>
 
@@ -641,10 +819,10 @@ export const Slide06ProductionSystem: React.FC = () => {
             {/* Node 4: OPC 可信定版数据集 */}
             <rect x="228" y="242" width="176" height="46" rx="6" fill="#F6F4FF" stroke="#7862E8" strokeWidth="1.8" />
             <text x="316" y="262" textAnchor="middle" fill="#262E5C" fontSize="11.5" fontWeight="700">
-              OPC 可信定版数据集
+              {isUniversity ? '高质量定版科研数据集' : 'OPC 可信定版数据集'}
             </text>
             <text x="316" y="277" textAnchor="middle" fill="#5B46C8" fontSize="9.5" fontWeight="600">
-              近源加密 · 四编号可追溯
+              {isUniversity ? '标准对齐 · 四版本可复现' : '近源加密 · 四编号可追溯'}
             </text>
 
             <line x1="316" y1="288" x2="316" y2="309" stroke="#7862E8" strokeWidth="2.4" markerEnd="url(#arrowS6Purple)" />
@@ -757,10 +935,10 @@ export const Slide06ProductionSystem: React.FC = () => {
             {/* Unified Regional Impact Box */}
             <rect x="498" y="298" width="154" height="62" rx="6" fill="#323D7A" />
             <text x="575" y="323" textAnchor="middle" fill="#FFFFFF" fontSize="12" fontWeight="700">
-              {isXiongan ? '赋能区域产业升级' : '赋能重庆产业升级'}
+              {isUniversity ? '赋能高校学科与科研跃升' : isXiongan ? '赋能区域产业升级' : '赋能重庆产业升级'}
             </text>
             <text x="575" y="342" textAnchor="middle" fill="#B8CAFF" fontSize="9.5">
-              三出口联动汇聚 · 反向聚产
+              {isUniversity ? '教学 · 科研 · 就业三向贯通' : '三出口联动汇聚 · 反向聚产'}
             </text>
           </svg>
         </div>
@@ -805,15 +983,21 @@ export const Slide06ProductionSystem: React.FC = () => {
               </span>
             </div>
             <p className="text-[11.5px] text-slate-600 mt-1.5 leading-snug">
-              生产过程即数据生产，OPC平台国密近源加密与四版本绑定，驱动 ACT / Diffusion / VLA 持续进化并回流真机本体。
+              {isUniversity
+                ? '实训过程即科研数据生产，四版本严格绑定可复现，直接驱动 ACT / Diffusion / VLA 前沿算法迭代与论文评测。'
+                : '生产过程即数据生产，OPC平台国密近源加密与四版本绑定，驱动 ACT / Diffusion / VLA 持续进化并回流真机本体。'}
             </p>
           </div>
 
           <div className="bg-[#323D7A] text-white rounded p-3 flex items-center justify-between gap-3">
             <div>
-              <div className="text-xs font-bold text-[#E66F33]">标准化产品核心壁垒</div>
+              <div className="text-xs font-bold text-[#E66F33]">
+                {isUniversity ? '面向四校的产教协同核心价值' : '标准化产品核心壁垒'}
+              </div>
               <div className="text-[11.5px] text-[#D5DDF8] mt-0.5">
-                可重复运行 · 可量化验收 · 可持续迭代 · 可跨城快速复制
+                {isUniversity
+                  ? '一次进场实训 · 同步赋能教学育人、科研攻关与产线转化'
+                  : '可重复运行 · 可量化验收 · 可持续迭代 · 可跨城快速复制'}
               </div>
             </div>
             <Shield className="w-7 h-7 text-[#7EA2FF] shrink-0 opacity-90" />

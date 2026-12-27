@@ -30,7 +30,7 @@ export const SpeakerNotesPanel: React.FC<SpeakerNotesPanelProps> = ({
           <div className="flex items-center gap-2 text-xs font-bold text-[#262E5C]">
             <Mic className="w-3.5 h-3.5 text-[#E66F33]" />
             <span>
-              演讲逐字稿参考 · 第 {String(slide.id).padStart(2, '0')} 页（{slide.shortTitle}）
+              演讲逐字稿参考 · 第 {String(slide.displayNumber ?? slide.id).padStart(2, '0')} 页（{slide.shortTitle}）
             </span>
             <span className="text-[11px] font-normal text-slate-400">
               可直接编辑，修改自动保存至本地浏览器

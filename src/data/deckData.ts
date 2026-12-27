@@ -7,6 +7,7 @@ export interface ChapterMeta {
 
 export interface SlideMeta {
   id: number;
+  displayNumber?: number;
   chapterId: string;
   chapterLabel: string;
   kicker: string;
@@ -323,6 +324,7 @@ export interface ConfirmedScenario {
   hardware: string;
   roles: string;
   enterpriseCoBuild: string;
+  universityMapping: string;
   chongqingMapping: string;
 }
 
@@ -342,6 +344,7 @@ export const CONFIRMED_SCENARIOS: ConfirmedScenario[] = [
     hardware: '优必选 Cruzr Y1 / Walker S2 · 乐聚 KUAVO 5/5-W · 智元 精灵G1',
     roles: '产线操作工（转岗督导）· 装配/测试/MES系统集成工程师 · 现场FAE',
     enterpriseCoBuild: '灯塔产线直导真工装 → 定力控/MES能力标准 → 链主工厂订单直招',
+    universityMapping: '北科大/北交大联合攻关力控装配与视觉纠偏 → 施耐德/一汽横向课题与录用',
     chongqingMapping: '锚定重庆“33618”智能网联汽车、3C笔电与高端装备离散产线',
   },
   {
@@ -359,6 +362,7 @@ export const CONFIRMED_SCENARIOS: ConfirmedScenario[] = [
     hardware: '云深处 绝影X30 + 睿尔曼RM75-B · 乐聚 KUAVO 5-W / 山猫M20S',
     roles: '管廊/园林运维员 · 消防远程操作员 · SLAM/四足运控工程师',
     enterpriseCoBuild: '市政/消防/园林联合建真景 → 实操定级认证 → 城市运维体系定向吸纳',
+    universityMapping: '北林大/北交大/地大联合攻关无GNSS建图与越障 → 雄安城服课题与就业',
     chongqingMapping: '契合重庆8D山地管廊隧道、高层消防与两江四岸生态治理',
   },
   {
@@ -374,6 +378,7 @@ export const CONFIRMED_SCENARIOS: ConfirmedScenario[] = [
     hardware: '云深处 绝影X30 + RM75-B · 优必选 Walker S2 · 智元 远征A2',
     roles: '电力/变电运维员 · 巡检机器人运维与运动控制算法工程师',
     enterpriseCoBuild: '华能联合导真配电与储能工况 → 定安全规程课 → 能源央企定向输送',
+    universityMapping: '北科大/中国地大联合攻关电力巡检与储能操作 → 华能横向课题与就业',
     chongqingMapping: '服务成渝特高压电网、水电/储能场站及配电台区运维',
   },
   {
@@ -389,6 +394,7 @@ export const CONFIRMED_SCENARIOS: ConfirmedScenario[] = [
     hardware: '云深处 绝影X30（防爆版）+ RM75-B · 智元 远征A2-W',
     roles: '石化巡检工（转岗遥操）· 工艺安全与防爆机器人运维工程师',
     enterpriseCoBuild: '昆仑数智共建防爆阀门工位 → 定高危遥操标准 → 石化园区巡检岗直通',
+    universityMapping: '中国地大（北京）联合攻关防爆巡检与阀门操作 → 中石油昆仑数智课题直通',
     chongqingMapping: '适配川渝天然气化工与长寿经开区先进材料化工园区',
   },
   {
@@ -404,6 +410,7 @@ export const CONFIRMED_SCENARIOS: ConfirmedScenario[] = [
     hardware: '乐聚 KUAVO 5（双足）· 移动底盘+人形上身 · 绝影X30+4臂',
     roles: '船舶焊工（替代高危）· 焊接机器人操作与传感器标定工程师',
     enterpriseCoBuild: '中远重工共建50㎡特种舱格工位 → 工艺师带教标定 → 高危替代转岗',
+    universityMapping: '北科大重工与机器人教研组联合攻关受限舱格立焊 → 中远重工研发与录用',
     chongqingMapping: '适配重庆高端装备及长江内河船舶密闭舱室特种加工',
   },
   {
@@ -419,6 +426,7 @@ export const CONFIRMED_SCENARIOS: ConfirmedScenario[] = [
     hardware: '自变量 量子1号Pro · 优必选 Cruzr Y1 · 智元 精灵G1',
     roles: '分拣/搬运工（转岗督导）· 机器人调试与系统集成工程师',
     enterpriseCoBuild: '雄安邮政导入真实分拣与配送工况 → 训人机协同 → 物流枢纽直聘',
+    universityMapping: '北交大智慧物流与AI教研组联合攻关柔性分拣 → 雄安邮政研发与就业',
     chongqingMapping: '赋能西部陆海新通道物流枢纽与保税港区智能分拨',
   },
   {
@@ -434,6 +442,7 @@ export const CONFIRMED_SCENARIOS: ConfirmedScenario[] = [
     hardware: '优必选 Walker S2 · 备选 智元 远征A2 / 乐聚 KUAVO 5',
     roles: '展厅讲解员（转岗督导）· 交互脚本与具身智能应用工程师',
     enterpriseCoBuild: '园区展馆共建交互场景 → 训群控与脚本开发 → 政企展厅运维上岗',
+    universityMapping: '四校AI学院联合攻关多模态大模型交互与群控 → 示范场景验证与实训',
     chongqingMapping: '服务重庆政务科创展厅、招商中心与产业园区示范接待',
   },
 ];

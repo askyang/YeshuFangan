@@ -69,7 +69,8 @@ export const OverviewGridModal: React.FC<OverviewGridModalProps> = ({
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                   {chapterSlides.map((slide) => {
                     const isCurrent = slide.id === currentSlideId;
-                    const isDark = slide.id === 1 || slide.id === slides.length;
+                    const displayNum = slide.displayNumber ?? slide.id;
+                    const isDark = displayNum === 1 || displayNum === slides.length;
                     return (
                       <button
                         key={slide.id}
@@ -93,7 +94,7 @@ export const OverviewGridModal: React.FC<OverviewGridModalProps> = ({
                                 isCurrent ? 'text-[#E66F33]' : isDark ? 'text-[#E66F33]' : 'text-[#3559E0]'
                               }`}
                             >
-                              P{String(slide.id).padStart(2, '0')}
+                              P{String(displayNum).padStart(2, '0')}
                             </span>
                             <span
                               className={`text-[10px] ${

@@ -19,6 +19,7 @@ import {
 import { useDeckEdition } from '../../context/DeckEditionContext';
 
 export const Slide07TalentSystem: React.FC = () => {
+  const { isUniversity } = useDeckEdition();
   const stems = [
     {
       code: 'A',
@@ -32,7 +33,9 @@ export const Slide07TalentSystem: React.FC = () => {
       code: 'B',
       title: '多模态数据',
       sub: '数采 / 质控',
-      core: '遥操/UMI 规范采集、OPC 加密与四编号清洗质控',
+      core: isUniversity
+        ? '遥操/UMI 规范采集、标准化封装与四编号清洗质控'
+        : '遥操/UMI 规范采集、OPC 加密与四编号清洗质控',
       role: '数采 / AI数据训练师',
       accent: '#E66F33',
     },
@@ -302,7 +305,7 @@ export const Slide07TalentSystem: React.FC = () => {
 };
 
 export const Slide08WorkstationCert: React.FC = () => {
-  const { isXiongan } = useDeckEdition();
+  const { isXiongan, isUniversity } = useDeckEdition();
   const [inspectCert, setInspectCert] = useState<{
     issuer: string;
     title: string;
@@ -379,7 +382,13 @@ export const Slide08WorkstationCert: React.FC = () => {
         {[
           { k: '岗 · 岗位标准牵引', v: '对接人社部新职业与央国企产线真实 JD，反向定义能力项', icon: Wrench },
           { k: '课 · 56门课进工位', v: '50人标准班分组轮转，先理论→后实训→再验收', icon: BookOpen },
-          { k: '赛 · 以赛促学选才', v: '赛课同构，嵌入具身智能创新挑战赛与睿抗等白名单赛事选拔 OPC', icon: Cpu },
+          {
+            k: '赛 · 以赛促学选才',
+            v: isUniversity
+              ? '赛课同构，嵌入具身智能创新挑战赛与睿抗等白名单赛事选拔拔尖团队'
+              : '赛课同构，嵌入具身智能创新挑战赛与睿抗等白名单赛事选拔 OPC',
+            icon: Cpu,
+          },
           { k: '证 · 双部委权威认证', v: '工信部＋人社部“具身智能技术员”双国证 ＋ 央国企联合证', icon: Award },
         ].map((item) => {
           const Icon = item.icon;
@@ -526,7 +535,9 @@ export const Slide08WorkstationCert: React.FC = () => {
                 </tr>
                 <tr>
                   <td className="py-1.5 px-2 font-mono-num font-bold text-[#E66F33]">L6+ · P4</td>
-                  <td className="py-1.5 px-2 text-slate-700">IL/RL/VLA算法/OPC（20–40K）</td>
+                  <td className="py-1.5 px-2 text-slate-700">
+                    {isUniversity ? 'IL/RL/VLA算法/科研攻关（20–40K）' : 'IL/RL/VLA算法/OPC（20–40K）'}
+                  </td>
                   <td className="py-1.5 px-2 text-right text-[#E66F33] font-semibold">双部委高级＋赛证</td>
                 </tr>
               </tbody>
@@ -604,7 +615,7 @@ export const Slide08WorkstationCert: React.FC = () => {
 };
 
 export const Slide09TalentMethod1Plus1: React.FC = () => {
-  const { isXiongan } = useDeckEdition();
+  const { isXiongan, isUniversity } = useDeckEdition();
   const levelColors = ['#323D7A', '#3559E0', '#3559E0', '#7862E8', '#7862E8', '#E66F33'];
   const levelTrackTags = ['基础班', '基础班', '基础/精英', '精英班', '精英/定制', '定制班'];
 
@@ -641,17 +652,23 @@ export const Slide09TalentMethod1Plus1: React.FC = () => {
       code: '03 · 定制班',
       subtitle: '央国企产线实战与前沿算法体系',
       levelTag: 'L4 → L6+',
-      audience: isXiongan
-        ? '央国企/行业链主骨干 · 高校科研团队 · OPC 创业者'
-        : '在渝央国企/链主骨干 · 高校科研团队 · OPC 创业者',
+      audience: isUniversity
+        ? '四校AI学院硕博团队 · 助教/博后兼职讲师 · 央企订单班'
+        : isXiongan
+          ? '央国企/行业链主骨干 · 高校科研团队 · OPC 创业者'
+          : '在渝央国企/链主骨干 · 高校科研团队 · OPC 创业者',
       accent: '#E66F33',
       highlightBg: true,
       points: [
-        isXiongan
-          ? '锚定行业链主真实产线任务书，定向攻关工位工艺'
-          : '锚定重庆“33618”真实产线任务书，定向攻关行业工位工艺',
+        isUniversity
+          ? '对接四校优势学科与央国企真景任务书，联合申报科研课题'
+          : isXiongan
+            ? '锚定行业链主真实产线任务书，定向攻关工位工艺'
+            : '锚定重庆“33618”真实产线任务书，定向攻关行业工位工艺',
         'ACT / Diffusion / VLA 大模型微调与人在环（HIL）优化',
-        '企业一线 FAE + 高校教授双导师带队，交付可上线方案',
+        isUniversity
+          ? '定向招募合作高校团队助教/博士/博后任讲师，双师共赢不臃肿'
+          : '企业一线 FAE + 高校教授双导师带队，交付可上线方案',
       ],
       outcome: '出口：P3/P4 算法/集成骨干 · 央国企联合证 + 高级/赛证',
     },
@@ -786,12 +803,16 @@ export const Slide09TalentMethod1Plus1: React.FC = () => {
       <div className="bg-white border border-[#E2E8F6] rounded p-2.5">
         <div className="flex items-center justify-between mb-1.5">
           <span className="text-xs font-bold text-[#262E5C]">
-            {isXiongan
-              ? '“1+1”属地轻资产复制模式 · 赋能区域合作院校与多点规模招生'
-              : '“1+1”属地轻资产复制模式 · 赋能重庆区县院校与成渝双核规模招生'}
+            {isUniversity
+              ? '“1+1”雄安校企轻资产协同 · 四校院内学原理 + 基地做真机 + 硕博师资共建'
+              : isXiongan
+                ? '“1+1”属地轻资产复制模式 · 赋能区域合作院校与多点规模招生'
+                : '“1+1”属地轻资产复制模式 · 赋能重庆区县院校与成渝双核规模招生'}
           </span>
           <span className="text-[10.5px] font-semibold text-[#E66F33]">
-            一次重资产投入 → 辐射全城多点生源
+            {isUniversity
+              ? '高校免重资产重复采购 · 博士/博后任兼职讲师双赢'
+              : '一次重资产投入 → 辐射全城多点生源'}
           </span>
         </div>
 

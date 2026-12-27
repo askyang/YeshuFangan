@@ -15,7 +15,7 @@ interface DualCityBackdropProps {
 export const DualCityBackdrop: React.FC<DualCityBackdropProps> = ({ variant }) => {
   const isCover = variant === 'cover';
   const uid = isCover ? 'cov' : 'cls';
-  const { isXiongan } = useDeckEdition();
+  const { isXiongan, isUniversity } = useDeckEdition();
 
   return (
     <div
@@ -353,7 +353,11 @@ export const DualCityBackdrop: React.FC<DualCityBackdropProps> = ({ variant }) =
               雄安 · 旗舰样板底座
             </text>
             <text x="1008" y="596" textAnchor="middle" fill="#FFAE80" opacity="0.9">
-              {isXiongan ? '区域节点 · 标准化复制枢纽' : '重庆 · 西部智造双核'}
+              {isUniversity
+                ? '首批4所疏解高校 · 雄安产教融合'
+                : isXiongan
+                  ? '区域节点 · 标准化复制枢纽'
+                  : '重庆 · 西部智造双核'}
             </text>
           </g>
         )}

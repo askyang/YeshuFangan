@@ -1,11 +1,13 @@
 import React, { createContext, useContext } from 'react';
 
-export type DeckEdition = 'xiongan' | 'chongqing';
+export type DeckEdition = 'xiongan' | 'chongqing' | 'university';
 
 interface DeckEditionContextValue {
   edition: DeckEdition;
+  /** True for Xiong'an Standard and Xiong'an University editions (inherits Xiong'an baseline) */
   isXiongan: boolean;
   isChongqing: boolean;
+  isUniversity: boolean;
   setEdition: (edition: DeckEdition) => void;
 }
 
@@ -13,6 +15,7 @@ const DeckEditionContext = createContext<DeckEditionContextValue>({
   edition: 'xiongan',
   isXiongan: true,
   isChongqing: false,
+  isUniversity: false,
   setEdition: () => {},
 });
 
@@ -25,8 +28,9 @@ export const DeckEditionProvider: React.FC<{
     <DeckEditionContext.Provider
       value={{
         edition,
-        isXiongan: edition === 'xiongan',
+        isXiongan: edition !== 'chongqing',
         isChongqing: edition === 'chongqing',
+        isUniversity: edition === 'university',
         setEdition,
       }}
     >

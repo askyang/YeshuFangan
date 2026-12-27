@@ -70,7 +70,7 @@ export const ExportDeckModal: React.FC<ExportDeckModalProps> = ({
   onRequireReauth,
   onOpenAdmin,
 }) => {
-  const { edition, isXiongan } = useDeckEdition();
+  const { edition, isXiongan, isUniversity } = useDeckEdition();
   const { user, isSuperAdmin, verifyDownload, logout } = useAuth();
   const editionMeta = EDITION_META[edition];
   const [scope, setScope] = useState<ExportScope>('all');
@@ -437,9 +437,11 @@ export const ExportDeckModal: React.FC<ExportDeckModalProps> = ({
                 </h3>
                 <span
                   className={`text-[10.5px] font-bold px-2 py-0.5 rounded border ${
-                    isXiongan
-                      ? 'text-[#3559E0] bg-[#EEF3FE] border-[#C9D8FC]'
-                      : 'text-[#C8531A] bg-[#FFF8F4] border-[#F4CBB5]'
+                    isUniversity
+                      ? 'text-[#5B48D9] bg-[#F3F0FF] border-[#D3C9FA]'
+                      : isXiongan
+                        ? 'text-[#3559E0] bg-[#EEF3FE] border-[#C9D8FC]'
+                        : 'text-[#C8531A] bg-[#FFF8F4] border-[#F4CBB5]'
                   }`}
                 >
                   当前版本：{editionMeta.name}
@@ -452,7 +454,7 @@ export const ExportDeckModal: React.FC<ExportDeckModalProps> = ({
                 )}
               </div>
               <p className="text-xs text-slate-500 mt-0.5">
-                基于 1280×720 浏览器实测坐标自动分层拆解：可编辑原生文字 + 独立照片 + 锁定底板（支持分别导出雄安标准版与重庆专版）
+                基于 1280×720 浏览器实测坐标自动分层拆解：可编辑原生文字 + 独立照片 + 锁定底板（支持分别导出雄安标准版、重庆专版与雄安高校版）
               </p>
             </div>
             <div className="flex items-center gap-1.5 shrink-0">
@@ -840,7 +842,7 @@ export const ExportDeckModal: React.FC<ExportDeckModalProps> = ({
               overflow: 'hidden',
             }}
           >
-            <SlideRenderer slide={renderingItem.slide} />
+            <SlideRenderer slide={renderingItem.slide} totalSlides={slides.length} />
           </div>
         </div>
       )}

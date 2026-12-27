@@ -10,7 +10,10 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 
+import { useDeckEdition } from '../../context/DeckEditionContext';
+
 export const Slide14DataPipeline: React.FC = () => {
+  const { isUniversity } = useDeckEdition();
   const states = [
     { idx: '01', name: '采集产生', rule: '任务书五要素录制' },
     { idx: '02', name: '待质检', rule: '25%分时段抽检' },
@@ -85,11 +88,15 @@ export const Slide14DataPipeline: React.FC = () => {
           </div>
         </div>
 
-        {/* Right 4 cols: 2Sim Real-to-Sim Fusion */}
+        {/* Right 4 cols: 2Sim Real-to-Sim Fusion + Commercial Loop Badge for University */}
         <div className="col-span-4 bg-[#323D7A] text-white rounded px-3.5 py-1.5 flex items-center justify-between gap-2">
           <div>
-            <div className="text-[10px] text-[#9FB4FF] font-semibold">虚实融合增效 · 2Sim 合成</div>
-            <div className="text-[11.5px] font-bold mt-0.5">少量真机 × 物理高保真泛化</div>
+            <div className="text-[10px] text-[#9FB4FF] font-semibold">
+              {isUniversity ? '虚实融合增效 · 已获商业闭环验证' : '虚实融合增效 · 2Sim 合成'}
+            </div>
+            <div className="text-[11.5px] font-bold mt-0.5">
+              {isUniversity ? '高校低成本获取工业级 VLA 语料' : '少量真机 × 物理高保真泛化'}
+            </div>
           </div>
           <div className="flex items-center gap-3 shrink-0 border-l border-white/15 pl-3">
             <div className="text-right">
@@ -204,22 +211,39 @@ export const Slide14DataPipeline: React.FC = () => {
         </div>
       </div>
 
-      {/* Bottom 4-Version Binding Strip */}
-      <div className="bg-[#323D7A] text-white rounded px-4 py-1.5 flex items-center justify-between gap-4 shrink-0">
-        <span className="text-[11px] font-bold text-[#B8CAFF] shrink-0">
-          四类版本强绑定（可复现 · 可审计）
-        </span>
-        <div className="flex items-center gap-2 text-[11px] font-semibold">
-          <span className="px-2 py-0.5 bg-[#E66F33] rounded">数据集版本</span>
-          <span className="text-[#9FB4FF]">↔</span>
-          <span className="px-2 py-0.5 bg-[#3559E0] rounded">模型版本</span>
-          <span className="text-[#9FB4FF]">↔</span>
-          <span className="px-2 py-0.5 bg-white/15 rounded">任务书版本</span>
-          <span className="text-[#9FB4FF]">↔</span>
-          <span className="px-2 py-0.5 bg-white/15 rounded">质检口径版本</span>
+      {/* Bottom 4-Version Binding Strip (+ University Research Attraction & Closed-Loop Transaction Proof) */}
+      {isUniversity ? (
+        <div className="bg-[#323D7A] text-white rounded px-4 py-1.5 flex items-center justify-between gap-3 shrink-0">
+          <div className="flex items-center gap-2 text-[10.5px] min-w-0">
+            <span className="px-2 py-0.5 bg-[#E66F33] rounded font-bold shrink-0">
+              已跑通数采商业闭环交易
+            </span>
+            <span className="text-[#E6ECFF] truncate">
+              <strong className="text-white">对高校科研吸引力：</strong>
+              免费/共享级开放 HDF5 / LeRobot 标准工业级多模态集（5000h定版 · 四版本强绑定可复现），直撑顶会论文评测与科研成果转化
+            </span>
+          </div>
+          <span className="text-[10px] font-mono-num font-bold text-[#9FB4FF] shrink-0">
+            工业级质量 · 学术转化双认证
+          </span>
         </div>
-        <span className="text-[10.5px] text-[#C7D4FF] shrink-0">跨城复训零口径偏差</span>
-      </div>
+      ) : (
+        <div className="bg-[#323D7A] text-white rounded px-4 py-1.5 flex items-center justify-between gap-4 shrink-0">
+          <span className="text-[11px] font-bold text-[#B8CAFF] shrink-0">
+            四类版本强绑定（可复现 · 可审计）
+          </span>
+          <div className="flex items-center gap-2 text-[11px] font-semibold">
+            <span className="px-2 py-0.5 bg-[#E66F33] rounded">数据集版本</span>
+            <span className="text-[#9FB4FF]">↔</span>
+            <span className="px-2 py-0.5 bg-[#3559E0] rounded">模型版本</span>
+            <span className="text-[#9FB4FF]">↔</span>
+            <span className="px-2 py-0.5 bg-white/15 rounded">任务书版本</span>
+            <span className="text-[#9FB4FF]">↔</span>
+            <span className="px-2 py-0.5 bg-white/15 rounded">质检口径版本</span>
+          </div>
+          <span className="text-[10.5px] text-[#C7D4FF] shrink-0">跨城复训零口径偏差</span>
+        </div>
+      )}
     </div>
   );
 };

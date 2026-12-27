@@ -19,6 +19,7 @@ interface RobotHardwareItem {
   role: string;
   scenarios: string;
   generalFit: string;
+  universityFit: string;
   chongqingFit: string;
 }
 
@@ -34,6 +35,7 @@ interface CourseTextbookItem {
   subScenarios: string;
   twinModules: string;
   generalFit: string;
+  universityFit: string;
   chongqingFit: string;
 }
 
@@ -50,6 +52,7 @@ const COURSE_TEXTBOOKS: CourseTextbookItem[] = [
     subScenarios: 'VR/主从遥操、UMI/Ego 第一视角采集、25% 抽检质控与三源成集规范',
     twinModules: 'Robot-Data 数采平台 + OPC 近源加密网关',
     generalFit: '批量培养具身数采与数据质检工程师',
+    universityFit: '嵌入AI学院具身数据工程实验课与基准构建',
     chongqingFit: '批量培养重庆具身数采与质检工程师',
   },
   {
@@ -64,6 +67,7 @@ const COURSE_TEXTBOOKS: CourseTextbookItem[] = [
     subScenarios: '推理模型训练、SimME 仿真搭建、轮式/足式运控与真机部署联调',
     twinModules: 'Robot ME + TrainMgm + SimME2.0',
     generalFit: '支撑高校算法二开与 OPC 创业研发',
+    universityFit: '直撑机器人学/VLA模型部署综合课设与毕设',
     chongqingFit: '支撑重庆高校二开与 OPC 创业研发',
   },
   {
@@ -78,6 +82,7 @@ const COURSE_TEXTBOOKS: CourseTextbookItem[] = [
     subScenarios: '本体机械拆装、关节/视觉传感器标定、故障诊断排障与安全急停考核',
     twinModules: 'DTStudio 设备运维 SOP（三维虚拟拆装）',
     generalFit: '夯实产线 FAE 与本体运维保障队伍',
+    universityFit: '补齐机电/自动化专业真机标定与工程实操课',
     chongqingFit: '夯实重庆产线 FAE 与运维保障队伍',
   },
   {
@@ -92,6 +97,7 @@ const COURSE_TEXTBOOKS: CourseTextbookItem[] = [
     subScenarios: '02 地下管廊巡检 · 03 火灾/事故侦检救援 · 04 林业巡检与配送',
     twinModules: 'Robot ME + 四足/轮足多地形导航栈',
     generalFit: '适配城市管廊、应急消防与智慧园林',
+    universityFit: '适配北林大/北交大无GNSS导航与城服课题',
     chongqingFit: '直击重庆 8D 山地隧道管网与消防应急',
   },
   {
@@ -106,6 +112,7 @@ const COURSE_TEXTBOOKS: CourseTextbookItem[] = [
     subScenarios: '06 电力巡检运维（配/输/变电站开关柜识别、红外测温与倒闸辅助）',
     twinModules: 'Robot-Data + SimME2.0 变电实景仿真',
     generalFit: '服务输变电厂站、电网与储能场站运维',
+    universityFit: '适配北科大/地大能源巡检专项实验与联合研发',
     chongqingFit: '服务成渝特高压电网与水电/储能场站',
   },
   {
@@ -120,6 +127,7 @@ const COURSE_TEXTBOOKS: CourseTextbookItem[] = [
     subScenarios: '05 仓储分拣与园区物流搬运（异形包裹识别、柔顺抓取与无人转运）',
     twinModules: 'TrainMgm (VLA分拣策略) + 轮式双臂本体',
     generalFit: '赋能区域物流枢纽与保税仓智能分拨',
+    universityFit: '适配北交大智慧物流柔顺抓取课设与国赛训练',
     chongqingFit: '赋能西部陆海新通道与保税港智能分拨',
   },
   {
@@ -134,6 +142,7 @@ const COURSE_TEXTBOOKS: CourseTextbookItem[] = [
     subScenarios: '07 炼化装置区巡检与高危阀门操作（仪表读数、旋钮开合与防爆规程）',
     twinModules: 'Robot-Data + 工业级防护四足/操作臂',
     generalFit: '面向炼化装置区与高危化工园区运维',
+    universityFit: '精准对口中国地大（北京）石化特色实验与课题',
     chongqingFit: '面向川渝天然气化工与长寿化工园区',
   },
   {
@@ -148,6 +157,7 @@ const COURSE_TEXTBOOKS: CourseTextbookItem[] = [
     subScenarios: '08 船舶分段/舱室受限空间焊接与特种多机协同加工',
     twinModules: 'SimME2.0 受限空间碰撞仿真 + 多轴控制',
     generalFit: '适配船舶重工与高端装备密闭焊接工位',
+    universityFit: '对口北科大重工装备多轴规划与受限空间攻关',
     chongqingFit: '适配重庆高端装备与内河船舶密闭工位',
   },
   {
@@ -162,6 +172,7 @@ const COURSE_TEXTBOOKS: CourseTextbookItem[] = [
     subScenarios: '09 产线上下料 · 10 电气件精密装配与2C测试 · 11 料箱拆码垛',
     twinModules: '全栈六大子系统 · 产线级双足/轮式集群',
     generalFit: '锚定汽车、3C电子与离散制造灯塔产线',
+    universityFit: '直通施耐德/一汽真实产线毕设与横向课题库',
     chongqingFit: '锚定“33618”汽车、3C 笔电灯塔产线',
   },
   {
@@ -176,6 +187,7 @@ const COURSE_TEXTBOOKS: CourseTextbookItem[] = [
     subScenarios: '01 展厅迎宾讲解与宾客导览（多模态语音交互、动态避障引领）',
     twinModules: 'ClassMgm + 多模态大模型交互引擎',
     generalFit: '用于政务展厅与科创园区示范接待交互',
+    universityFit: '支撑四校通识导论课与多模态人机交互实验',
     chongqingFit: '用于重庆政务展厅与科创园区示范接待',
   },
 ];
@@ -203,6 +215,7 @@ const ROBOT_FLEET_MODELS: RobotHardwareItem[] = [
     role: '工业全尺寸双足搬运、总装产线质检与全身协同作业',
     scenarios: '智能制造 · 汽车/装备产线',
     generalFit: '适配新能源整车总装与装备搬运实训',
+    universityFit: '支撑全身控制（WBC）与双足工业搬运顶会研究',
     chongqingFit: '契合重庆智能网联新能源汽车总装实训',
   },
   {
@@ -215,6 +228,7 @@ const ROBOT_FLEET_MODELS: RobotHardwareItem[] = [
     role: '通用双足人形交互、步态控制与多模态任务验证',
     scenarios: '综合实训 · 交互与导览',
     generalFit: '支撑高校及职院通识与运控教学实训',
+    universityFit: '支撑双足步态控制实验课与多模态交互研究',
     chongqingFit: '支撑高校及职院通识与运控教学实训',
   },
   {
@@ -229,6 +243,7 @@ const ROBOT_FLEET_MODELS: RobotHardwareItem[] = [
     role: '高动态敏捷步态、开源二次开发与双足运控算法验证',
     scenarios: '运控教研 · 竞赛与二开',
     generalFit: '适配 OPC 创业团队与高校算法二开',
+    universityFit: '开源底层接口 · 适配高校运控二开与国赛',
     chongqingFit: '适配 OPC 创业团队与高校算法二开',
   },
   {
@@ -243,6 +258,7 @@ const ROBOT_FLEET_MODELS: RobotHardwareItem[] = [
     role: '轻量化灵巧双足交互、人机协同与多模态情感交互训练',
     scenarios: '公园巡检 · 园区服务',
     generalFit: '赋能智慧园区巡检与展厅交互导览',
+    universityFit: '适合人机情感交互与多模态大模型真机评测',
     chongqingFit: '赋能重庆智慧园区巡检与展厅导览',
   },
   {
@@ -257,6 +273,7 @@ const ROBOT_FLEET_MODELS: RobotHardwareItem[] = [
     role: '重载工业轮式双臂协同、料箱分拣与高节拍产线上下料',
     scenarios: '智能制造 · 工业装配',
     generalFit: '直连 3C 电子与离散工业精密装配产线',
+    universityFit: '攻关双臂重载协同与产线视觉纠偏横向课题',
     chongqingFit: '直连重庆 3C 笔电与精密装配产线',
   },
   {
@@ -271,6 +288,7 @@ const ROBOT_FLEET_MODELS: RobotHardwareItem[] = [
     role: '全向移动底盘 + ±180°腰部自由度，工业级高频遥操数采',
     scenarios: '快递物流 · 仓储分拣',
     generalFit: '支撑物流分拨中心柔性拆码垛与分拣',
+    universityFit: '支撑全身移动操作（Mobile Manipulation）科研',
     chongqingFit: '支撑西部陆海新通道智慧物流分拣',
   },
   {
@@ -285,6 +303,7 @@ const ROBOT_FLEET_MODELS: RobotHardwareItem[] = [
     role: '工业级交互式双臂具身作业、精密操作与场景化服务部署',
     scenarios: '智能制造 · 柔性作业',
     generalFit: '面向多品种小批量柔性产线实训作业',
+    universityFit: '适配跨本体 VLA 策略迁移与柔性装配研究',
     chongqingFit: '面向重庆多品种小批量柔性产线实训',
   },
   {
@@ -299,6 +318,7 @@ const ROBOT_FLEET_MODELS: RobotHardwareItem[] = [
     role: '端到端具身大模型原生数采本体，高质量精细双臂轨迹采集',
     scenarios: '大模型数采 · 灵巧操作',
     generalFit: '直连 OPC 网关沉淀高价值 VLA 数据',
+    universityFit: '原生端到端大模型采集 · 高校 VLA 顶会利器',
     chongqingFit: '直连 OPC 网关沉淀高价值 VLA 数据',
   },
   {
@@ -313,6 +333,7 @@ const ROBOT_FLEET_MODELS: RobotHardwareItem[] = [
     role: '轮足复合高速机动与复杂坡道越障，全天候应急与能源巡检',
     scenarios: '能源电力 · 应急消防',
     generalFit: '契合复杂地形应急侦检与变电站巡检',
+    universityFit: '适配北林大/北交大复杂地形越障与感知攻关',
     chongqingFit: '契合重庆山地立体地形与变电站巡检',
   },
   {
@@ -327,6 +348,7 @@ const ROBOT_FLEET_MODELS: RobotHardwareItem[] = [
     role: 'IP67 工业级防护四足狗，专攻管廊台阶、石化高危与暗光巡检',
     scenarios: '石油石化 · 市政管廊',
     generalFit: '复刻至综合管廊与高危石化装置区',
+    universityFit: '适配地大/北交大弱网暗光 SLAM 与防爆科研',
     chongqingFit: '复刻至重庆综合管廊与长寿化工园区',
   },
 ];
@@ -335,48 +357,77 @@ const ROBOT_FLEET_MODELS: RobotHardwareItem[] = [
  * P10 — Complete Static 7-Category · 11-Sub-Scenario Master Matrix (Zero Repeats)
  * ========================================================================== */
 export const Slide10ConfirmedScenarios: React.FC = () => {
-  const { isXiongan } = useDeckEdition();
+  const { isXiongan, isUniversity } = useDeckEdition();
   const [showModulesModal, setShowModulesModal] = useState(false);
 
-  const enterprisePillars = [
-    {
-      badge: '01 场景共建 · 筑牢真景基座',
-      desc: '央国企与龙头导入真实工艺、工装与验收口径，确保场景真实有效',
-      accent: 'text-[#3559E0]',
-      border: 'border-[#C9D6FF]',
-    },
-    {
-      badge: '02 业务定训 · 锚定双维能力',
-      desc: '企业最懂一线业务，直定具身模型能力指标与岗位人员能力标准',
-      accent: 'text-[#7862E8]',
-      border: 'border-[#D8CCFF]',
-    },
-    {
-      badge: '03 就业托底 · 贯通产教出口',
-      desc: '订单班考核直认与产线定向吸纳，构建高确定性产业就业保障',
-      accent: 'text-[#E66F33]',
-      border: 'border-[#F5D8C8]',
-    },
-  ];
+  const enterprisePillars = isUniversity
+    ? [
+        {
+          badge: '01 企业发榜 · 导入真产线难题',
+          desc: '央国企与世界500强开放真实产线痛点、工艺约束与量化验收指标',
+          accent: 'text-[#3559E0]',
+          border: 'border-[#C9D6FF]',
+        },
+        {
+          badge: '02 高校攻关 · 产出高水平科研',
+          desc: '四校教研组与硕博团队联合攻关前沿算法，产出顶会论文、专利与横向课题',
+          accent: 'text-[#7862E8]',
+          border: 'border-[#D8CCFF]',
+        },
+        {
+          badge: '03 基地架桥 · 转化落地稳就业',
+          desc: '现成真机与算力打通实验室到企业产线，参研学生直通央国企高薪录用',
+          accent: 'text-[#E66F33]',
+          border: 'border-[#F5D8C8]',
+        },
+      ]
+    : [
+        {
+          badge: '01 场景共建 · 筑牢真景基座',
+          desc: '央国企与龙头导入真实工艺、工装与验收口径，确保场景真实有效',
+          accent: 'text-[#3559E0]',
+          border: 'border-[#C9D6FF]',
+        },
+        {
+          badge: '02 业务定训 · 锚定双维能力',
+          desc: '企业最懂一线业务，直定具身模型能力指标与岗位人员能力标准',
+          accent: 'text-[#7862E8]',
+          border: 'border-[#D8CCFF]',
+        },
+        {
+          badge: '03 就业托底 · 贯通产教出口',
+          desc: '订单班考核直认与产线定向吸纳，构建高确定性产业就业保障',
+          accent: 'text-[#E66F33]',
+          border: 'border-[#F5D8C8]',
+        },
+      ];
 
-  const fiveElements = [
-    { idx: '01', name: '场景', desc: '工艺边界与环境约束' },
-    { idx: '02', name: '教具', desc: '真实工装与标准清单' },
-    { idx: '03', name: '动作步骤', desc: '原子技能颗粒度拆解' },
-    { idx: '04', name: '判定标准', desc: '可量化合格验收口径' },
-    { idx: '05', name: '示例视频', desc: '双视角标杆示范对照' },
-  ];
+  const fiveElements = isUniversity
+    ? [
+        { idx: '01', name: '产业真题', desc: '央国企真实工艺痛点' },
+        { idx: '02', name: '真机工装', desc: '多构型本体与标准台架' },
+        { idx: '03', name: '算法拆解', desc: '感知/力控/规划子课题' },
+        { idx: '04', name: '量化验收', desc: '企业级实测合格指标' },
+        { idx: '05', name: '基线数据', desc: '工业级多模态对照集' },
+      ]
+    : [
+        { idx: '01', name: '场景', desc: '工艺边界与环境约束' },
+        { idx: '02', name: '教具', desc: '真实工装与标准清单' },
+        { idx: '03', name: '动作步骤', desc: '原子技能颗粒度拆解' },
+        { idx: '04', name: '判定标准', desc: '可量化合格验收口径' },
+        { idx: '05', name: '示例视频', desc: '双视角标杆示范对照' },
+      ];
 
   return (
     <div className="h-full flex flex-col justify-between gap-2 relative">
-      {/* Top Executive Strip: 龙头企业「三维赋能」共建机制 */}
+      {/* Top Executive Strip */}
       <div className="shrink-0 bg-[#F7F9FE] border border-[#C9D6FF] rounded px-3 py-1.5 flex items-center gap-3">
         <div className="shrink-0 pr-3 border-r border-[#D6E0FA]">
           <div className="text-[11px] font-bold text-[#262E5C] leading-tight">
-            龙头企业「三维赋能」
+            {isUniversity ? '校企联合研发机制' : '龙头企业「三维赋能」'}
           </div>
           <div className="text-[9px] font-bold text-[#E66F33] mt-0.5">
-            景 · 训 · 岗 协同闭环
+            {isUniversity ? '企出题 · 校攻关 · 场赋能' : '景 · 训 · 岗 协同闭环'}
           </div>
         </div>
         <div className="flex-1 grid grid-cols-3 gap-2">
@@ -432,7 +483,9 @@ export const Slide10ConfirmedScenarios: React.FC = () => {
                       {sc.subCountLabel}
                     </div>
                     <div className="mt-1 inline-flex items-center max-w-full bg-[#EEF3FE] border border-[#D4E0FA] rounded px-1.5 py-0.5 text-[8.8px] font-bold text-[#262E5C] truncate">
-                      <span className="text-[#3559E0] shrink-0 mr-1">伙伴：</span>
+                      <span className="text-[#3559E0] shrink-0 mr-1">
+                        {isUniversity ? '出题企业：' : '伙伴：'}
+                      </span>
                       <span className="truncate">{sc.benchmark}</span>
                     </div>
                   </div>
@@ -503,13 +556,17 @@ export const Slide10ConfirmedScenarios: React.FC = () => {
                 <div className="flex items-center justify-between gap-2 text-[8.5px] text-slate-600">
                   <span className="truncate">
                     <strong className="text-[#E66F33]">
-                      {isXiongan ? '企景共建：' : '重庆：'}
+                      {isUniversity ? '联合研发：' : isXiongan ? '企景共建：' : '重庆：'}
                     </strong>
-                    {isXiongan ? sc.enterpriseCoBuild : sc.chongqingMapping}
+                    {isUniversity
+                      ? sc.universityMapping
+                      : isXiongan
+                        ? sc.enterpriseCoBuild
+                        : sc.chongqingMapping}
                   </span>
                   {isManufacturing && (
                     <span className="shrink-0 font-bold text-[#3559E0] font-mono-num">
-                      详见下页 P11 产线解剖 →
+                      {isUniversity ? '详见下页联合研发样板 →' : '详见下页 P11 产线解剖 →'}
                     </span>
                   )}
                 </div>
@@ -522,8 +579,12 @@ export const Slide10ConfirmedScenarios: React.FC = () => {
       {/* Bottom Task Book Five Elements + Pilot Rule */}
       <div className="shrink-0 bg-[#323D7A] text-white rounded px-3.5 py-1.5 flex items-center justify-between gap-3.5">
         <div className="shrink-0 pr-3 border-r border-white/15">
-          <div className="text-[11.5px] font-bold text-[#E66F33]">任务书五要素</div>
-          <div className="text-[9.5px] text-[#C7D4FF] mt-0.5">7大类11子场景标准固化</div>
+          <div className="text-[11.5px] font-bold text-[#E66F33]">
+            {isUniversity ? '联合研发真题五要素' : '任务书五要素'}
+          </div>
+          <div className="text-[9.5px] text-[#C7D4FF] mt-0.5">
+            {isUniversity ? '打通企业难题与高校科研' : '7大类11子场景标准固化'}
+          </div>
         </div>
 
         <div className="flex-1 grid grid-cols-5 gap-2">
@@ -539,8 +600,12 @@ export const Slide10ConfirmedScenarios: React.FC = () => {
         </div>
 
         <div className="shrink-0 pl-3 border-l border-white/15 text-right">
-          <div className="text-[10.5px] font-bold text-[#E66F33]">试采先跑 3–5 条</div>
-          <div className="text-[9.5px] text-[#C7D4FF]">跑不通先改步骤再放量</div>
+          <div className="text-[10.5px] font-bold text-[#E66F33]">
+            {isUniversity ? '小步快跑先验证' : '试采先跑 3–5 条'}
+          </div>
+          <div className="text-[9.5px] text-[#C7D4FF]">
+            {isUniversity ? '跑通基线即立横向课题' : '跑不通先改步骤再放量'}
+          </div>
         </div>
       </div>
 
@@ -586,7 +651,7 @@ export const Slide10ConfirmedScenarios: React.FC = () => {
  * P11 — Manufacturing Task Book Deep-Dive: Schneider Low-Voltage Discrete Line
  * ========================================================================== */
 export const Slide11SchneiderProductionLine: React.FC = () => {
-  const { isXiongan } = useDeckEdition();
+  const { isXiongan, isUniversity } = useDeckEdition();
   const [zoomPhoto, setZoomPhoto] = useState(false);
 
   const tasks = [
@@ -603,6 +668,7 @@ export const Slide11SchneiderProductionLine: React.FC = () => {
       ],
       equipment: '原材料货架 · 零件料盒 · 工艺工站A · 零件包/零件A · 空包装箱 · 黄色轨道',
       criteria: '物料错位自主纠偏 ≤±20mm · 作业高度 0–1.8m 全覆盖 · 适配 Cruzr Y1 / KUAVO 5-W',
+      universityRND: '非结构化货架 ±20mm 视觉自主纠偏与全身协同抓取（适配北交大/北科大视觉与控制课题组）',
     },
     {
       no: '任务二',
@@ -617,6 +683,7 @@ export const Slide11SchneiderProductionLine: React.FC = () => {
       ],
       equipment: '工艺工站A · 工艺工站B · 二层红蓝小料盒 · 零件包/零件A/零件B · 产线传送带',
       criteria: '六维力控超限急停 · 双目视觉定位微小零件 · 装配到位检测回传 MES · 适配 Walker S2 / 精灵G1',
+      universityRND: '微小零件双目位姿估计 + 六维力控柔顺插接（直撑 ICRA/IROS 顶会论文与企业横向项目）',
     },
     {
       no: '任务三',
@@ -631,6 +698,7 @@ export const Slide11SchneiderProductionLine: React.FC = () => {
       ],
       equipment: '包装箱摆放台 · 成品包装箱 · 标准栈板 · 栈板钢架',
       criteria: '栈板偏移与料箱歪斜纠偏 · 4×5 层间错缝稳态码垛 · 直连 WMS 回写库存 · 适配 KUAVO 5 / 精灵G1',
+      universityRND: '双臂重载稳态运动规划与错缝码垛策略优化（通过产线 WMS 验收，参研硕博优先录用）',
     },
   ];
 
@@ -926,44 +994,75 @@ export const Slide11SchneiderProductionLine: React.FC = () => {
                 {task.equipment}
               </div>
               <div className="text-[9px] text-slate-600 leading-snug">
-                <strong className={task.accentText}>验收与适配：</strong>
-                {task.criteria}
+                <strong className={task.accentText}>
+                  {isUniversity ? '校企联合攻关课题：' : '验收与适配：'}
+                </strong>
+                {isUniversity ? task.universityRND : task.criteria}
               </div>
             </div>
           </div>
         ))}
       </div>
 
-      {/* Bottom Executive Synthesis Strip: 龙头企业「三维赋能」产线实证 */}
+      {/* Bottom Executive Synthesis Strip */}
       <div className="shrink-0 bg-[#323D7A] text-white rounded px-3.5 py-2 flex items-center gap-3">
         <div className="shrink-0 pr-3 border-r border-white/15">
-          <div className="text-[11px] font-bold text-[#E66F33]">龙头企业「三维赋能」实证</div>
+          <div className="text-[11px] font-bold text-[#E66F33]">
+            {isUniversity ? '校企联合研发 · 三方共赢实证' : '龙头企业「三维赋能」实证'}
+          </div>
           <div className="text-[9.5px] text-[#C7D4FF] mt-0.5">
-            {isXiongan ? '单条真产线 → 标准化复制' : '真产线直通重庆“33618”'}
+            {isUniversity
+              ? '一条真产线 → 科研×育人×转化'
+              : isXiongan
+                ? '单条真产线 → 标准化复制'
+                : '真产线直通重庆“33618”'}
           </div>
         </div>
-        <div className="flex-1 grid grid-cols-3 gap-2">
-          <div className="bg-white/10 rounded px-2.5 py-1.5">
-            <div className="text-[10px] font-bold text-[#9FB8FF]">01 场景共建 · 筑牢真景基座</div>
-            <div className="text-[9px] text-white/90 mt-0.5 leading-snug">
-              1:1复刻三工站真实工装与节拍，沉淀 3 门场景课 + 3 组标定数据集
+        {isUniversity ? (
+          <div className="flex-1 grid grid-cols-3 gap-2">
+            <div className="bg-white/10 rounded px-2.5 py-1.5">
+              <div className="text-[10px] font-bold text-[#9FB8FF]">01 企业发榜出真题 · 告别纸上谈兵</div>
+              <div className="text-[9px] text-white/90 mt-0.5 leading-snug">
+                世界500强灯塔工厂开放真实工装与毫米级/力控验收口径，直供高价值科研命题
+              </div>
+            </div>
+            <div className="bg-white/10 rounded px-2.5 py-1.5">
+              <div className="text-[10px] font-bold text-[#D4C5FF]">02 高校攻关出成果 · 论文课题双丰收</div>
+              <div className="text-[9px] text-white/90 mt-0.5 leading-snug">
+                四校教研组依托现成真机与算力攻关 VLA/力控算法，高效产出顶会论文、专利与横向项目
+              </div>
+            </div>
+            <div className="bg-white/10 rounded px-2.5 py-1.5">
+              <div className="text-[10px] font-bold text-[#FFB088]">03 基地架桥促转化 · 参研直通名企</div>
+              <div className="text-[9px] text-white/90 mt-0.5 leading-snug">
+                加速实验室算法通过产线验收落地，参研硕博与本科生直接进入链主企业实习录用通道
+              </div>
             </div>
           </div>
-          <div className="bg-white/10 rounded px-2.5 py-1.5">
-            <div className="text-[10px] font-bold text-[#D4C5FF]">02 业务定训 · 锚定双维能力</div>
-            <div className="text-[9px] text-white/90 mt-0.5 leading-snug">
-              产线专家直定视觉/力控/MES 具身指标与 4 类转岗工程师能力标准
+        ) : (
+          <div className="flex-1 grid grid-cols-3 gap-2">
+            <div className="bg-white/10 rounded px-2.5 py-1.5">
+              <div className="text-[10px] font-bold text-[#9FB8FF]">01 场景共建 · 筑牢真景基座</div>
+              <div className="text-[9px] text-white/90 mt-0.5 leading-snug">
+                1:1复刻三工站真实工装与节拍，沉淀 3 门场景课 + 3 组标定数据集
+              </div>
+            </div>
+            <div className="bg-white/10 rounded px-2.5 py-1.5">
+              <div className="text-[10px] font-bold text-[#D4C5FF]">02 业务定训 · 锚定双维能力</div>
+              <div className="text-[9px] text-white/90 mt-0.5 leading-snug">
+                产线专家直定视觉/力控/MES 具身指标与 4 类转岗工程师能力标准
+              </div>
+            </div>
+            <div className="bg-white/10 rounded px-2.5 py-1.5">
+              <div className="text-[10px] font-bold text-[#FFB088]">03 就业托底 · 贯通产教出口</div>
+              <div className="text-[9px] text-white/90 mt-0.5 leading-snug">
+                {isXiongan
+                  ? '实景考评直认，定向输送至链主工厂与生态集成商产线岗位'
+                  : '实景考评直认，定向输送至重庆汽车、3C 笔电与装备链主产线'}
+              </div>
             </div>
           </div>
-          <div className="bg-white/10 rounded px-2.5 py-1.5">
-            <div className="text-[10px] font-bold text-[#FFB088]">03 就业托底 · 贯通产教出口</div>
-            <div className="text-[9px] text-white/90 mt-0.5 leading-snug">
-              {isXiongan
-                ? '实景考评直认，定向输送至链主工厂与生态集成商产线岗位'
-                : '实景考评直认，定向输送至重庆汽车、3C 笔电与装备链主产线'}
-            </div>
-          </div>
-        </div>
+        )}
       </div>
 
       {/* Optional Web-Only Real Photo Lightbox */}
@@ -1007,6 +1106,7 @@ export const Slide11SchneiderProductionLine: React.FC = () => {
  * P11 — Dedicated 6-Layer Twinverse4.0 Architecture (Fully Unfolded for PPT)
  * ========================================================================== */
 export const Slide11TwinverseArchitecture: React.FC = () => {
+  const { isUniversity } = useDeckEdition();
   const subsystems = [
     {
       id: 'robot-data',
@@ -1156,7 +1256,7 @@ export const Slide11TwinverseArchitecture: React.FC = () => {
                 </span>
               </div>
               <span className="text-[9.5px] font-semibold text-[#323D7A] shrink-0">
-                配套教材
+                {isUniversity ? '原生兼容开源栈 · 科研零阻力上真机' : '配套教材'}
               </span>
             </div>
 
@@ -1186,7 +1286,18 @@ export const Slide11TwinverseArchitecture: React.FC = () => {
           应用接入层
         </div>
         <div className="col-span-10 bg-white border border-[#E2E8F6] rounded p-1 grid grid-cols-3 gap-1.5">
-          {['管理员工作空间（基地总控与排期）', '讲师 / 助教中心（授课评估与抽检）', '学员 / 操作员中心（实操任务与证据）'].map((item) => (
+          {(isUniversity
+            ? [
+                '院系 / 教研组管理空间（课题排期与多租户算力隔离）',
+                '导师 / 博士后科研工作台（自研算法热插拔与 SwanLab 追踪）',
+                '学生实训与毕设空间（仿真评测、真机烧写与考评）',
+              ]
+            : [
+                '管理员工作空间（基地总控与排期）',
+                '讲师 / 助教中心（授课评估与抽检）',
+                '学员 / 操作员中心（实操任务与证据）',
+              ]
+          ).map((item) => (
             <div
               key={item}
               className="bg-[#3559E0] text-white rounded py-1.5 px-2 text-center text-[10.5px] font-bold flex items-center justify-center"
@@ -1202,7 +1313,9 @@ export const Slide11TwinverseArchitecture: React.FC = () => {
         <div className="col-span-2 bg-[#3559E0] text-white rounded flex flex-col items-center justify-center text-[11px] font-bold px-2 text-center leading-tight">
           <span>六大业务</span>
           <span>子系统</span>
-          <span className="text-[8.5px] font-normal text-[#C7D4FF] mt-0.5">教 · 训 · 考闭环</span>
+          <span className="text-[8.5px] font-normal text-[#C7D4FF] mt-0.5">
+            {isUniversity ? '科研 · 实训闭环' : '教 · 训 · 考闭环'}
+          </span>
         </div>
         <div className="col-span-10 bg-white border border-[#E2E8F6] rounded p-1 grid grid-cols-6 gap-1.5">
           {subsystems.map((sub, idx) => (
@@ -1294,11 +1407,15 @@ export const Slide11TwinverseArchitecture: React.FC = () => {
           </div>
           <div className="col-span-3 bg-[#323D7A] text-white rounded py-1.5 px-2 text-center flex flex-col justify-center">
             <div className="text-[10.5px] font-bold">GPU 算力集群</div>
-            <div className="text-[8.5px] text-[#B8CAFF]">RTX5090 主服 + 27台移动节点</div>
+            <div className="text-[8.5px] text-[#B8CAFF]">
+              {isUniversity ? 'RTX5090 主服 + 27节点（824GB显存）' : 'RTX5090 主服 + 27台移动节点'}
+            </div>
           </div>
           <div className="col-span-3 bg-[#323D7A] text-white rounded py-1.5 px-2 text-center flex flex-col justify-center">
             <div className="text-[10.5px] font-bold">分布式存储</div>
-            <div className="text-[8.5px] text-[#B8CAFF]">160TB 主备模数空间 + 密文池</div>
+            <div className="text-[8.5px] text-[#B8CAFF]">
+              {isUniversity ? '160TB 高校多租户科研数据池' : '160TB 主备模数空间 + 密文池'}
+            </div>
           </div>
         </div>
       </div>
@@ -1408,7 +1525,7 @@ export const Slide11TwinverseArchitecture: React.FC = () => {
  * P12 — Standalone 56-Course System & 10 Published Textbook Covers Showcase
  * ========================================================================== */
 export const Slide12CourseTextbooks: React.FC = () => {
-  const { isXiongan } = useDeckEdition();
+  const { isXiongan, isUniversity } = useDeckEdition();
   const [inspectBook, setInspectBook] = useState<CourseTextbookItem | null>(null);
 
   return (
@@ -1426,7 +1543,7 @@ export const Slide12CourseTextbooks: React.FC = () => {
         </div>
 
         <span className="text-[11px] font-semibold text-[#323D7A] shrink-0">
-          实训系列教材 · 开箱即教
+          {isUniversity ? '开箱嵌入培养方案 · 支持校企联编规划教材' : '实训系列教材 · 开箱即教'}
         </span>
       </div>
 
@@ -1463,7 +1580,7 @@ export const Slide12CourseTextbooks: React.FC = () => {
             <div className="shrink-0 bg-white border-t border-[#E6ECFA] px-2.5 py-1.5">
               <div className="text-[11px] font-bold text-[#262E5C] truncate">{book.title}</div>
               <div className="text-[9.5px] text-[#3559E0] font-medium truncate mt-0.5">
-                {isXiongan ? book.generalFit : book.chongqingFit}
+                {isUniversity ? book.universityFit : isXiongan ? book.generalFit : book.chongqingFit}
               </div>
             </div>
           </button>
@@ -1474,11 +1591,18 @@ export const Slide12CourseTextbooks: React.FC = () => {
       <div className="shrink-0 bg-[#323D7A] text-white rounded px-4 py-2 flex items-center justify-between gap-4">
         <div className="flex items-center gap-2 text-[11px]">
           <BookOpen className="w-4 h-4 text-[#E66F33] shrink-0" />
-          <span>
-            <strong className="text-[#E66F33]">同一门场景任务课 · 三训共用：</strong>
-            实训系列教材与 56 门课程直接挂载至 ClassMgm 与任务书引擎，学员实操即产出真机技能与定版数据，
-            {isXiongan ? '合作高校/职院与区域实训中心开箱即教。' : '重庆高校/职院开箱即教。'}
-          </span>
+          {isUniversity ? (
+            <span>
+              <strong className="text-[#E66F33]">对高校教研的三大直接价值：</strong>
+              ① 开箱补齐具身新专业课程与真机实验包；② 联合四校教授修订出版“十五五”规划教材与申报一流课程；③ 直供毕业设计工业真题库与国赛/白名单赛事辅导。
+            </span>
+          ) : (
+            <span>
+              <strong className="text-[#E66F33]">同一门场景任务课 · 三训共用：</strong>
+              实训系列教材与 56 门课程直接挂载至 ClassMgm 与任务书引擎，学员实操即产出真机技能与定版数据，
+              {isXiongan ? '合作高校/职院与区域实训中心开箱即教。' : '重庆高校/职院开箱即教。'}
+            </span>
+          )}
         </div>
       </div>
 
@@ -1534,10 +1658,18 @@ export const Slide12CourseTextbooks: React.FC = () => {
                   </div>
                   <div className="bg-[#FFF8F4] border border-[#F5D8C8] rounded p-2.5">
                     <div className="text-[10.5px] font-bold text-[#E66F33]">
-                      {isXiongan ? '行业教学与岗位适配' : '重庆“33618”教学与产业适配'}
+                      {isUniversity
+                        ? '高校教研与学科适配'
+                        : isXiongan
+                          ? '行业教学与岗位适配'
+                          : '重庆“33618”教学与产业适配'}
                     </div>
                     <div className="text-xs text-slate-700 mt-0.5 leading-snug">
-                      {isXiongan ? inspectBook.generalFit : inspectBook.chongqingFit}
+                      {isUniversity
+                        ? inspectBook.universityFit
+                        : isXiongan
+                          ? inspectBook.generalFit
+                          : inspectBook.chongqingFit}
                     </div>
                   </div>
                 </div>
@@ -1554,7 +1686,7 @@ export const Slide12CourseTextbooks: React.FC = () => {
  * P13 — Standalone 48-Robot Heterogeneous Embodied Fleet Gallery (10 Models)
  * ========================================================================== */
 export const Slide13RobotFleet: React.FC = () => {
-  const { isXiongan } = useDeckEdition();
+  const { isXiongan, isUniversity } = useDeckEdition();
   const [inspectRobot, setInspectRobot] = useState<RobotHardwareItem | null>(null);
   const [inspectAngle, setInspectAngle] = useState<'primary' | 'secondary'>('primary');
 
@@ -1578,7 +1710,7 @@ export const Slide13RobotFleet: React.FC = () => {
           </span>
         </div>
         <span className="text-[11px] font-bold text-[#E66F33] shrink-0">
-          跨品牌开放中立 · 不绑定单一厂商
+          {isUniversity ? '高校零采购经费 · 破解单一机型科研瓶颈' : '跨品牌开放中立 · 不绑定单一厂商'}
         </span>
       </div>
 
@@ -1625,7 +1757,7 @@ export const Slide13RobotFleet: React.FC = () => {
                 </span>
               </div>
               <div className="text-[9.5px] text-slate-600 truncate mt-0.5">
-                {isXiongan ? robot.generalFit : robot.chongqingFit}
+                {isUniversity ? robot.universityFit : isXiongan ? robot.generalFit : robot.chongqingFit}
               </div>
             </div>
           </button>
@@ -1636,13 +1768,20 @@ export const Slide13RobotFleet: React.FC = () => {
       <div className="shrink-0 bg-[#323D7A] text-white rounded px-4 py-2 flex items-center justify-between gap-4">
         <div className="flex items-center gap-2 text-[11px]">
           <ShieldCheck className="w-4 h-4 text-[#E66F33] shrink-0" />
-          <span>
-            <strong className="text-[#E66F33]">开放中立的跨本体底座：</strong>
-            全面兼容优必选、乐聚、智元、自变量、云深处及睿尔曼力控臂，
-            {isXiongan
-              ? '支持各区域及行业机器人生态新机型即插即用接入。'
-              : '支持重庆本地及成渝机器人生态新机型即插即用接入。'}
-          </span>
+          {isUniversity ? (
+            <span>
+              <strong className="text-[#E66F33]">对高校科研与学科的三大吸引力：</strong>
+              ① 省去千万级采购与维保负担；② 一次性提供稀缺的“跨本体泛化（Cross-Embodiment）”顶会实验集群；③ 强力背书重点实验室与国家重大专项申报。
+            </span>
+          ) : (
+            <span>
+              <strong className="text-[#E66F33]">开放中立的跨本体底座：</strong>
+              全面兼容优必选、乐聚、智元、自变量、云深处及睿尔曼力控臂，
+              {isXiongan
+                ? '支持各区域及行业机器人生态新机型即插即用接入。'
+                : '支持重庆本地及成渝机器人生态新机型即插即用接入。'}
+            </span>
+          )}
         </div>
         <span className="shrink-0 text-[10px] font-mono-num text-[#B8CAFF]">
           5大品牌 · 10款主力机型实拍
@@ -1707,10 +1846,18 @@ export const Slide13RobotFleet: React.FC = () => {
                   </div>
                   <div className="bg-[#FFF8F4] border border-[#F5D8C8] rounded p-2.5">
                     <div className="text-[10.5px] font-bold text-[#E66F33]">
-                      {isXiongan ? '行业与场景适配定位' : '重庆落地契合度'}
+                      {isUniversity
+                        ? '高校科研与课题适配'
+                        : isXiongan
+                          ? '行业与场景适配定位'
+                          : '重庆落地契合度'}
                     </div>
                     <div className="text-xs text-slate-700 mt-0.5 leading-snug">
-                      {isXiongan ? inspectRobot.generalFit : inspectRobot.chongqingFit}
+                      {isUniversity
+                        ? inspectRobot.universityFit
+                        : isXiongan
+                          ? inspectRobot.generalFit
+                          : inspectRobot.chongqingFit}
                     </div>
                   </div>
                 </div>

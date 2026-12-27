@@ -28,9 +28,10 @@ import {
 
 interface SlideRendererProps {
   slide: SlideMeta;
+  totalSlides?: number;
 }
 
-export const SlideRenderer: React.FC<SlideRendererProps> = ({ slide }) => {
+export const SlideRenderer: React.FC<SlideRendererProps> = ({ slide, totalSlides = SLIDES.length }) => {
   const isCoverVariant = slide.id === 1 || slide.id === SLIDES.length;
 
   const renderContent = () => {
@@ -74,7 +75,7 @@ export const SlideRenderer: React.FC<SlideRendererProps> = ({ slide }) => {
       case 19:
         return <Slide20ChongqingBlueprint />;
       case 20:
-        return <Slide21Closing />;
+        return <Slide21Closing totalSlides={totalSlides} />;
       default:
         return null;
     }
@@ -83,7 +84,7 @@ export const SlideRenderer: React.FC<SlideRendererProps> = ({ slide }) => {
   return (
     <SlideShell
       slide={slide}
-      totalSlides={SLIDES.length}
+      totalSlides={totalSlides}
       variant={isCoverVariant ? 'cover' : 'light'}
     >
       {renderContent()}

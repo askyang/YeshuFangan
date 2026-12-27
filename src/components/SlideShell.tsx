@@ -48,7 +48,7 @@ export const SlideShell: React.FC<SlideShellProps> = ({
         <div className="shrink-0 flex items-center gap-3.5 pl-4">
           <div className="flex items-center gap-1 text-xs font-mono-num pr-3.5 border-r border-[#E2E8F6]">
             <span className="text-[#3559E0] font-bold">
-              {String(slide.id).padStart(2, '0')}
+              {String(slide.displayNumber ?? slide.id).padStart(2, '0')}
             </span>
             <span className="text-slate-300">/</span>
             <span className="text-slate-400">{String(totalSlides).padStart(2, '0')}</span>
