@@ -1,0 +1,1750 @@
+import React, { useState } from 'react';
+import { BookOpen, Eye, ShieldCheck, X } from 'lucide-react';
+import { CONFIRMED_SCENARIOS } from '../../data/deckData';
+import { useDeckEdition } from '../../context/DeckEditionContext';
+import gpuComputeClusterImg from '../../assets/images/gpu_compute_cluster_1798302740689.jpg';
+import distributedStorageArrayImg from '../../assets/images/distributed_storage_array_1798302741579.jpg';
+import agibotG2WhiteBgImg from '../../assets/images/agibot_g2_white_bg_1798303948007.jpg';
+
+interface RobotHardwareItem {
+  id: string;
+  brand: string;
+  model: string;
+  category: 'bipedal' | 'wheeled' | 'quadruped';
+  categoryLabel: string;
+  primaryImg: string;
+  secondaryImg?: string;
+  secondaryLabel?: string;
+  darkStage?: boolean;
+  role: string;
+  scenarios: string;
+  generalFit: string;
+  chongqingFit: string;
+}
+
+interface CourseTextbookItem {
+  id: string;
+  code: string;
+  title: string;
+  prefix: string;
+  track: 'core' | 'scenario';
+  trackLabel: string;
+  coverImg: string;
+  scenarioPool: string;
+  subScenarios: string;
+  twinModules: string;
+  generalFit: string;
+  chongqingFit: string;
+}
+
+const COURSE_TEXTBOOKS: CourseTextbookItem[] = [
+  {
+    id: 'book-01',
+    code: '01',
+    prefix: '具身智能机器人',
+    title: '数据采集与示范实践',
+    track: 'core',
+    trackLabel: '通用步骤',
+    coverImg: '/assets/aistudio/cover-01_3cbdaa81.jpg',
+    scenarioPool: '7门通用步骤 · 全场景共用',
+    subScenarios: 'VR/主从遥操、UMI/Ego 第一视角采集、25% 抽检质控与三源成集规范',
+    twinModules: 'Robot-Data 数采平台 + OPC 近源加密网关',
+    generalFit: '批量培养具身数采与数据质检工程师',
+    chongqingFit: '批量培养重庆具身数采与质检工程师',
+  },
+  {
+    id: 'book-02',
+    code: '02',
+    prefix: '机器人',
+    title: '应用开发与系统部署',
+    track: 'core',
+    trackLabel: '通用步骤',
+    coverImg: '/assets/aistudio/cover-02_2796f36e.jpg',
+    scenarioPool: '7门通用步骤 · 全场景共用',
+    subScenarios: '推理模型训练、SimME 仿真搭建、轮式/足式运控与真机部署联调',
+    twinModules: 'Robot ME + TrainMgm + SimME2.0',
+    generalFit: '支撑高校算法二开与 OPC 创业研发',
+    chongqingFit: '支撑重庆高校二开与 OPC 创业研发',
+  },
+  {
+    id: 'book-03',
+    code: '03',
+    prefix: '机器人',
+    title: '装配标定与维护维修',
+    track: 'core',
+    trackLabel: '通用步骤',
+    coverImg: '/assets/aistudio/cover-03_e0162912.jpg',
+    scenarioPool: '7门通用步骤 · 全场景共用',
+    subScenarios: '本体机械拆装、关节/视觉传感器标定、故障诊断排障与安全急停考核',
+    twinModules: 'DTStudio 设备运维 SOP（三维虚拟拆装）',
+    generalFit: '夯实产线 FAE 与本体运维保障队伍',
+    chongqingFit: '夯实重庆产线 FAE 与运维保障队伍',
+  },
+  {
+    id: 'book-04',
+    code: '04',
+    prefix: '具身智能',
+    title: '城市服务机器人应用',
+    track: 'scenario',
+    trackLabel: '城市服务',
+    coverImg: '/assets/aistudio/cover-04_d9cfbae8.jpg',
+    scenarioPool: '城市服务大类 · 3个子场景',
+    subScenarios: '02 地下管廊巡检 · 03 火灾/事故侦检救援 · 04 林业巡检与配送',
+    twinModules: 'Robot ME + 四足/轮足多地形导航栈',
+    generalFit: '适配城市管廊、应急消防与智慧园林',
+    chongqingFit: '直击重庆 8D 山地隧道管网与消防应急',
+  },
+  {
+    id: 'book-05',
+    code: '05',
+    prefix: '具身智能机器人',
+    title: '能源电力巡检机器人',
+    track: 'scenario',
+    trackLabel: '能源电力',
+    coverImg: '/assets/aistudio/cover-05_9e34bd34.jpg',
+    scenarioPool: '能源电力大类 · 1个子场景',
+    subScenarios: '06 电力巡检运维（配/输/变电站开关柜识别、红外测温与倒闸辅助）',
+    twinModules: 'Robot-Data + SimME2.0 变电实景仿真',
+    generalFit: '服务输变电厂站、电网与储能场站运维',
+    chongqingFit: '服务成渝特高压电网与水电/储能场站',
+  },
+  {
+    id: 'book-06',
+    code: '06',
+    prefix: '具身智能机器人',
+    title: '物流分拣机器人操作',
+    track: 'scenario',
+    trackLabel: '物流分拣',
+    coverImg: '/assets/aistudio/cover-06_364899d6.jpg',
+    scenarioPool: '物流分拣大类 · 1个子场景',
+    subScenarios: '05 仓储分拣与园区物流搬运（异形包裹识别、柔顺抓取与无人转运）',
+    twinModules: 'TrainMgm (VLA分拣策略) + 轮式双臂本体',
+    generalFit: '赋能区域物流枢纽与保税仓智能分拨',
+    chongqingFit: '赋能西部陆海新通道与保税港智能分拨',
+  },
+  {
+    id: 'book-07',
+    code: '07',
+    prefix: '具身智能机器人',
+    title: '石油石化作业机器人',
+    track: 'scenario',
+    trackLabel: '石油石化',
+    coverImg: '/assets/aistudio/cover-07_12d23bf0.jpg',
+    scenarioPool: '石油石化大类 · 1个子场景',
+    subScenarios: '07 炼化装置区巡检与高危阀门操作（仪表读数、旋钮开合与防爆规程）',
+    twinModules: 'Robot-Data + 工业级防护四足/操作臂',
+    generalFit: '面向炼化装置区与高危化工园区运维',
+    chongqingFit: '面向川渝天然气化工与长寿化工园区',
+  },
+  {
+    id: 'book-08',
+    code: '08',
+    prefix: '具身智能机器人',
+    title: '特种作业机器人集成',
+    track: 'scenario',
+    trackLabel: '有限空间',
+    coverImg: '/assets/aistudio/cover-08_5e54c8c2.jpg',
+    scenarioPool: '有限空间作业 · 1个子场景',
+    subScenarios: '08 船舶分段/舱室受限空间焊接与特种多机协同加工',
+    twinModules: 'SimME2.0 受限空间碰撞仿真 + 多轴控制',
+    generalFit: '适配船舶重工与高端装备密闭焊接工位',
+    chongqingFit: '适配重庆高端装备与内河船舶密闭工位',
+  },
+  {
+    id: 'book-09',
+    code: '09',
+    prefix: '具身智能机器人',
+    title: '智能制造机器人工位',
+    track: 'scenario',
+    trackLabel: '智能制造',
+    coverImg: '/assets/aistudio/cover-09_15015b3b.jpg',
+    scenarioPool: '制造大类 · 3个子场景',
+    subScenarios: '09 产线上下料 · 10 电气件精密装配与2C测试 · 11 料箱拆码垛',
+    twinModules: '全栈六大子系统 · 产线级双足/轮式集群',
+    generalFit: '锚定汽车、3C电子与离散制造灯塔产线',
+    chongqingFit: '锚定“33618”汽车、3C 笔电灯塔产线',
+  },
+  {
+    id: 'book-10',
+    code: '10',
+    prefix: '具身智能',
+    title: '迎宾导览机器人交互',
+    track: 'scenario',
+    trackLabel: '迎宾导览',
+    coverImg: '/assets/aistudio/cover-10_7b49dcee.jpg',
+    scenarioPool: '迎宾导览大类 · 1个子场景',
+    subScenarios: '01 展厅迎宾讲解与宾客导览（多模态语音交互、动态避障引领）',
+    twinModules: 'ClassMgm + 多模态大模型交互引擎',
+    generalFit: '用于政务展厅与科创园区示范接待交互',
+    chongqingFit: '用于重庆政务展厅与科创园区示范接待',
+  },
+];
+
+const SCENARIO_PILLS = [
+  { name: '智能制造', sub: '3子场景' },
+  { name: '城市服务', sub: '3子场景' },
+  { name: '石油石化', sub: '1子场景' },
+  { name: '能源电力', sub: '1子场景' },
+  { name: '物流分拣', sub: '1子场景' },
+  { name: '有限空间', sub: '1子场景' },
+  { name: '迎宾导览', sub: '1子场景' },
+];
+
+const ROBOT_FLEET_MODELS: RobotHardwareItem[] = [
+  {
+    id: 'walker-s2',
+    brand: '优必选',
+    model: 'Walker S2',
+    category: 'bipedal',
+    categoryLabel: '双足人形',
+    primaryImg: '/assets/aistudio/_____-___-WalkerS2-img1_2511ab17.jpg',
+    secondaryImg: '/assets/aistudio/_____-___-WalkerS2-img2_29a17658.jpg',
+    secondaryLabel: '正视全身图',
+    role: '工业全尺寸双足搬运、总装产线质检与全身协同作业',
+    scenarios: '智能制造 · 汽车/装备产线',
+    generalFit: '适配新能源整车总装与装备搬运实训',
+    chongqingFit: '契合重庆智能网联新能源汽车总装实训',
+  },
+  {
+    id: 'walker-c1',
+    brand: '优必选',
+    model: 'Walker C1',
+    category: 'bipedal',
+    categoryLabel: '双足人形',
+    primaryImg: '/assets/aistudio/___-___-WalkerC1-img2_f3bff011.jpg',
+    role: '通用双足人形交互、步态控制与多模态任务验证',
+    scenarios: '综合实训 · 交互与导览',
+    generalFit: '支撑高校及职院通识与运控教学实训',
+    chongqingFit: '支撑高校及职院通识与运控教学实训',
+  },
+  {
+    id: 'roban-2',
+    brand: '乐聚',
+    model: 'Roban 2',
+    category: 'bipedal',
+    categoryLabel: '双足人形',
+    primaryImg: '/assets/aistudio/___-__-Roban2-img2_685fd5f2.jpg',
+    secondaryImg: '/assets/aistudio/___-__-Roban2-img1_f89663ce.jpg',
+    secondaryLabel: '标准站姿图',
+    role: '高动态敏捷步态、开源二次开发与双足运控算法验证',
+    scenarios: '运控教研 · 竞赛与二开',
+    generalFit: '适配 OPC 创业团队与高校算法二开',
+    chongqingFit: '适配 OPC 创业团队与高校算法二开',
+  },
+  {
+    id: 'lingxi-x2',
+    brand: '智元',
+    model: '灵犀 X2',
+    category: 'bipedal',
+    categoryLabel: '双足人形',
+    primaryImg: '/assets/aistudio/___-__-__X2-img2_daf4097a.jpg',
+    secondaryImg: '/assets/aistudio/___-__-__X2-img1_4ac5164c.jpg',
+    secondaryLabel: '正面标准图',
+    role: '轻量化灵巧双足交互、人机协同与多模态情感交互训练',
+    scenarios: '公园巡检 · 园区服务',
+    generalFit: '赋能智慧园区巡检与展厅交互导览',
+    chongqingFit: '赋能重庆智慧园区巡检与展厅导览',
+  },
+  {
+    id: 'cruzr-y1',
+    brand: '优必选',
+    model: 'Cruzr Y1',
+    category: 'wheeled',
+    categoryLabel: '轮式双臂',
+    primaryImg: '/assets/aistudio/__-___-CruzrY1-img2_64424f29.jpg',
+    secondaryImg: '/assets/aistudio/__-___-CruzrY1-img1_2bfde6ca.jpg',
+    secondaryLabel: '精工暗场特写',
+    role: '重载工业轮式双臂协同、料箱分拣与高节拍产线上下料',
+    scenarios: '智能制造 · 工业装配',
+    generalFit: '直连 3C 电子与离散工业精密装配产线',
+    chongqingFit: '直连重庆 3C 笔电与精密装配产线',
+  },
+  {
+    id: 'kuavo-5w',
+    brand: '乐聚',
+    model: 'Kuavo 5-W',
+    category: 'wheeled',
+    categoryLabel: '轮式双臂',
+    primaryImg: '/assets/aistudio/__-__-Kuavo5w-img2_b8a7ecfb.jpg',
+    secondaryImg: '/assets/aistudio/__-__-Kuavo5w-img1_4370400a.jpg',
+    secondaryLabel: '核心部件拆解图',
+    role: '全向移动底盘 + ±180°腰部自由度，工业级高频遥操数采',
+    scenarios: '快递物流 · 仓储分拣',
+    generalFit: '支撑物流分拨中心柔性拆码垛与分拣',
+    chongqingFit: '支撑西部陆海新通道智慧物流分拣',
+  },
+  {
+    id: 'jingling-g2',
+    brand: '智元',
+    model: '精灵 G2',
+    category: 'wheeled',
+    categoryLabel: '轮式双臂',
+    primaryImg: agibotG2WhiteBgImg,
+    secondaryImg: '/assets/aistudio/__-__-__G2-img1_f30153dd.jpg',
+    secondaryLabel: '功能特性总览',
+    role: '工业级交互式双臂具身作业、精密操作与场景化服务部署',
+    scenarios: '智能制造 · 柔性作业',
+    generalFit: '面向多品种小批量柔性产线实训作业',
+    chongqingFit: '面向重庆多品种小批量柔性产线实训',
+  },
+  {
+    id: 'liangzi-1pro',
+    brand: '自变量',
+    model: '量子 1 号 Pro',
+    category: 'wheeled',
+    categoryLabel: '轮式双臂',
+    primaryImg: '/assets/aistudio/__-___-__1_Pro-img1_b46810eb.jpg',
+    secondaryImg: '/assets/aistudio/__-___-__1_Pro-img2_0cd9e915.jpg',
+    secondaryLabel: '全景正视图',
+    role: '端到端具身大模型原生数采本体，高质量精细双臂轨迹采集',
+    scenarios: '大模型数采 · 灵巧操作',
+    generalFit: '直连 OPC 网关沉淀高价值 VLA 数据',
+    chongqingFit: '直连 OPC 网关沉淀高价值 VLA 数据',
+  },
+  {
+    id: 'shanmao-m20',
+    brand: '云深处',
+    model: '山猫 M20',
+    category: 'quadruped',
+    categoryLabel: '轮足四足',
+    primaryImg: '/assets/aistudio/___-__-___-__M20-img1_a756ed76.jpg',
+    secondaryImg: '/assets/aistudio/___-__-___-__M20-img2_75c05b11.jpg',
+    secondaryLabel: '全域作业实景',
+    role: '轮足复合高速机动与复杂坡道越障，全天候应急与能源巡检',
+    scenarios: '能源电力 · 应急消防',
+    generalFit: '契合复杂地形应急侦检与变电站巡检',
+    chongqingFit: '契合重庆山地立体地形与变电站巡检',
+  },
+  {
+    id: 'jueying-x30',
+    brand: '云深处',
+    model: '绝影 X30',
+    category: 'quadruped',
+    categoryLabel: '工业四足',
+    primaryImg: '/assets/aistudio/___-__-___-__X30-img2_772be2e7.jpg',
+    secondaryImg: '/assets/aistudio/___-__-___-__X30-img1_5d16ec8e.jpg',
+    secondaryLabel: '正面工业特写',
+    role: 'IP67 工业级防护四足狗，专攻管廊台阶、石化高危与暗光巡检',
+    scenarios: '石油石化 · 市政管廊',
+    generalFit: '复刻至综合管廊与高危石化装置区',
+    chongqingFit: '复刻至重庆综合管廊与长寿化工园区',
+  },
+];
+
+/* ============================================================================
+ * P10 — Complete Static 7-Category · 11-Sub-Scenario Master Matrix (Zero Repeats)
+ * ========================================================================== */
+export const Slide10ConfirmedScenarios: React.FC = () => {
+  const { isXiongan } = useDeckEdition();
+  const [showModulesModal, setShowModulesModal] = useState(false);
+
+  const enterprisePillars = [
+    {
+      badge: '01 场景共建 · 筑牢真景基座',
+      desc: '央国企与龙头导入真实工艺、工装与验收口径，确保场景真实有效',
+      accent: 'text-[#3559E0]',
+      border: 'border-[#C9D6FF]',
+    },
+    {
+      badge: '02 业务定训 · 锚定双维能力',
+      desc: '企业最懂一线业务，直定具身模型能力指标与岗位人员能力标准',
+      accent: 'text-[#7862E8]',
+      border: 'border-[#D8CCFF]',
+    },
+    {
+      badge: '03 就业托底 · 贯通产教出口',
+      desc: '订单班考核直认与产线定向吸纳，构建高确定性产业就业保障',
+      accent: 'text-[#E66F33]',
+      border: 'border-[#F5D8C8]',
+    },
+  ];
+
+  const fiveElements = [
+    { idx: '01', name: '场景', desc: '工艺边界与环境约束' },
+    { idx: '02', name: '教具', desc: '真实工装与标准清单' },
+    { idx: '03', name: '动作步骤', desc: '原子技能颗粒度拆解' },
+    { idx: '04', name: '判定标准', desc: '可量化合格验收口径' },
+    { idx: '05', name: '示例视频', desc: '双视角标杆示范对照' },
+  ];
+
+  return (
+    <div className="h-full flex flex-col justify-between gap-2 relative">
+      {/* Top Executive Strip: 龙头企业「三维赋能」共建机制 */}
+      <div className="shrink-0 bg-[#F7F9FE] border border-[#C9D6FF] rounded px-3 py-1.5 flex items-center gap-3">
+        <div className="shrink-0 pr-3 border-r border-[#D6E0FA]">
+          <div className="text-[11px] font-bold text-[#262E5C] leading-tight">
+            龙头企业「三维赋能」
+          </div>
+          <div className="text-[9px] font-bold text-[#E66F33] mt-0.5">
+            景 · 训 · 岗 协同闭环
+          </div>
+        </div>
+        <div className="flex-1 grid grid-cols-3 gap-2">
+          {enterprisePillars.map((p) => (
+            <div
+              key={p.badge}
+              className={`bg-white rounded border ${p.border} px-2.5 py-1 flex flex-col justify-center`}
+            >
+              <div className={`text-[10px] font-bold ${p.accent} leading-tight`}>{p.badge}</div>
+              <div className="text-[9px] text-slate-600 mt-0.5 truncate">{p.desc}</div>
+            </div>
+          ))}
+        </div>
+        <button
+          type="button"
+          onClick={() => setShowModulesModal(true)}
+          className="no-print shrink-0 inline-flex items-center gap-1 px-2 py-1.5 rounded bg-white border border-[#C9D6FF] hover:border-[#3559E0] text-[9.5px] font-bold text-[#3559E0] transition-colors cursor-pointer"
+          title="查看实景落地测试模块与合作伙伴清单原图"
+        >
+          <Eye className="w-3 h-3" />
+          <span>实景模块图</span>
+        </button>
+      </div>
+
+      {/* 7 Categories × 11 Sub-Scenarios (4x2 Grid; #01 Smart Manufacturing spans 2 cols) */}
+      <div className="flex-1 min-h-0 grid grid-cols-4 grid-rows-2 gap-2">
+        {CONFIRMED_SCENARIOS.map((sc, idx) => {
+          const isManufacturing = idx === 0;
+          const isMultiSub = sc.subScenarios.length > 1;
+
+          return (
+            <div
+              key={sc.id}
+              className={`rounded border p-2 flex flex-col justify-between min-h-0 ${
+                isManufacturing
+                  ? 'col-span-2 bg-[#F7F9FE] border-[#3559E0]'
+                  : 'bg-white border-[#E2E8F6]'
+              }`}
+            >
+              <div className="flex flex-col min-h-0">
+                {/* Top Header + Named Partner Badge + Engineering Scene Illustration */}
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-baseline gap-1.5">
+                      <span className="text-[10.5px] font-mono-num font-bold text-[#E66F33]">
+                        {sc.code}
+                      </span>
+                      <h3 className="text-[12px] font-bold text-[#262E5C] truncate">
+                        {sc.category}
+                      </h3>
+                    </div>
+                    <div className="text-[8.8px] font-medium text-[#3559E0] mt-0.5 truncate">
+                      {sc.subCountLabel}
+                    </div>
+                    <div className="mt-1 inline-flex items-center max-w-full bg-[#EEF3FE] border border-[#D4E0FA] rounded px-1.5 py-0.5 text-[8.8px] font-bold text-[#262E5C] truncate">
+                      <span className="text-[#3559E0] shrink-0 mr-1">伙伴：</span>
+                      <span className="truncate">{sc.benchmark}</span>
+                    </div>
+                  </div>
+
+                  {/* Cropped Upper Engineering Scene Art */}
+                  <div
+                    className={`shrink-0 rounded border border-[#E2E8F6] bg-[#F2F5FC] overflow-hidden ${
+                      isManufacturing ? 'w-[128px] h-[68px]' : 'w-[92px] h-[52px]'
+                    }`}
+                  >
+                    <img
+                      src={sc.sceneImg}
+                      alt={`${sc.category}工程场景示意图`}
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover object-[50%_12%]"
+                    />
+                  </div>
+                </div>
+
+                {/* Sub-Scenarios & Hard Engineering Capabilities */}
+                {isManufacturing ? (
+                  <div className="mt-1.5 grid grid-cols-3 gap-1.5">
+                    {sc.subScenarios.map((sub) => (
+                      <div
+                        key={sub.title}
+                        className="bg-white border border-[#DCE5FA] rounded px-2 py-1"
+                      >
+                        <div className="text-[9.5px] font-bold text-[#262E5C] truncate">
+                          {sub.title}
+                        </div>
+                        <div className="text-[8.5px] text-slate-600 leading-snug mt-0.5 line-clamp-2">
+                          {sub.spec}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ) : isMultiSub ? (
+                  <div className="mt-1 space-y-0.5">
+                    {sc.subScenarios.map((sub) => (
+                      <div key={sub.title} className="text-[9px] text-slate-700 leading-tight truncate">
+                        <span className="font-bold text-[#262E5C]">{sub.title}：</span>
+                        <span className="text-slate-600">{sub.spec}</span>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="mt-1">
+                    <div className="text-[9.5px] font-bold text-[#262E5C] truncate">
+                      {sc.subScenarios[0].title}
+                    </div>
+                    <div className="text-[9px] text-slate-600 leading-snug mt-0.5 line-clamp-2">
+                      {sc.subScenarios[0].spec}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Hardware · Target Roles · Co-Build / Mapping Footer */}
+              <div className="mt-1 pt-1 border-t border-[#E6ECFA] space-y-0.5">
+                <div className="text-[8.5px] text-slate-600 truncate">
+                  <strong className="text-[#323D7A]">本体：</strong>
+                  {sc.hardware}
+                </div>
+                <div className="text-[8.5px] text-slate-600 truncate">
+                  <strong className="text-[#3559E0]">岗位：</strong>
+                  {sc.roles}
+                </div>
+                <div className="flex items-center justify-between gap-2 text-[8.5px] text-slate-600">
+                  <span className="truncate">
+                    <strong className="text-[#E66F33]">
+                      {isXiongan ? '企景共建：' : '重庆：'}
+                    </strong>
+                    {isXiongan ? sc.enterpriseCoBuild : sc.chongqingMapping}
+                  </span>
+                  {isManufacturing && (
+                    <span className="shrink-0 font-bold text-[#3559E0] font-mono-num">
+                      详见下页 P11 产线解剖 →
+                    </span>
+                  )}
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Bottom Task Book Five Elements + Pilot Rule */}
+      <div className="shrink-0 bg-[#323D7A] text-white rounded px-3.5 py-1.5 flex items-center justify-between gap-3.5">
+        <div className="shrink-0 pr-3 border-r border-white/15">
+          <div className="text-[11.5px] font-bold text-[#E66F33]">任务书五要素</div>
+          <div className="text-[9.5px] text-[#C7D4FF] mt-0.5">7大类11子场景标准固化</div>
+        </div>
+
+        <div className="flex-1 grid grid-cols-5 gap-2">
+          {fiveElements.map((el) => (
+            <div key={el.idx} className="bg-white/10 rounded px-2 py-1">
+              <div className="text-[10.5px] font-bold text-white">
+                <span className="text-[#7EA2FF] font-mono-num mr-1">{el.idx}</span>
+                {el.name}
+              </div>
+              <div className="text-[9px] text-[#D5DDF8]/85 mt-0.5 truncate">{el.desc}</div>
+            </div>
+          ))}
+        </div>
+
+        <div className="shrink-0 pl-3 border-l border-white/15 text-right">
+          <div className="text-[10.5px] font-bold text-[#E66F33]">试采先跑 3–5 条</div>
+          <div className="text-[9.5px] text-[#C7D4FF]">跑不通先改步骤再放量</div>
+        </div>
+      </div>
+
+      {/* Optional Web-Only Real Landed Testing Modules Reference Modal */}
+      {showModulesModal && (
+        <div
+          className="no-print absolute inset-0 z-30 bg-[#1F2760]/82 backdrop-blur-[2px] rounded flex items-center justify-center p-5"
+          onClick={() => setShowModulesModal(false)}
+        >
+          <div
+            className="bg-white rounded-lg shadow-2xl border border-[#E2E8F6] max-w-4xl w-full overflow-hidden flex flex-col"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="px-4 py-2.5 bg-[#323D7A] text-white flex items-center justify-between">
+              <span className="text-xs font-bold">
+                实景落地测试模块与合作伙伴清单（施耐德 / 一汽 / 中远重工 / 昆仑数智 / 华能 / 雄安管廊 / 消防学院 / 雄安园林 / 雄安邮政）
+              </span>
+              <button
+                type="button"
+                onClick={() => setShowModulesModal(false)}
+                className="p-1 rounded hover:bg-white/15 cursor-pointer"
+                aria-label="关闭实景模块原图"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="p-3 bg-[#14171F] flex items-center justify-center max-h-[520px]">
+              <img
+                src="/assets/aistudio/image_3132a3d8.png"
+                alt="实景落地测试模块与合作伙伴对照图"
+                referrerPolicy="no-referrer"
+                className="max-w-full max-h-[480px] object-contain rounded"
+              />
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+/* ============================================================================
+ * P11 — Manufacturing Task Book Deep-Dive: Schneider Low-Voltage Discrete Line
+ * ========================================================================== */
+export const Slide11SchneiderProductionLine: React.FC = () => {
+  const { isXiongan } = useDeckEdition();
+  const [zoomPhoto, setZoomPhoto] = useState(false);
+
+  const tasks = [
+    {
+      no: '任务一',
+      title: '产线双路精准上料',
+      mapId: '对应总表 09 · 产线上下料',
+      accentBg: 'bg-[#3559E0]',
+      accentText: 'text-[#3559E0]',
+      accentBorder: 'border-[#C9D6FF]',
+      steps: [
+        '从原材料货架的零件料盒拿取零件包，精准投送至产线上的红蓝小料盒；',
+        '从货架拿取空包装盒，规范放置到产线后端黄色轨道，完成双路协同上料。',
+      ],
+      equipment: '原材料货架 · 零件料盒 · 工艺工站A · 零件包/零件A · 空包装箱 · 黄色轨道',
+      criteria: '物料错位自主纠偏 ≤±20mm · 作业高度 0–1.8m 全覆盖 · 适配 Cruzr Y1 / KUAVO 5-W',
+    },
+    {
+      no: '任务二',
+      title: '工站 A 精密组装与传送',
+      mapId: '对应总表 10 · 精密装配与测试',
+      accentBg: 'bg-[#7862E8]',
+      accentText: 'text-[#7862E8]',
+      accentBorder: 'border-[#D8CCFF]',
+      steps: [
+        '从工艺工站 A 的二层料盒（红色、蓝色小料盒）分别精准拿取零件 A 与零件 B；',
+        '在工作台面完成电气组件装配，组装完成后平稳放置于训练场传送带，输送至工艺工站 B。',
+      ],
+      equipment: '工艺工站A · 工艺工站B · 二层红蓝小料盒 · 零件包/零件A/零件B · 产线传送带',
+      criteria: '六维力控超限急停 · 双目视觉定位微小零件 · 装配到位检测回传 MES · 适配 Walker S2 / 精灵G1',
+    },
+    {
+      no: '任务三',
+      title: '包装箱搬运与 4×5 码垛',
+      mapId: '对应总表 11 · 料箱拆垛与码垛',
+      accentBg: 'bg-[#E66F33]',
+      accentText: 'text-[#E66F33]',
+      accentBorder: 'border-[#F5D8C8]',
+      steps: [
+        '从包装箱摆放台识别并双手稳定抓取已完成封装的成品低压电气包装箱；',
+        '自主搬运至栈板钢架区，按 4×5 标准垛型规则整齐码垛，保证垛体稳固不超界。',
+      ],
+      equipment: '包装箱摆放台 · 成品包装箱 · 标准栈板 · 栈板钢架',
+      criteria: '栈板偏移与料箱歪斜纠偏 · 4×5 层间错缝稳态码垛 · 直连 WMS 回写库存 · 适配 KUAVO 5 / 精灵G1',
+    },
+  ];
+
+  return (
+    <div className="h-full flex flex-col justify-between gap-2 relative">
+      {/* Top Tier: Real Lighthouse Factory Photo (5 cols) + Discrete Line Process Schematic (7 cols) */}
+      <div className="h-[204px] shrink-0 grid grid-cols-12 gap-3">
+        {/* Left: Real Industrial Photo */}
+        <div className="col-span-5 relative rounded border border-[#E2E8F6] bg-[#1D2446] overflow-hidden group">
+          <img
+            src="/assets/aistudio/____-______________f333a974.png"
+            alt="世界500强断路器灯塔工厂具身机器人搬运码垛实景实拍"
+            referrerPolicy="no-referrer"
+            className="w-full h-full object-cover object-center"
+          />
+          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#192040]/92 via-[#192040]/55 to-transparent px-3 pt-6 pb-2">
+            <div className="text-[11px] font-bold text-white leading-tight">
+              世界 500 强断路器灯塔工厂真实产线实拍
+            </div>
+            <div className="text-[9.5px] text-[#D5DDF8] mt-0.5 leading-snug">
+              具身轮式双臂执行成品包装箱抓取与码垛 · 原型复刻至训练场 A 区实景工位
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => setZoomPhoto(true)}
+            className="no-print absolute top-2 right-2 px-2 py-1 rounded bg-[#192040]/75 hover:bg-[#3559E0] text-white text-[9.5px] font-semibold flex items-center gap-1 transition-colors cursor-pointer"
+          >
+            <Eye className="w-3 h-3" />
+            <span>大图</span>
+          </button>
+        </div>
+
+        {/* Right: Clean Vector Schematic of the Schneider Low-Voltage Discrete Assembly Line */}
+        <div className="col-span-7 bg-white border border-[#E2E8F6] rounded px-3 py-2 flex flex-col justify-between overflow-hidden">
+          <div className="flex items-center justify-between gap-2 pb-1 border-b border-[#EEF2FA]">
+            <div className="text-[11.5px] font-bold text-[#262E5C]">
+              一条低压电气开关离散装配厂线 · 物理工位与三任务流转示意
+            </div>
+            <div className="flex items-center gap-3 text-[9.5px] font-semibold shrink-0">
+              <span className="text-[#3559E0]">━ 任务一 上料</span>
+              <span className="text-[#7862E8]">━ 任务二 组装传送</span>
+              <span className="text-[#E66F33]">━ 任务三 4×5码垛</span>
+            </div>
+          </div>
+
+          <div className="flex-1 min-h-0 flex items-center justify-center">
+            <svg
+              viewBox="0 0 680 184"
+              className="w-full h-full"
+              role="img"
+              aria-label="低压电气开关离散装配产线三工站动线示意图"
+            >
+              <defs>
+                <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 9 5 L 0 9 z" fill="#3559E0" />
+                </marker>
+                <marker id="arrPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 9 5 L 0 9 z" fill="#7862E8" />
+                </marker>
+                <marker id="arrOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 9 5 L 0 9 z" fill="#E66F33" />
+                </marker>
+              </defs>
+
+              {/* Subtle Blueprint Grid Background */}
+              <rect x="0" y="0" width="680" height="184" rx="4" fill="#FAFBFD" />
+              <line x1="0" y1="92" x2="680" y2="92" stroke="#EDF1FA" strokeDasharray="3 3" />
+
+              {/* === STATION 0: 原材料货架 === */}
+              <g transform="translate(10, 18)">
+                <rect x="0" y="0" width="88" height="148" rx="5" fill="#FFFFFF" stroke="#323D7A" strokeWidth="1.5" />
+                <rect x="0" y="0" width="88" height="22" rx="4" fill="#323D7A" />
+                <text x="44" y="14.5" textAnchor="middle" fill="#FFFFFF" fontSize="10" fontWeight="700">
+                  原材料货架
+                </text>
+                {/* Upper Shelf: 零件料盒 */}
+                <rect x="7" y="30" width="74" height="44" rx="3" fill="#EEF3FF" stroke="#B7C8F8" />
+                <text x="44" y="48" textAnchor="middle" fill="#262E5C" fontSize="9.5" fontWeight="700">
+                  零件料盒
+                </text>
+                <text x="44" y="63" textAnchor="middle" fill="#3559E0" fontSize="8">
+                  零件包 / 零件A
+                </text>
+                {/* Lower Shelf: 空包装箱 */}
+                <rect x="7" y="84" width="74" height="54" rx="3" fill="#FEFCE8" stroke="#EAB308" />
+                <text x="44" y="106" textAnchor="middle" fill="#854D0E" fontSize="9.5" fontWeight="700">
+                  空包装箱/盒
+                </text>
+                <text x="44" y="122" textAnchor="middle" fill="#A16207" fontSize="8">
+                  待放黄色轨道
+                </text>
+              </g>
+
+              {/* === TASK 1 FLOW: 货架 → 红蓝小料盒 (上) & 货架 → 黄色轨道 (下) === */}
+              <path
+                d="M 98 56 L 154 56"
+                fill="none"
+                stroke="#3559E0"
+                strokeWidth="2.2"
+                markerEnd="url(#arrBlue)"
+              />
+              <text x="126" y="47" textAnchor="middle" fill="#3559E0" fontSize="8.5" fontWeight="700">
+                ① 零件包上料
+              </text>
+
+              <path
+                d="M 98 138 L 136 138 L 136 156 L 272 156"
+                fill="none"
+                stroke="#3559E0"
+                strokeWidth="2"
+                strokeDasharray="4 2"
+                markerEnd="url(#arrBlue)"
+              />
+              <text x="204" y="148" textAnchor="middle" fill="#3559E0" fontSize="8.5" fontWeight="700">
+                ① 空包装盒 → 后端黄色轨道
+              </text>
+
+              {/* === STATION 1: 工艺工站 A === */}
+              <g transform="translate(160, 16)">
+                <rect x="0" y="0" width="132" height="112" rx="5" fill="#FFFFFF" stroke="#7862E8" strokeWidth="1.5" />
+                <rect x="0" y="0" width="132" height="22" rx="4" fill="#7862E8" />
+                <text x="66" y="14.5" textAnchor="middle" fill="#FFFFFF" fontSize="10" fontWeight="700">
+                  工艺工站 A（组装）
+                </text>
+                {/* 二层红蓝小料盒 */}
+                <text x="66" y="34" textAnchor="middle" fill="#475569" fontSize="8.5" fontWeight="600">
+                  二层红蓝小料盒
+                </text>
+                <rect x="7" y="39" width="56" height="22" rx="3" fill="#FEE2E2" stroke="#DC2626" />
+                <text x="35" y="53" textAnchor="middle" fill="#B91C1C" fontSize="8" fontWeight="700">
+                  红盒 零件A
+                </text>
+                <rect x="69" y="39" width="56" height="22" rx="3" fill="#DBEAFE" stroke="#2563EB" />
+                <text x="97" y="53" textAnchor="middle" fill="#1D4ED8" fontSize="8" fontWeight="700">
+                  蓝盒 零件B
+                </text>
+                {/* 组装工作台面 */}
+                <rect x="7" y="69" width="118" height="34" rx="3" fill="#F5F3FF" stroke="#C4B5FD" />
+                <text x="66" y="84" textAnchor="middle" fill="#323D7A" fontSize="9.5" fontWeight="700">
+                  工作台面精密组装
+                </text>
+                <text x="66" y="96.5" textAnchor="middle" fill="#6D28D9" fontSize="8">
+                  力控插接 · 双目视觉定位
+                </text>
+              </g>
+
+              {/* === TASK 2 FLOW: 训练场传送带 (工站A → 工站B) === */}
+              <g transform="translate(292, 68)">
+                <rect x="5" y="10" width="60" height="22" rx="3" fill="#EDE9FE" stroke="#7862E8" strokeWidth="1.2" />
+                <line x1="9" y1="21" x2="57" y2="21" stroke="#7862E8" strokeWidth="2" markerEnd="url(#arrPurple)" />
+                <text x="35" y="5" textAnchor="middle" fill="#7862E8" fontSize="8.5" fontWeight="700">
+                  ② 传送带输送
+                </text>
+                <text x="35" y="43" textAnchor="middle" fill="#64748B" fontSize="8">
+                  训练场传送带
+                </text>
+              </g>
+
+              {/* === STATION 2: 工艺工站 B === */}
+              <g transform="translate(362, 24)">
+                <rect x="0" y="0" width="80" height="96" rx="5" fill="#FFFFFF" stroke="#323D7A" strokeWidth="1.4" />
+                <rect x="0" y="0" width="80" height="22" rx="4" fill="#323D7A" />
+                <text x="40" y="14.5" textAnchor="middle" fill="#FFFFFF" fontSize="10" fontWeight="700">
+                  工艺工站 B
+                </text>
+                <text x="40" y="45" textAnchor="middle" fill="#262E5C" fontSize="9.5" fontWeight="700">
+                  2C 检测
+                </text>
+                <text x="40" y="60" textAnchor="middle" fill="#475569" fontSize="8.5">
+                  通电测试装箱
+                </text>
+                <text x="40" y="79" textAnchor="middle" fill="#3559E0" fontSize="8" fontWeight="600">
+                  数据回传 MES
+                </text>
+              </g>
+
+              {/* === 产线后端黄色轨道 === */}
+              <g transform="translate(278, 144)">
+                <rect x="0" y="0" width="232" height="24" rx="4" fill="#FEF08A" stroke="#CA8A04" strokeWidth="1.4" />
+                <text x="116" y="15.5" textAnchor="middle" fill="#854D0E" fontSize="9.5" fontWeight="700">
+                  产线后端黄色轨道（空包装盒供给 → 成品封装流出）
+                </text>
+              </g>
+
+              {/* Arrow from 工站B to 包装箱摆放台 */}
+              <path
+                d="M 442 72 L 460 72"
+                fill="none"
+                stroke="#64748B"
+                strokeWidth="1.8"
+              />
+
+              {/* === STATION 3: 包装箱摆放台 === */}
+              <g transform="translate(460, 30)">
+                <rect x="0" y="0" width="62" height="86" rx="5" fill="#FFF8F4" stroke="#E66F33" strokeWidth="1.4" />
+                <rect x="0" y="0" width="62" height="22" rx="4" fill="#E66F33" />
+                <text x="31" y="14.5" textAnchor="middle" fill="#FFFFFF" fontSize="9.5" fontWeight="700">
+                  摆放台
+                </text>
+                <rect x="10" y="32" width="42" height="26" rx="2" fill="#FDE6D8" stroke="#E66F33" />
+                <text x="31" y="48.5" textAnchor="middle" fill="#9A3412" fontSize="8.5" fontWeight="700">
+                  包装箱
+                </text>
+                <text x="31" y="74" textAnchor="middle" fill="#64748B" fontSize="8">
+                  成品待抓
+                </text>
+              </g>
+
+              {/* === TASK 3 FLOW: 摆放台 → 栈板 4×5 码垛 === */}
+              <path
+                d="M 522 72 L 574 72"
+                fill="none"
+                stroke="#E66F33"
+                strokeWidth="2.2"
+                markerEnd="url(#arrOrange)"
+              />
+              <text x="548" y="61" textAnchor="middle" fill="#E66F33" fontSize="8.5" fontWeight="700">
+                ③ 搬运
+              </text>
+
+              {/* === STATION 4: 栈板 & 栈板钢架 (4×5 码垛) === */}
+              <g transform="translate(580, 18)">
+                <rect x="0" y="0" width="90" height="148" rx="5" fill="#FFFFFF" stroke="#E66F33" strokeWidth="1.6" />
+                <rect x="0" y="0" width="90" height="22" rx="4" fill="#E66F33" />
+                <text x="45" y="14.5" textAnchor="middle" fill="#FFFFFF" fontSize="9.5" fontWeight="700">
+                  栈板 & 钢架
+                </text>
+                <text x="45" y="36" textAnchor="middle" fill="#9A3412" fontSize="9" fontWeight="700">
+                  4 × 5 标准码垛
+                </text>
+                {/* 4 cols × 5 rows Pallet Grid Visual */}
+                {[0, 1, 2, 3, 4].map((row) =>
+                  [0, 1, 2, 3].map((col) => (
+                    <rect
+                      key={`${row}-${col}`}
+                      x={9 + col * 19}
+                      y={43 + row * 16}
+                      width="15"
+                      height="12"
+                      rx="1.5"
+                      fill={(row + col) % 2 === 0 ? '#FDBA74' : '#FED7AA'}
+                      stroke="#EA580C"
+                      strokeWidth="0.7"
+                    />
+                  ))
+                )}
+                <text x="45" y="138" textAnchor="middle" fill="#64748B" fontSize="8">
+                  20箱/层 · 直连WMS
+                </text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      {/* Middle Tier: 3 Structured Task Book Cards */}
+      <div className="flex-1 min-h-0 grid grid-cols-3 gap-3">
+        {tasks.map((task) => (
+          <div
+            key={task.no}
+            className={`bg-white rounded border ${task.accentBorder} overflow-hidden flex flex-col justify-between min-h-0`}
+          >
+            <div>
+              {/* Header */}
+              <div className={`${task.accentBg} text-white px-3 py-1.5 flex items-center justify-between gap-2`}>
+                <div className="text-[12px] font-bold truncate">
+                  {task.no} · {task.title}
+                </div>
+                <span className="text-[9px] text-white/90 font-mono-num shrink-0">
+                  {task.mapId}
+                </span>
+              </div>
+
+              {/* Steps */}
+              <div className="p-2 space-y-1">
+                <div className="text-[10px] font-bold text-[#262E5C]">标准实训作业动作</div>
+                {task.steps.map((s, i) => (
+                  <div key={s} className="text-[9.5px] text-slate-700 leading-snug flex items-start gap-1.5">
+                    <span className={`font-mono-num font-bold ${task.accentText} shrink-0`}>
+                      0{i + 1}
+                    </span>
+                    <span>{s}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Equipment + Acceptance Criteria Footer */}
+            <div className="px-2.5 pb-2 pt-1.5 border-t border-[#EEF2FA] bg-[#FAFBFD] space-y-0.5">
+              <div className="text-[9px] text-slate-600 leading-snug">
+                <strong className="text-[#323D7A]">设备与物料：</strong>
+                {task.equipment}
+              </div>
+              <div className="text-[9px] text-slate-600 leading-snug">
+                <strong className={task.accentText}>验收与适配：</strong>
+                {task.criteria}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Bottom Executive Synthesis Strip: 龙头企业「三维赋能」产线实证 */}
+      <div className="shrink-0 bg-[#323D7A] text-white rounded px-3.5 py-2 flex items-center gap-3">
+        <div className="shrink-0 pr-3 border-r border-white/15">
+          <div className="text-[11px] font-bold text-[#E66F33]">龙头企业「三维赋能」实证</div>
+          <div className="text-[9.5px] text-[#C7D4FF] mt-0.5">
+            {isXiongan ? '单条真产线 → 标准化复制' : '真产线直通重庆“33618”'}
+          </div>
+        </div>
+        <div className="flex-1 grid grid-cols-3 gap-2">
+          <div className="bg-white/10 rounded px-2.5 py-1.5">
+            <div className="text-[10px] font-bold text-[#9FB8FF]">01 场景共建 · 筑牢真景基座</div>
+            <div className="text-[9px] text-white/90 mt-0.5 leading-snug">
+              1:1复刻三工站真实工装与节拍，沉淀 3 门场景课 + 3 组标定数据集
+            </div>
+          </div>
+          <div className="bg-white/10 rounded px-2.5 py-1.5">
+            <div className="text-[10px] font-bold text-[#D4C5FF]">02 业务定训 · 锚定双维能力</div>
+            <div className="text-[9px] text-white/90 mt-0.5 leading-snug">
+              产线专家直定视觉/力控/MES 具身指标与 4 类转岗工程师能力标准
+            </div>
+          </div>
+          <div className="bg-white/10 rounded px-2.5 py-1.5">
+            <div className="text-[10px] font-bold text-[#FFB088]">03 就业托底 · 贯通产教出口</div>
+            <div className="text-[9px] text-white/90 mt-0.5 leading-snug">
+              {isXiongan
+                ? '实景考评直认，定向输送至链主工厂与生态集成商产线岗位'
+                : '实景考评直认，定向输送至重庆汽车、3C 笔电与装备链主产线'}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Optional Web-Only Real Photo Lightbox */}
+      {zoomPhoto && (
+        <div
+          className="no-print absolute inset-0 z-30 bg-[#323D7A]/85 backdrop-blur-[2px] rounded flex items-center justify-center p-4"
+          onClick={() => setZoomPhoto(false)}
+        >
+          <div
+            className="bg-white rounded-lg shadow-2xl border border-[#E2E8F6] max-w-4xl w-full overflow-hidden flex flex-col"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="px-4 py-2.5 bg-[#323D7A] text-white flex items-center justify-between">
+              <span className="text-sm font-bold">
+                世界 500 强断路器灯塔工厂实拍 · 具身轮式双臂产线物料搬运与码垛
+              </span>
+              <button
+                type="button"
+                onClick={() => setZoomPhoto(false)}
+                className="p-1 rounded hover:bg-white/15 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="p-3 bg-[#1D2446] flex items-center justify-center max-h-[540px]">
+              <img
+                src="/assets/aistudio/____-______________f333a974.png"
+                alt="世界500强断路器灯塔工厂实拍"
+                referrerPolicy="no-referrer"
+                className="max-w-full max-h-[500px] object-contain rounded"
+              />
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+/* ============================================================================
+ * P11 — Dedicated 6-Layer Twinverse4.0 Architecture (Fully Unfolded for PPT)
+ * ========================================================================== */
+export const Slide11TwinverseArchitecture: React.FC = () => {
+  const subsystems = [
+    {
+      id: 'robot-data',
+      name: '数采平台',
+      en: 'Robot-Data',
+      tags: '异构数采 · 质检清洗 · 标注审核',
+      detail: '统一多品牌视频/力控/关节格式，无缝对接 OPC 加密网关与 25% 质检流水线。',
+    },
+    {
+      id: 'robot-me',
+      name: '本体控制',
+      en: 'Robot ME',
+      tags: 'Dora节点图 · 状态机 · 推理组态',
+      detail: '低时延数据流编排，支持多形态本体状态机控制、推理部署与急停联锁。',
+    },
+    {
+      id: 'dtstudio',
+      name: '设备运维SOP',
+      en: 'DTStudio',
+      tags: '三维拆装 · 原理/实操考试',
+      detail: '三维虚拟拆装、传感器标定排障与考核，直接支撑故障停机压降 -22.5%。',
+    },
+    {
+      id: 'train-mgm',
+      name: '模型训练',
+      en: 'TrainMgm',
+      tags: 'VLA大模型 · 超参微调 · SwanLab',
+      detail: '纳管 OpenPI / PyTorch 栈，支持 ACT/DP/VLA 微调与全程实验追踪。',
+    },
+    {
+      id: 'sim-me',
+      name: '仿真平台',
+      en: 'SimME2.0',
+      tags: '场景搭建 · 批量评估 · HDF5回放',
+      detail: '集成 ManiSkill 引擎，支撑 2Sim 数据合成与策略安全前置批量评估。',
+    },
+    {
+      id: 'class-mgm',
+      name: '课程管理',
+      en: 'ClassMgm',
+      tags: '排课考勤 · 学情预警 · 结业评价',
+      detail: '承接 56 门课程、50 人班轮转排课、学情预警与 L1–L6 考核证据归档。',
+    },
+  ];
+
+  const bottomFleetGroups = [
+    {
+      label: '双足人形',
+      sub: '优必选 · 乐聚 · 智元',
+      imgs: [
+        { src: '/assets/aistudio/_____-___-WalkerS2-img1_2511ab17.jpg', alt: '优必选 Walker S2', wide: false },
+        { src: '/assets/aistudio/___-__-Roban2-img2_685fd5f2.jpg', alt: '乐聚 Roban 2', wide: false },
+        { src: '/assets/aistudio/___-__-__X2-img2_daf4097a.jpg', alt: '智元 灵犀 X2', wide: false },
+      ],
+    },
+    {
+      label: '轮式双臂',
+      sub: '优必选 · 乐聚 · 自变量',
+      imgs: [
+        { src: '/assets/aistudio/__-___-CruzrY1-img2_64424f29.jpg', alt: '优必选 Cruzr Y1', wide: false },
+        { src: '/assets/aistudio/__-__-Kuavo5w-img2_b8a7ecfb.jpg', alt: '乐聚 Kuavo 5-W', wide: false },
+        { src: '/assets/aistudio/__-___-__1_Pro-img1_b46810eb.jpg', alt: '自变量 量子1号Pro', wide: false },
+      ],
+    },
+    {
+      label: '四足 / 轮足',
+      sub: '云深处全地形',
+      imgs: [
+        { src: '/assets/aistudio/___-__-___-__M20-img1_a756ed76.jpg', alt: '云深处 山猫 M20', wide: false },
+        { src: '/assets/aistudio/___-__-___-__X30-img2_772be2e7.jpg', alt: '云深处 绝影 X30', wide: false },
+      ],
+    },
+    {
+      label: '多机协同',
+      sub: '群体智能作业',
+      imgs: [
+        { src: '/assets/aistudio/_______-__6-____1_704e4119.png', alt: '双机协同搬运料箱', wide: true },
+        { src: '/assets/aistudio/_______-__6-____2_f31fe81f.png', alt: '多机协同交互', wide: true },
+      ],
+    },
+  ];
+
+  const infraHardwareCards = [
+    {
+      label: 'GPU 算力集群',
+      sub: 'RTX5090 主服 + 27 节点',
+      src: gpuComputeClusterImg,
+      alt: 'GPU 算力集群服务器机柜与 RTX 工作站',
+    },
+    {
+      label: '分布式存储',
+      sub: '160TB 主备模数空间',
+      src: distributedStorageArrayImg,
+      alt: '企业级分布式存储阵列机柜',
+    },
+  ];
+
+  return (
+    <div className="h-full flex flex-col justify-between gap-1.5">
+      {/* Layer 0: 多场景与课程融合层（右1·多场景 + 右2·56课程与配套教材） */}
+      <div className="grid grid-cols-12 gap-1.5 items-stretch h-[140px] shrink-0">
+        <div className="col-span-2 bg-digitwin-gradient text-white rounded flex flex-col items-center justify-center text-center px-2 py-1.5 leading-tight">
+          <span className="text-[12px] font-bold">多场景与课程融合层</span>
+          <span className="text-[9.5px] text-white/90 mt-1 font-mono-num">
+            7大类11子场景 · 56门课
+          </span>
+        </div>
+
+        <div className="col-span-10 bg-[#FFF8F4] border border-[#F5D8C8] rounded p-2 grid grid-cols-12 gap-2.5 overflow-hidden">
+          {/* 右1：多场景 */}
+          <div className="col-span-3 flex flex-col justify-between pr-2.5 border-r border-[#F5D8C8] min-w-0">
+            <div className="flex items-baseline justify-between gap-1 pb-1 border-b border-[#F5D8C8]/70">
+              <span className="text-[11.5px] font-bold text-[#262E5C]">多场景</span>
+              <span className="text-[9.5px] font-mono-num font-semibold text-[#E66F33]">
+                7大类 · 11子场景
+              </span>
+            </div>
+
+            <div className="grid grid-cols-2 gap-x-1.5 gap-y-1 my-auto py-0.5">
+              {SCENARIO_PILLS.map((sc) => (
+                <div
+                  key={sc.name}
+                  className="flex items-center justify-between text-[9.5px] bg-white border border-[#F1DFD3] rounded px-1.5 py-0.5"
+                >
+                  <span className="font-bold text-[#262E5C] truncate">{sc.name}</span>
+                  <span className="text-[8.5px] font-mono-num text-[#3559E0] shrink-0 ml-1">
+                    {sc.sub.replace('子场景', '子')}
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            <div className="text-[9px] text-slate-600 truncate">
+              真实产线任务书直挂底座 · 三训共用
+            </div>
+          </div>
+
+          {/* 右2：56课程 + 配套教材 */}
+          <div className="col-span-9 flex flex-col justify-between min-w-0">
+            <div className="flex items-baseline justify-between gap-2 pb-1 border-b border-[#F5D8C8]/70">
+              <div className="flex items-baseline gap-2 min-w-0">
+                <span className="text-[11.5px] font-bold text-[#262E5C] shrink-0">56课程</span>
+                <span className="text-[10px] text-slate-700 truncate">
+                  <strong className="text-[#3559E0] font-mono-num">14</strong>通识 ＋{' '}
+                  <strong className="text-[#3559E0] font-mono-num">24</strong>专业 ＋{' '}
+                  <strong className="text-[#E66F33] font-mono-num">18</strong>场景 ＋ 实训教材
+                </span>
+              </div>
+              <span className="text-[9.5px] font-semibold text-[#323D7A] shrink-0">
+                配套教材
+              </span>
+            </div>
+
+            {/* Readable Textbook Covers */}
+            <div className="flex-1 min-h-0 pt-1.5 grid grid-cols-10 gap-1.5 items-center">
+              {COURSE_TEXTBOOKS.map((book) => (
+                <div
+                  key={book.id}
+                  className="h-full max-h-[96px] w-full rounded-[3px] border border-[#E2E8F6] bg-white overflow-hidden shadow-2xs flex items-center justify-center"
+                >
+                  <img
+                    src={book.coverImg}
+                    alt={book.title}
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Layer 1: 应用接入层 */}
+      <div className="grid grid-cols-12 gap-1.5 items-stretch shrink-0">
+        <div className="col-span-2 bg-[#323D7A] text-white rounded flex items-center justify-center text-[11px] font-bold px-2 py-1.5">
+          应用接入层
+        </div>
+        <div className="col-span-10 bg-white border border-[#E2E8F6] rounded p-1 grid grid-cols-3 gap-1.5">
+          {['管理员工作空间（基地总控与排期）', '讲师 / 助教中心（授课评估与抽检）', '学员 / 操作员中心（实操任务与证据）'].map((item) => (
+            <div
+              key={item}
+              className="bg-[#3559E0] text-white rounded py-1.5 px-2 text-center text-[10.5px] font-bold flex items-center justify-center"
+            >
+              {item}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Layer 2: 六大业务子系统 */}
+      <div className="grid grid-cols-12 gap-1.5 items-stretch flex-1 min-h-0 max-h-[120px]">
+        <div className="col-span-2 bg-[#3559E0] text-white rounded flex flex-col items-center justify-center text-[11px] font-bold px-2 text-center leading-tight">
+          <span>六大业务</span>
+          <span>子系统</span>
+          <span className="text-[8.5px] font-normal text-[#C7D4FF] mt-0.5">教 · 训 · 考闭环</span>
+        </div>
+        <div className="col-span-10 bg-white border border-[#E2E8F6] rounded p-1 grid grid-cols-6 gap-1.5">
+          {subsystems.map((sub, idx) => (
+            <div
+              key={sub.id}
+              className="rounded border border-[#C9D6FF] bg-[#F7F9FE] flex flex-col overflow-hidden"
+            >
+              <div
+                className={`px-1 py-0.5 text-white text-center shrink-0 ${
+                  idx === 0 || idx === 3 ? 'bg-[#323D7A]' : 'bg-[#3559E0]'
+                }`}
+              >
+                <div className="text-[10.5px] font-bold leading-tight">{sub.name}</div>
+                <div className="text-[8px] font-mono-num text-[#C7D4FF] leading-tight">
+                  {sub.en}
+                </div>
+              </div>
+              <div className="px-1 py-0.5 bg-white border-b border-[#E6ECFA] text-[8.5px] font-semibold text-[#3559E0] text-center leading-tight shrink-0 truncate">
+                {sub.tags}
+              </div>
+              <div className="flex-1 px-1.5 py-0.5 text-[9px] text-slate-600 leading-snug flex items-center">
+                {sub.detail}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Layer 3: 平台支撑层 */}
+      <div className="grid grid-cols-12 gap-1.5 items-stretch shrink-0">
+        <div className="col-span-2 bg-[#3A2D8F] text-white rounded flex items-center justify-center text-[11px] font-bold px-2 py-1.5">
+          平台支撑层
+        </div>
+        <div className="col-span-10 bg-white border border-[#E2E8F6] rounded p-1 grid grid-cols-4 gap-1.5">
+          {[
+            '统一身份认证（多租户隔离）',
+            '跨应用授权与角色映射',
+            '设备资产与凭证中心（Daemon）',
+            '任务调度与全链路审计',
+          ].map((item) => (
+            <div
+              key={item}
+              className="bg-[#EEF2FF] text-[#262E5C] border border-[#C9D6FF] rounded py-1.5 px-1.5 text-center text-[10px] font-bold flex items-center justify-center"
+            >
+              {item}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Layer 4: 技术与引擎层 */}
+      <div className="grid grid-cols-12 gap-1.5 items-stretch shrink-0">
+        <div className="col-span-2 bg-[#7862E8] text-white rounded flex items-center justify-center text-[11px] font-bold px-2 py-1.5">
+          技术与引擎层
+        </div>
+        <div className="col-span-10 bg-white border border-[#E2E8F6] rounded p-1 grid grid-cols-5 gap-1.5">
+          {[
+            'Dora Runtime / ROS 2 / URDF',
+            'ManiSkill 物理仿真引擎',
+            'OpenPI / Wall-OSS / PyTorch',
+            'K8S 容器编排调度',
+            '分布式对象存储',
+          ].map((item) => (
+            <div
+              key={item}
+              className="bg-[#F6F4FF] text-[#262E5C] border border-[#D8CCFF] rounded py-1.5 px-1.5 text-center text-[9.5px] font-bold flex items-center justify-center leading-tight"
+            >
+              {item}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Layer 5: 基础设施层 */}
+      <div className="grid grid-cols-12 gap-1.5 items-stretch shrink-0">
+        <div className="col-span-2 bg-[#22284E] text-white rounded flex items-center justify-center text-[11px] font-bold px-2 py-1.5">
+          基础设施层
+        </div>
+        <div className="col-span-10 bg-white border border-[#E2E8F6] rounded p-1 grid grid-cols-12 gap-1.5">
+          <div className="col-span-6 bg-[#323D7A] text-white rounded py-1.5 px-3 flex items-center justify-between gap-2">
+            <div className="min-w-0">
+              <div className="text-[10.5px] font-bold truncate">
+                异构具身机器人本体（多品牌 · 全形态 · 48台套集群）
+              </div>
+              <div className="text-[8.5px] text-[#B8CAFF] truncate">
+                双足(17) · 轮式(17) · 六轴协作臂(9) · 四足/轮足(3) · UMI/Ego套件(2)
+              </div>
+            </div>
+          </div>
+          <div className="col-span-3 bg-[#323D7A] text-white rounded py-1.5 px-2 text-center flex flex-col justify-center">
+            <div className="text-[10.5px] font-bold">GPU 算力集群</div>
+            <div className="text-[8.5px] text-[#B8CAFF]">RTX5090 主服 + 27台移动节点</div>
+          </div>
+          <div className="col-span-3 bg-[#323D7A] text-white rounded py-1.5 px-2 text-center flex flex-col justify-center">
+            <div className="text-[10.5px] font-bold">分布式存储</div>
+            <div className="text-[8.5px] text-[#B8CAFF]">160TB 主备模数空间 + 密文池</div>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom Connected Physical Base Strip: Multi-Morphology Robots + GPU Compute + Distributed Storage */}
+      <div className="shrink-0 grid grid-cols-12 gap-1.5 -mt-1">
+        {/* Left 8 Cols: Multi-Morphology Embodied Robot Fleet */}
+        <div className="col-span-8 flex flex-col items-center">
+          <svg
+            viewBox="0 0 220 16"
+            className="w-[180px] h-[14px] shrink-0"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="fleetUpArrowLeft" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0%" stopColor="#E6EEFD" stopOpacity="0.35" />
+                <stop offset="100%" stopColor="#8BAEF8" stopOpacity="0.95" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M 10 16 C 60 15 78 11 85 6 L 64 6 L 110 0 L 156 6 L 135 6 C 142 11 160 15 210 16 Z"
+              fill="url(#fleetUpArrowLeft)"
+            />
+          </svg>
+
+          <div className="w-full h-[68px] rounded border border-[#DCE5FA] bg-gradient-to-r from-[#F5F8FF] via-white to-[#F5F8FF] px-2 py-1 grid grid-cols-4 divide-x divide-[#E2E8F6] items-center">
+            {bottomFleetGroups.map((grp) => (
+              <div key={grp.label} className="h-full flex items-center justify-between gap-1 px-1.5 min-w-0">
+                <div className="shrink-0">
+                  <div className="text-[10.5px] font-bold text-[#262E5C] leading-tight">
+                    {grp.label}
+                  </div>
+                  <div className="text-[8px] text-slate-500 mt-0.5 leading-tight">
+                    {grp.sub}
+                  </div>
+                </div>
+                <div className="flex-1 h-full flex items-center justify-end gap-1 min-w-0">
+                  {grp.imgs.map((img) => (
+                    <div
+                      key={img.src}
+                      className={`h-[56px] shrink-0 flex items-center justify-center overflow-hidden ${
+                        img.wide ? 'w-[54px]' : 'w-[34px]'
+                      }`}
+                    >
+                      <img
+                        src={img.src}
+                        alt={img.alt}
+                        referrerPolicy="no-referrer"
+                        className="max-h-full max-w-full object-contain mix-blend-multiply"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Right 4 Cols: GPU Compute Cluster & Distributed Storage Hardware */}
+        <div className="col-span-4 flex flex-col items-center">
+          <svg
+            viewBox="0 0 180 16"
+            className="w-[140px] h-[14px] shrink-0"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="fleetUpArrowRight" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0%" stopColor="#E6EEFD" stopOpacity="0.35" />
+                <stop offset="100%" stopColor="#8BAEF8" stopOpacity="0.95" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M 10 16 C 48 15 62 11 68 6 L 52 6 L 90 0 L 128 6 L 112 6 C 118 11 132 15 170 16 Z"
+              fill="url(#fleetUpArrowRight)"
+            />
+          </svg>
+
+          <div className="w-full h-[68px] rounded border border-[#DCE5FA] bg-gradient-to-r from-[#F5F8FF] via-white to-[#F5F8FF] px-2 py-1 grid grid-cols-2 divide-x divide-[#E2E8F6] items-center">
+            {infraHardwareCards.map((hw) => (
+              <div key={hw.label} className="h-full flex items-center justify-between gap-1.5 px-2 min-w-0">
+                <div className="min-w-0">
+                  <div className="text-[10.5px] font-bold text-[#262E5C] leading-tight truncate">
+                    {hw.label}
+                  </div>
+                  <div className="text-[8px] text-slate-500 mt-0.5 leading-tight truncate">
+                    {hw.sub}
+                  </div>
+                </div>
+                <div className="h-[58px] w-[58px] shrink-0 flex items-center justify-center overflow-hidden">
+                  <img
+                    src={hw.src}
+                    alt={hw.alt}
+                    referrerPolicy="no-referrer"
+                    className="max-h-full max-w-full object-contain mix-blend-multiply"
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+/* ============================================================================
+ * P12 — Standalone 56-Course System & 10 Published Textbook Covers Showcase
+ * ========================================================================== */
+export const Slide12CourseTextbooks: React.FC = () => {
+  const { isXiongan } = useDeckEdition();
+  const [inspectBook, setInspectBook] = useState<CourseTextbookItem | null>(null);
+
+  return (
+    <div className="h-full flex flex-col justify-between gap-2.5 relative">
+      {/* Top 56-Course Structure Bar */}
+      <div className="flex items-center justify-between gap-3 bg-[#F7F9FE] border border-[#E2E8F6] rounded px-3.5 py-2 shrink-0">
+        <div className="flex items-center gap-3 text-[11.5px]">
+          <span className="font-bold text-[#262E5C]">
+            56 门分层课程体系 ＝ <span className="text-[#3559E0] font-mono-num">14</span> 通识 ＋{' '}
+            <span className="text-[#3559E0] font-mono-num">24</span> 专业 ＋{' '}
+            <span className="text-[#E66F33] font-mono-num">18</span> 场景
+          </span>
+          <span className="text-slate-300">|</span>
+          <span className="text-[11px] font-semibold text-[#7862E8]">7大类 · 11子场景</span>
+        </div>
+
+        <span className="text-[11px] font-semibold text-[#323D7A] shrink-0">
+          实训系列教材 · 开箱即教
+        </span>
+      </div>
+
+      {/* Spacious 5x2 Native-Aspect Book Cover Grid (All 10 Textbooks Visible!) */}
+      <div className="flex-1 min-h-0 grid grid-cols-5 grid-rows-2 gap-2.5">
+        {COURSE_TEXTBOOKS.map((book) => (
+          <button
+            key={book.id}
+            type="button"
+            onClick={() => setInspectBook(book)}
+            className="group bg-white border border-[#E2E8F6] hover:border-[#3559E0] rounded-lg overflow-hidden flex flex-col text-left transition-all cursor-pointer min-h-0"
+          >
+            <div className="flex-1 min-h-0 relative bg-[#F7F9FE] p-1.5 flex items-center justify-center overflow-hidden">
+              <img
+                src={book.coverImg}
+                alt={`${book.prefix} ${book.title}`}
+                referrerPolicy="no-referrer"
+                className="max-w-full max-h-full object-contain rounded-[2px] shadow-xs transition-transform duration-200 group-hover:scale-105"
+              />
+              <span
+                className={`absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded text-[8.5px] font-bold ${
+                  book.track === 'core'
+                    ? 'bg-[#3559E0] text-white'
+                    : 'bg-[#E66F33] text-white'
+                }`}
+              >
+                {book.trackLabel}
+              </span>
+              <span className="no-print absolute top-1.5 right-1.5 opacity-0 group-hover:opacity-100 transition-opacity p-1 rounded bg-[#323D7A] text-white">
+                <Eye className="w-3 h-3" />
+              </span>
+            </div>
+
+            <div className="shrink-0 bg-white border-t border-[#E6ECFA] px-2.5 py-1.5">
+              <div className="text-[11px] font-bold text-[#262E5C] truncate">{book.title}</div>
+              <div className="text-[9.5px] text-[#3559E0] font-medium truncate mt-0.5">
+                {isXiongan ? book.generalFit : book.chongqingFit}
+              </div>
+            </div>
+          </button>
+        ))}
+      </div>
+
+      {/* Bottom Pedagogical Alignment Bar */}
+      <div className="shrink-0 bg-[#323D7A] text-white rounded px-4 py-2 flex items-center justify-between gap-4">
+        <div className="flex items-center gap-2 text-[11px]">
+          <BookOpen className="w-4 h-4 text-[#E66F33] shrink-0" />
+          <span>
+            <strong className="text-[#E66F33]">同一门场景任务课 · 三训共用：</strong>
+            实训系列教材与 56 门课程直接挂载至 ClassMgm 与任务书引擎，学员实操即产出真机技能与定版数据，
+            {isXiongan ? '合作高校/职院与区域实训中心开箱即教。' : '重庆高校/职院开箱即教。'}
+          </span>
+        </div>
+      </div>
+
+      {/* Optional Web-Only Textbook Detail Modal */}
+      {inspectBook && (
+        <div
+          className="no-print absolute inset-0 z-30 bg-[#323D7A]/80 backdrop-blur-[2px] rounded flex items-center justify-center p-4"
+          onClick={() => setInspectBook(null)}
+        >
+          <div
+            className="bg-white rounded-lg shadow-2xl border border-[#E2E8F6] w-full max-w-2xl overflow-hidden flex flex-col"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="px-4 py-2.5 bg-[#323D7A] text-white flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <span className="px-1.5 py-0.5 rounded bg-[#E66F33] text-[10px] font-bold">
+                  {inspectBook.trackLabel}
+                </span>
+                <span className="text-sm font-bold">
+                  {inspectBook.prefix} · {inspectBook.title}
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setInspectBook(null)}
+                className="p-1 rounded hover:bg-white/15 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="p-4 grid grid-cols-12 gap-4 items-center">
+              <div className="col-span-5 h-[260px] rounded border border-[#E2E8F6] bg-[#F7F9FE] flex items-center justify-center p-2">
+                <img
+                  src={inspectBook.coverImg}
+                  alt={inspectBook.title}
+                  referrerPolicy="no-referrer"
+                  className="max-w-full max-h-full object-contain rounded shadow-sm"
+                />
+              </div>
+              <div className="col-span-7 flex flex-col justify-between gap-3">
+                <div className="space-y-2.5">
+                  <div>
+                    <div className="text-[10.5px] font-bold text-slate-500">归属场景池</div>
+                    <div className="text-xs font-bold text-[#262E5C] mt-0.5">{inspectBook.scenarioPool}</div>
+                  </div>
+                  <div>
+                    <div className="text-[10.5px] font-bold text-slate-500">对应核心实训子场景</div>
+                    <div className="text-xs text-slate-700 mt-0.5 leading-relaxed">{inspectBook.subScenarios}</div>
+                  </div>
+                  <div>
+                    <div className="text-[10.5px] font-bold text-slate-500">挂载 Twinverse4.0 平台模块</div>
+                    <div className="text-xs font-semibold text-[#3559E0] mt-0.5">{inspectBook.twinModules}</div>
+                  </div>
+                  <div className="bg-[#FFF8F4] border border-[#F5D8C8] rounded p-2.5">
+                    <div className="text-[10.5px] font-bold text-[#E66F33]">
+                      {isXiongan ? '行业教学与岗位适配' : '重庆“33618”教学与产业适配'}
+                    </div>
+                    <div className="text-xs text-slate-700 mt-0.5 leading-snug">
+                      {isXiongan ? inspectBook.generalFit : inspectBook.chongqingFit}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+/* ============================================================================
+ * P13 — Standalone 48-Robot Heterogeneous Embodied Fleet Gallery (10 Models)
+ * ========================================================================== */
+export const Slide13RobotFleet: React.FC = () => {
+  const { isXiongan } = useDeckEdition();
+  const [inspectRobot, setInspectRobot] = useState<RobotHardwareItem | null>(null);
+  const [inspectAngle, setInspectAngle] = useState<'primary' | 'secondary'>('primary');
+
+  const openRobotModal = (robot: RobotHardwareItem) => {
+    setInspectRobot(robot);
+    setInspectAngle('primary');
+  };
+
+  return (
+    <div className="h-full flex flex-col justify-between gap-2.5 relative">
+      {/* Top Heterogeneous Fleet Category Bar */}
+      <div className="flex items-center justify-between gap-3 bg-[#F7F9FE] border border-[#E2E8F6] rounded px-3.5 py-2 shrink-0">
+        <div className="flex items-center gap-2.5 text-[11px]">
+          <span className="font-bold text-[#262E5C]">全形态异构集群覆盖：</span>
+          <span className="px-2.5 py-0.5 rounded bg-[#3559E0] text-white font-semibold">双足人形</span>
+          <span className="px-2.5 py-0.5 rounded bg-[#7862E8] text-white font-semibold">轮式双臂</span>
+          <span className="px-2.5 py-0.5 rounded bg-[#323D7A] text-white font-semibold">协作机械臂</span>
+          <span className="px-2.5 py-0.5 rounded bg-[#E66F33] text-white font-semibold">四足/轮足</span>
+          <span className="px-2.5 py-0.5 rounded bg-white border border-[#E2E8F6] text-[#262E5C] font-semibold">
+            UMI/Ego 数采套件
+          </span>
+        </div>
+        <span className="text-[11px] font-bold text-[#E66F33] shrink-0">
+          跨品牌开放中立 · 不绑定单一厂商
+        </span>
+      </div>
+
+      {/* Spacious 5x2 Clean Studio Robot Gallery (Zero Distortion with object-contain) */}
+      <div className="flex-1 min-h-0 grid grid-cols-5 grid-rows-2 gap-2.5">
+        {ROBOT_FLEET_MODELS.map((robot) => (
+          <button
+            key={robot.id}
+            type="button"
+            onClick={() => openRobotModal(robot)}
+            className="group bg-white border border-[#E2E8F6] hover:border-[#3559E0] rounded-lg overflow-hidden flex flex-col text-left transition-all cursor-pointer min-h-0"
+          >
+            <div
+              className={`flex-1 min-h-0 relative flex items-center justify-center p-2 overflow-hidden ${
+                robot.darkStage ? 'bg-[#0B0F17]' : 'bg-white'
+              }`}
+            >
+              <img
+                src={robot.primaryImg}
+                alt={`${robot.brand} ${robot.model}`}
+                referrerPolicy="no-referrer"
+                className="max-w-full max-h-full object-contain transition-transform duration-200 group-hover:scale-105"
+              />
+              <span
+                className={`absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded text-[8.5px] font-bold ${
+                  robot.category === 'bipedal'
+                    ? 'bg-[#3559E0] text-white'
+                    : robot.category === 'wheeled'
+                      ? 'bg-[#7862E8] text-white'
+                      : 'bg-[#E66F33] text-white'
+                }`}
+              >
+                {robot.categoryLabel}
+              </span>
+              <span className="no-print absolute top-1.5 right-1.5 opacity-0 group-hover:opacity-100 transition-opacity p-1 rounded bg-[#323D7A] text-white">
+                <Eye className="w-3 h-3" />
+              </span>
+            </div>
+
+            <div className="shrink-0 bg-[#F7F9FE] border-t border-[#E6ECFA] px-2.5 py-1.5">
+              <div className="flex items-baseline justify-between gap-1">
+                <span className="text-[11px] font-bold text-[#262E5C] truncate">
+                  {robot.brand} · {robot.model}
+                </span>
+              </div>
+              <div className="text-[9.5px] text-slate-600 truncate mt-0.5">
+                {isXiongan ? robot.generalFit : robot.chongqingFit}
+              </div>
+            </div>
+          </button>
+        ))}
+      </div>
+
+      {/* Bottom Neutral Architecture Anchor */}
+      <div className="shrink-0 bg-[#323D7A] text-white rounded px-4 py-2 flex items-center justify-between gap-4">
+        <div className="flex items-center gap-2 text-[11px]">
+          <ShieldCheck className="w-4 h-4 text-[#E66F33] shrink-0" />
+          <span>
+            <strong className="text-[#E66F33]">开放中立的跨本体底座：</strong>
+            全面兼容优必选、乐聚、智元、自变量、云深处及睿尔曼力控臂，
+            {isXiongan
+              ? '支持各区域及行业机器人生态新机型即插即用接入。'
+              : '支持重庆本地及成渝机器人生态新机型即插即用接入。'}
+          </span>
+        </div>
+        <span className="shrink-0 text-[10px] font-mono-num text-[#B8CAFF]">
+          5大品牌 · 10款主力机型实拍
+        </span>
+      </div>
+
+      {/* Optional Web-Only Robot Inspection Modal */}
+      {inspectRobot && (
+        <div
+          className="no-print absolute inset-0 z-30 bg-[#323D7A]/80 backdrop-blur-[2px] rounded flex items-center justify-center p-4"
+          onClick={() => setInspectRobot(null)}
+        >
+          <div
+            className="bg-white rounded-lg shadow-2xl border border-[#E2E8F6] w-full max-w-2xl overflow-hidden flex flex-col"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="px-4 py-2.5 bg-[#323D7A] text-white flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <span className="px-1.5 py-0.5 rounded bg-[#E66F33] text-[10px] font-bold">
+                  {inspectRobot.categoryLabel}
+                </span>
+                <span className="text-sm font-bold">
+                  {inspectRobot.brand} · {inspectRobot.model}
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setInspectRobot(null)}
+                className="p-1 rounded hover:bg-white/15 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="p-4 grid grid-cols-12 gap-4 items-center">
+              <div
+                className={`col-span-6 h-[240px] rounded border border-[#E2E8F6] flex items-center justify-center p-2 ${
+                  inspectRobot.darkStage && inspectAngle === 'primary' ? 'bg-[#0B0F17]' : 'bg-white'
+                }`}
+              >
+                <img
+                  src={
+                    inspectAngle === 'secondary' && inspectRobot.secondaryImg
+                      ? inspectRobot.secondaryImg
+                      : inspectRobot.primaryImg
+                  }
+                  alt={`${inspectRobot.brand} ${inspectRobot.model}`}
+                  referrerPolicy="no-referrer"
+                  className="max-w-full max-h-full object-contain"
+                />
+              </div>
+              <div className="col-span-6 flex flex-col justify-between gap-3">
+                <div className="space-y-2.5">
+                  <div>
+                    <div className="text-[10.5px] font-bold text-slate-500">核心作业定位</div>
+                    <div className="text-xs text-[#262E5C] font-medium mt-0.5 leading-relaxed">
+                      {inspectRobot.role}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="text-[10.5px] font-bold text-slate-500">主力适配场景</div>
+                    <div className="text-xs font-bold text-[#3559E0] mt-0.5">{inspectRobot.scenarios}</div>
+                  </div>
+                  <div className="bg-[#FFF8F4] border border-[#F5D8C8] rounded p-2.5">
+                    <div className="text-[10.5px] font-bold text-[#E66F33]">
+                      {isXiongan ? '行业与场景适配定位' : '重庆落地契合度'}
+                    </div>
+                    <div className="text-xs text-slate-700 mt-0.5 leading-snug">
+                      {isXiongan ? inspectRobot.generalFit : inspectRobot.chongqingFit}
+                    </div>
+                  </div>
+                </div>
+                {inspectRobot.secondaryImg && (
+                  <div className="flex items-center gap-2 pt-2 border-t border-[#E6ECFA]">
+                    <button
+                      type="button"
+                      onClick={() => setInspectAngle('primary')}
+                      className={`flex-1 py-1.5 rounded text-[11px] font-semibold cursor-pointer ${
+                        inspectAngle === 'primary'
+                          ? 'bg-[#323D7A] text-white'
+                          : 'bg-[#F7F9FE] text-slate-600'
+                      }`}
+                    >
+                      标准产品图
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setInspectAngle('secondary')}
+                      className={`flex-1 py-1.5 rounded text-[11px] font-semibold cursor-pointer ${
+                        inspectAngle === 'secondary'
+                          ? 'bg-[#E66F33] text-white'
+                          : 'bg-[#F7F9FE] text-slate-600'
+                      }`}
+                    >
+                      {inspectRobot.secondaryLabel || '多视角详图'}
+                    </button>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};

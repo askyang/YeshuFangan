@@ -1,0 +1,825 @@
+import React, { useState } from 'react';
+import {
+  CheckCircle2,
+  Database,
+  MapPin,
+  Shield,
+  Wrench,
+} from 'lucide-react';
+import { CAD_ZONES } from '../../data/deckData';
+import { useDeckEdition } from '../../context/DeckEditionContext';
+
+export const Slide04FlagshipBaseline: React.FC = () => {
+  const pipeline = [
+    {
+      step: '01',
+      name: '数采标注',
+      brief: '多视角遥操 · 四编号质检',
+      output: '定版 5000h · 合格 96.7%',
+    },
+    {
+      step: '02',
+      name: '模型训练',
+      brief: 'ACT / Diffusion / VLA',
+      output: '统一 GPU 算力池化调度',
+    },
+    {
+      step: '03',
+      name: '仿真验证',
+      brief: '2Sim 虚实融合前置评估',
+      output: '低成本高并发闭环测试',
+    },
+    {
+      step: '04',
+      name: '真机部署',
+      brief: '跨本体下发 · 安全联锁',
+      output: '48 台套异构本体适配',
+    },
+    {
+      step: '05',
+      name: '综合运维',
+      brief: '三维拆装 · 排障与保养',
+      output: '故障停机压降 -22.5%',
+    },
+  ];
+
+  return (
+    <div className="h-full flex flex-col justify-between gap-3 relative">
+      {/* Top Section (8:4 natural 16:9 photo ratio split) */}
+      <div className="grid grid-cols-12 gap-3 items-stretch shrink-0">
+        {/* Left 8 cols: 2 Flagship Real Photos locked to native 16:9 ratio — zero distortion */}
+        <div className="col-span-8 grid grid-cols-2 gap-3">
+          {/* Photo 1: Xiong'an AI Training Base Exterior */}
+          <div className="flex flex-col rounded-md overflow-hidden border border-[#E2E8F6] bg-white">
+            <div className="w-full aspect-[16/9] overflow-hidden bg-[#F7F9FE]">
+              <img
+                src="/assets/aistudio/xiongan_base_exterior.jpg"
+                alt="雄安人工智能实训基地实景"
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover object-center"
+              />
+            </div>
+            <div className="shrink-0 bg-[#F2F6FF] border-t border-[#E2E8F6] text-[#262E5C] px-3 py-1.5 flex items-center justify-between text-[11.5px] font-semibold">
+              <span>雄安人工智能实训基地实景</span>
+              <span className="text-[10px] font-mono-num font-bold text-[#3559E0]">7万㎡总载体</span>
+            </div>
+          </div>
+
+          {/* Photo 2: Robot Training Center Interior */}
+          <div className="flex flex-col rounded-md overflow-hidden border border-[#E2E8F6] bg-white">
+            <div className="w-full aspect-[16/9] overflow-hidden bg-[#F7F9FE]">
+              <img
+                src="/assets/aistudio/xiongan_center_interior.jpg"
+                alt="机器人创训中心实训现场"
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover object-center"
+              />
+            </div>
+            <div className="shrink-0 bg-[#F2F6FF] border-t border-[#E2E8F6] text-[#262E5C] px-3 py-1.5 flex items-center justify-between text-[11.5px] font-semibold">
+              <span>机器人创训中心实训现场</span>
+              <span className="text-[10px] font-mono-num font-bold text-[#E66F33]">
+                1000㎡核心
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* Right 4 cols: Unified Compact Scale (2x2) + Verified Operations Strip */}
+        <div className="col-span-4 flex flex-col justify-between gap-2">
+          {/* Upper: 2x2 Scale KPIs */}
+          <div className="grid grid-cols-2 grid-rows-2 gap-1.5 flex-1">
+            <div className="bg-white border border-[#E2E8F6] rounded-md px-2.5 py-1.5 flex flex-col justify-center">
+              <div className="flex items-baseline justify-between gap-1">
+                <span className="text-[19px] xl:text-[21px] font-bold font-mono-num text-[#3559E0] leading-none">
+                  7万㎡
+                </span>
+                <span className="text-[9.5px] font-semibold text-[#E66F33]">
+                  1000㎡核心
+                </span>
+              </div>
+              <div className="text-[10.5px] text-slate-600 mt-1 font-medium truncate">总建筑面积 · 已投运</div>
+            </div>
+
+            <div className="bg-white border border-[#E2E8F6] rounded-md px-2.5 py-1.5 flex flex-col justify-center">
+              <div className="flex items-baseline justify-between gap-1">
+                <span className="text-[19px] xl:text-[21px] font-bold font-mono-num text-[#262E5C] leading-none">
+                  25间+1
+                </span>
+                <span className="text-[9.5px] text-slate-500">楼上+楼下</span>
+              </div>
+              <div className="text-[10.5px] text-slate-600 mt-1 font-medium truncate">特色实训室 · 创训中心</div>
+            </div>
+
+            <div className="bg-white border border-[#E2E8F6] rounded-md px-2.5 py-1.5 flex flex-col justify-center">
+              <div className="flex items-baseline justify-between gap-1">
+                <span className="text-[19px] xl:text-[21px] font-bold font-mono-num text-[#3559E0] leading-none">
+                  18+
+                </span>
+                <span className="text-[9.5px] font-semibold text-[#E66F33]">7大行业</span>
+              </div>
+              <div className="text-[10.5px] text-slate-600 mt-1 font-medium truncate">创训中心应用场景</div>
+            </div>
+
+            <div className="bg-white border border-[#E2E8F6] rounded-md px-2.5 py-1.5 flex flex-col justify-center">
+              <div className="flex items-baseline justify-between gap-1">
+                <span className="text-[19px] xl:text-[21px] font-bold font-mono-num text-[#262E5C] leading-none">
+                  2000+
+                </span>
+                <span className="text-[9.5px] font-semibold text-[#E66F33]">36期 · 央视</span>
+              </div>
+              <div className="text-[10.5px] text-slate-600 mt-1 font-medium truncate">累计培训人次 · 交付</div>
+            </div>
+          </div>
+
+          {/* Lower: Compact Airy Operational Verification Strip (Merged 2-Month Ramp-Up Proof) */}
+          <div className="shrink-0 bg-[#F2F6FF] border border-[#D4E0FA] text-[#22284E] rounded-md px-2.5 py-2">
+            <div className="flex items-center justify-between pb-1 mb-1.5 border-b border-[#DCE5FA]">
+              <span className="text-[10.5px] font-bold text-[#262E5C]">
+                数采运营爬坡验证（可核验）
+              </span>
+              <span className="text-[9.5px] font-mono-num text-[#E66F33] font-semibold">
+                10/15—12/03 实测
+              </span>
+            </div>
+            <div className="grid grid-cols-4 gap-1.5 text-center">
+              <div className="bg-white border border-[#E2E8F6] rounded py-1 px-0.5">
+                <div className="text-[13px] font-bold font-mono-num text-[#E66F33] leading-tight">
+                  3.2h
+                </div>
+                <div className="text-[8.5px] font-mono-num text-slate-600 mt-0.5 leading-none">2.05→3.65h</div>
+                <div className="text-[8.5px] text-slate-500 mt-0.5">台均日采</div>
+              </div>
+              <div className="bg-white border border-[#E2E8F6] rounded py-1 px-0.5">
+                <div className="text-[13px] font-bold font-mono-num text-[#3559E0] leading-tight">
+                  96.7%
+                </div>
+                <div className="text-[8.5px] font-mono-num text-slate-600 mt-0.5 leading-none">86.2→96.7%</div>
+                <div className="text-[8.5px] text-slate-500 mt-0.5">质检合格</div>
+              </div>
+              <div className="bg-white border border-[#E2E8F6] rounded py-1 px-0.5">
+                <div className="text-[13px] font-bold font-mono-num text-[#262E5C] leading-tight">
+                  5000h
+                </div>
+                <div className="text-[8.5px] font-mono-num text-slate-600 mt-0.5 leading-none">25%抽检锁版</div>
+                <div className="text-[8.5px] text-slate-500 mt-0.5">定版数据</div>
+              </div>
+              <div className="bg-white border border-[#E2E8F6] rounded py-1 px-0.5">
+                <div className="text-[13px] font-bold font-mono-num text-[#0E9F6E] leading-tight">
+                  -22.5%
+                </div>
+                <div className="text-[8.5px] font-mono-num text-slate-600 mt-0.5 leading-none">200→155h</div>
+                <div className="text-[8.5px] text-slate-500 mt-0.5">月停机压降</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom Section (Full 12 Columns): Fully Static Readable 5-Step Arrow Pipeline */}
+      <div className="flex-1 min-h-0 bg-[#F7F9FE] border border-[#E2E8F6] rounded-lg px-4 py-3 flex flex-col justify-between">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2">
+            <span className="w-1.5 h-4 bg-digitwin-gradient inline-block shrink-0 rounded-full" />
+            <span className="text-[13px] font-bold text-[#262E5C]">
+              统一跨本体软件底座：一个底座支撑教、训、考全链路
+            </span>
+          </div>
+
+          <span className="text-[10.5px] font-semibold text-[#3559E0] bg-white border border-[#DCE5FA] px-2.5 py-0.5 rounded">
+            端到端 5 步标准化工程流水线
+          </span>
+        </div>
+
+        {/* Full-Width 5-Box Arrow Chain — Every step shows brief + verified output statically */}
+        <div className="flex items-center justify-between gap-2 flex-1 my-2">
+          {pipeline.map((p, idx) => (
+            <React.Fragment key={p.step}>
+              <div className="flex-1 h-full py-2.5 px-3 rounded-lg border-2 border-[#3559E0]/65 bg-white flex flex-col items-center justify-between text-center">
+                <div className="flex items-center justify-center gap-1.5">
+                  <span className="text-[10px] font-mono-num font-bold text-[#E66F33]">
+                    STEP {p.step}
+                  </span>
+                </div>
+                <div>
+                  <div className="text-[15px] xl:text-[16px] font-bold text-[#262E5C] tracking-tight whitespace-nowrap">
+                    {p.name}
+                  </div>
+                  <div className="text-[10.5px] text-slate-600 mt-0.5 whitespace-nowrap">
+                    {p.brief}
+                  </div>
+                </div>
+                <div className="w-full mt-1.5 pt-1.5 border-t border-[#E6ECFA] text-[10px] font-semibold font-mono-num text-[#3559E0] whitespace-nowrap">
+                  {p.output}
+                </div>
+              </div>
+
+              {idx < pipeline.length - 1 && (
+                <svg
+                  viewBox="0 0 28 16"
+                  className="w-6 h-4 shrink-0 text-[#3559E0]/80"
+                  aria-hidden="true"
+                >
+                  <line x1="1" y1="8" x2="19" y2="8" stroke="currentColor" strokeWidth="2.6" />
+                  <polygon points="17,2.5 27,8 17,13.5" fill="currentColor" />
+                </svg>
+              )}
+            </React.Fragment>
+          ))}
+        </div>
+
+        <div className="flex items-center justify-between text-[11px] text-slate-600 pt-1 border-t border-[#E2E8F6]">
+          <span>
+            <strong className="text-[#262E5C]">全链路打通：</strong>
+            多视角数采 → 统一 GPU 训练 → 2Sim 虚实评估 → 9 工位真机下发 → DTStudio 三维拆装与健康台账
+          </span>
+          <span className="font-mono-num font-semibold text-[#3559E0] shrink-0">
+            开放中立 · 多品牌异构本体统一适配
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export const Slide05CadLayout: React.FC = () => {
+  const { isXiongan } = useDeckEdition();
+  const [selectedZoneId, setSelectedZoneId] = useState<string | null>(null);
+  const [imgError, setImgError] = useState<boolean>(false);
+
+  const scenarioZones = CAD_ZONES.filter((z) => z.areaType === '实景落地测训区');
+  const baseZones = CAD_ZONES.filter((z) => z.areaType === '基础能力实训区');
+
+  return (
+    <div className="h-full flex flex-col justify-between gap-2.5">
+      {/* Top Static Summary & Hardware Inventory Bar */}
+      <div className="shrink-0 flex items-center justify-between gap-4 bg-[#F7F9FE] border border-[#E2E8F6] rounded px-3.5 py-1.5">
+        <div className="flex items-center gap-3 text-[11.5px] font-bold text-[#262E5C]">
+          <span className="flex items-center gap-1.5">
+            <span className="w-2.5 h-2.5 rounded-xs bg-[#3559E0] inline-block" />
+            左半区 · 实景落地测训区 (6区 · 10台)
+          </span>
+          <span className="text-slate-300">|</span>
+          <span className="flex items-center gap-1.5">
+            <span className="w-2.5 h-2.5 rounded-xs bg-[#7862E8] inline-block" />
+            右半区 · 基础能力实训区 (5区 · 17台)
+          </span>
+        </div>
+
+        <div className="flex items-center gap-3.5 text-[11px] text-slate-700 font-mono-num">
+          <span>
+            <strong className="text-[#3559E0]">T01–T20</strong> 仿真推理机(20)
+          </span>
+          <span>
+            <strong className="text-[#E66F33]">D1–D3</strong> 数采标注清洗(3)
+          </span>
+          <span>
+            <strong className="text-[#262E5C]">S1–S2</strong> RTX5090服务器(2)
+          </span>
+          <span>
+            <strong className="text-[#7862E8]">W1–W2</strong> 运维机(2)
+          </span>
+        </div>
+      </div>
+
+      {/* Upper Full-Width Panoramic CAD Blueprint on Crisp Pure-White Background */}
+      <div className="shrink-0 relative bg-white rounded-md border border-[#DCE5FA] shadow-2xs px-2.5 py-2 flex flex-col">
+        <div className="relative w-full h-[218px] bg-white overflow-hidden flex items-center justify-center">
+          {!imgError ? (
+            <img
+              src="/assets/aistudio/___________adac8ffe.png"
+              alt="1000㎡具身智能创训中心最新CAD现场平面规划图"
+              referrerPolicy="no-referrer"
+              onError={() => setImgError(true)}
+              className="w-full h-full object-contain select-none"
+            />
+          ) : (
+            <div className="w-full h-full flex flex-col items-center justify-center text-slate-500 text-xs p-6">
+              <MapPin className="w-6 h-6 mb-2 text-[#E66F33]" />
+              <span>1000㎡ CAD 平面规划底图</span>
+            </div>
+          )}
+
+          {/* Clean Non-Obstructing Interactive Zone Highlight Overlay (transparent until hovered/selected) */}
+          <div className="absolute inset-0">
+            {CAD_ZONES.map((zone) => {
+              const isSelected = zone.id === selectedZoneId;
+              return (
+                <button
+                  key={zone.id}
+                  type="button"
+                  onClick={() => setSelectedZoneId(isSelected ? null : zone.id)}
+                  style={{
+                    left: `${zone.xPercent}%`,
+                    top: `${zone.yPercent}%`,
+                    width: `${zone.wPercent}%`,
+                    height: `${zone.hPercent}%`,
+                  }}
+                  title={`${zone.code} · ${zone.name}（${zone.stations.join(' / ')}）`}
+                  className={`absolute rounded-sm transition-all cursor-pointer ${
+                    isSelected
+                      ? 'border-2 border-[#E66F33] bg-[#E66F33]/15 ring-2 ring-[#E66F33]/40 z-20'
+                      : 'border border-transparent hover:border-[#3559E0]/60 hover:bg-[#3559E0]/10 z-10'
+                  }`}
+                />
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="mt-1 pt-1 border-t border-[#EDF1FA] flex items-center justify-between text-[10px] text-slate-500">
+          <span className="font-semibold text-[#262E5C]">
+            1000㎡ 具身智能创训中心实测 CAD 平面图（纯白底图清晰呈现 11 大分区与 27 台算力节点落位）
+          </span>
+          <span className="font-mono-num text-[#3559E0] font-semibold">
+            点击下方或图中任一分区可联动高亮定位
+          </span>
+        </div>
+      </div>
+
+      {/* Lower Full-Width 2-Column Complete Static 11-Zone × 27-Node Hardware Matrix */}
+      <div className="flex-1 min-h-0 grid grid-cols-2 gap-3">
+        {/* Left 6 cols: 实景落地测训区 (6 Zones, 10 Nodes) */}
+        <div className="bg-white border border-[#E2E8F6] rounded-md p-2.5 flex flex-col justify-between min-h-0">
+          <div className="flex items-center justify-between pb-1.5 border-b border-[#E6ECFA]">
+            <span className="text-[11.5px] font-bold text-[#3559E0]">
+              A–F · 实景落地测训区（6大区 · 10台节点）
+            </span>
+            <span className="text-[10px] text-slate-500 font-mono-num">左半区 · 行业真实工位</span>
+          </div>
+          <div className="grid grid-cols-2 gap-1.5 flex-1 mt-1.5">
+            {scenarioZones.map((z) => {
+              const isSelected = z.id === selectedZoneId;
+              return (
+                <button
+                  key={z.id}
+                  type="button"
+                  onClick={() => setSelectedZoneId(isSelected ? null : z.id)}
+                  className={`text-left px-2.5 py-1.5 rounded border flex flex-col justify-between transition-colors cursor-pointer ${
+                    isSelected
+                      ? 'bg-[#FFF8F4] border-[#E66F33] ring-1 ring-[#E66F33]/30'
+                      : 'bg-[#F7F9FE] border-[#E6ECFA] hover:border-[#3559E0]/50'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-1.5">
+                    <div className="flex items-center gap-1.5 min-w-0">
+                      <span
+                        className={`text-[9.5px] font-mono-num font-bold px-1.5 py-0.5 rounded shrink-0 ${
+                          isSelected ? 'bg-[#E66F33] text-white' : 'bg-[#3559E0] text-white'
+                        }`}
+                      >
+                        {z.code}
+                      </span>
+                      <span className="text-[11px] font-bold text-[#262E5C] truncate">
+                        {z.name.replace(/^[A-F]区\s*·\s*/, '')}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="text-[10px] font-mono-num font-semibold text-[#3559E0] mt-1 truncate">
+                    节点：{z.stations.join(' / ')}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Right 6 cols: 基础能力实训区 (5 Zones, 17 Nodes) + Replication Strip */}
+        <div className="bg-white border border-[#E2E8F6] rounded-md p-2.5 flex flex-col justify-between min-h-0">
+          <div className="flex items-center justify-between pb-1.5 border-b border-[#E6ECFA]">
+            <span className="text-[11.5px] font-bold text-[#7862E8]">
+              基础能力实训区（5大区 · 17台节点）
+            </span>
+            <span className="text-[10px] text-slate-500 font-mono-num">右半区 · 教/采/修/部核心</span>
+          </div>
+          <div className="grid grid-cols-2 gap-1.5 flex-1 mt-1.5">
+            {baseZones.map((z) => {
+              const isSelected = z.id === selectedZoneId;
+              return (
+                <button
+                  key={z.id}
+                  type="button"
+                  onClick={() => setSelectedZoneId(isSelected ? null : z.id)}
+                  className={`text-left px-2.5 py-1.5 rounded border flex flex-col justify-between transition-colors cursor-pointer ${
+                    isSelected
+                      ? 'bg-[#FFF8F4] border-[#E66F33] ring-1 ring-[#E66F33]/30'
+                      : 'bg-[#F7F9FE] border-[#E6ECFA] hover:border-[#7862E8]/50'
+                  }`}
+                >
+                  <div className="flex items-center gap-1.5 min-w-0">
+                    <span
+                      className={`text-[9.5px] font-bold px-1.5 py-0.5 rounded shrink-0 ${
+                        isSelected ? 'bg-[#E66F33] text-white' : 'bg-[#7862E8] text-white'
+                      }`}
+                    >
+                      {z.code}
+                    </span>
+                    <span className="text-[11px] font-bold text-[#262E5C] truncate">
+                      {z.name}
+                    </span>
+                  </div>
+                  <div className="text-[10px] font-mono-num font-semibold text-[#6A56D6] mt-1 truncate">
+                    节点：{z.stations.join(' / ')}
+                  </div>
+                </button>
+              );
+            })}
+
+            {/* 6th slot in 2x3 grid: Modular 90-Day Replication Callout */}
+            <div className="bg-[#EEF3FE] border border-[#C6D6FB] rounded px-2.5 py-1.5 flex flex-col justify-between">
+              <div className="text-[10.5px] font-bold text-[#262E5C]">模块化快速复刻</div>
+              <div className="text-[10px] text-[#E66F33] font-semibold leading-snug">
+                {isXiongan
+                  ? '可移动防静电工位 · 区域 90 天标准复刻'
+                  : '可移动防静电工位 · 重庆 90 天标准复刻'}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export const Slide06ProductionSystem: React.FC = () => {
+  const { isXiongan } = useDeckEdition();
+  return (
+    <div className="h-full flex flex-col justify-between gap-2.5">
+      {/* Top Static 3-Color Route Legend Bar (Zero Interactive Tabs — Ready for Single-Slide PPT) */}
+      <div className="shrink-0 flex items-center justify-between gap-3 bg-[#F7F9FE] border border-[#E2E8F6] rounded px-3.5 py-1.5">
+        <div className="flex items-center gap-4 text-[11px] font-bold">
+          <span className="flex items-center gap-1.5 text-[#E66F33]">
+            <span className="w-5 h-[3px] rounded-full bg-[#E66F33] inline-block" />
+            橙线 · 训人（技能与考证）
+          </span>
+          <span className="text-slate-300">|</span>
+          <span className="flex items-center gap-1.5 text-[#3559E0]">
+            <span className="w-5 h-[3px] rounded-full bg-[#3559E0] inline-block" />
+            蓝线 · 训机器（工位与外循环）
+          </span>
+          <span className="text-slate-300">|</span>
+          <span className="flex items-center gap-1.5 text-[#7862E8]">
+            <span className="w-5 h-[3px] rounded-full bg-[#7862E8] inline-block" />
+            紫线 · 训模型（数采与内循环）
+          </span>
+        </div>
+        <span className="text-[11.5px] font-bold text-[#262E5C] shrink-0">
+          一次任务执行 ＝ <span className="text-[#E66F33]">训人</span> ＋{' '}
+          <span className="text-[#3559E0]">训机器</span> ＋{' '}
+          <span className="text-[#7862E8]">训模型</span> 三份成果
+        </span>
+      </div>
+
+      {/* Main Split: Left 7 cols Static 3-Color Dual-Loop SVG Schematic, Right 5 cols Matched 3 Pillars */}
+      <div className="flex-1 min-h-0 grid grid-cols-12 gap-3.5">
+        {/* Left SVG Dual-Loop 3-Color Architecture */}
+        <div className="col-span-7 bg-white border border-[#E2E8F6] rounded-md p-2.5 flex items-center justify-center">
+          <svg
+            viewBox="0 0 680 380"
+            className="w-full h-full max-h-full"
+            role="img"
+            aria-label="三训并行双循环三色线路生产系统图"
+          >
+            <defs>
+              <marker id="arrowS6Dark" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+                <polygon points="0 0, 7 3.5, 0 7" fill="#323D7A" />
+              </marker>
+              <marker id="arrowS6Orange" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+                <polygon points="0 0, 7 3.5, 0 7" fill="#E66F33" />
+              </marker>
+              <marker id="arrowS6Blue" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+                <polygon points="0 0, 7 3.5, 0 7" fill="#3559E0" />
+              </marker>
+              <marker id="arrowS6Purple" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+                <polygon points="0 0, 7 3.5, 0 7" fill="#7862E8" />
+              </marker>
+            </defs>
+
+            {/* Subtle Zone Backdrops inside SVG for instant PPT visual grouping */}
+            <rect
+              x="8"
+              y="10"
+              width="202"
+              height="358"
+              rx="8"
+              fill="#F7F9FE"
+              stroke="#E6ECFA"
+              strokeWidth="1"
+            />
+            <text x="109" y="360" textAnchor="middle" fill="#64748B" fontSize="9.5" fontWeight="600">
+              左翼 · 内外双循环反哺进化
+            </text>
+
+            {/* ==================== LEFT DUAL FEEDBACK LOOPS ==================== */}
+            {/* Purple Inner Loop: 模型训练 → 模型回流本体 → 反哺人操作真机 */}
+            <path
+              d="M 228 336 L 96 336 L 96 300"
+              fill="none"
+              stroke="#7862E8"
+              strokeWidth="2.4"
+              markerEnd="url(#arrowS6Purple)"
+            />
+            <path
+              d="M 166 272 L 194 272 L 194 122 L 222 122"
+              fill="none"
+              stroke="#7862E8"
+              strokeWidth="2.4"
+              markerEnd="url(#arrowS6Purple)"
+            />
+            {/* Compact Inner-Loop Label Pill */}
+            <rect x="171" y="182" width="46" height="32" rx="4" fill="#F6F4FF" stroke="#7862E8" strokeWidth="1" />
+            <text x="194" y="196" textAnchor="middle" fill="#7862E8" fontSize="8.5" fontWeight="700">
+              内循环
+            </text>
+            <text x="194" y="208" textAnchor="middle" fill="#5B46C8" fontSize="8">
+              模型反哺
+            </text>
+
+            {/* Blue Outer Loop: 模型回流本体 → 本体能力增强 → 更难更真任务 → 升级标准任务书 */}
+            <line
+              x1="96"
+              y1="246"
+              x2="96"
+              y2="220"
+              stroke="#3559E0"
+              strokeWidth="2.2"
+              markerEnd="url(#arrowS6Blue)"
+            />
+            <line
+              x1="96"
+              y1="166"
+              x2="96"
+              y2="140"
+              stroke="#3559E0"
+              strokeWidth="2.2"
+              markerEnd="url(#arrowS6Blue)"
+            />
+            <path
+              d="M 96 86 L 96 38 L 222 38"
+              fill="none"
+              stroke="#3559E0"
+              strokeWidth="2.4"
+              markerEnd="url(#arrowS6Blue)"
+            />
+            {/* Compact Outer-Loop Label Pill */}
+            <rect x="112" y="24" width="90" height="22" rx="4" fill="#EEF3FE" stroke="#3559E0" strokeWidth="1" />
+            <text x="157" y="38.5" textAnchor="middle" fill="#3559E0" fontSize="8.5" fontWeight="700">
+              外循环 · 升级任务书
+            </text>
+
+            {/* Left Feedback Cards */}
+            <g>
+              <rect x="24" y="86" width="142" height="48" rx="5" fill="#FFFFFF" stroke="#3559E0" strokeWidth="1.6" />
+              <rect x="24" y="86" width="5" height="48" rx="2" fill="#3559E0" />
+              <text x="98" y="106" textAnchor="middle" fill="#262E5C" fontSize="11" fontWeight="700">
+                更难更真任务
+              </text>
+              <text x="98" y="122" textAnchor="middle" fill="#475569" fontSize="9">
+                反推新选题与判定标准
+              </text>
+
+              <rect x="24" y="166" width="142" height="48" rx="5" fill="#FFFFFF" stroke="#3559E0" strokeWidth="1.6" />
+              <rect x="24" y="166" width="5" height="48" rx="2" fill="#3559E0" />
+              <text x="98" y="186" textAnchor="middle" fill="#262E5C" fontSize="11" fontWeight="700">
+                本体能力增强
+              </text>
+              <text x="98" y="202" textAnchor="middle" fill="#475569" fontSize="9">
+                承接高复杂度工业工位
+              </text>
+
+              <rect x="24" y="246" width="142" height="50" rx="5" fill="#F6F4FF" stroke="#7862E8" strokeWidth="1.8" />
+              <rect x="24" y="246" width="5" height="50" rx="2" fill="#7862E8" />
+              <text x="98" y="267" textAnchor="middle" fill="#262E5C" fontSize="11" fontWeight="700">
+                模型回流本体
+              </text>
+              <text x="98" y="283" textAnchor="middle" fill="#5B46C8" fontSize="9" fontWeight="600">
+                自主作业率持续提升
+              </text>
+            </g>
+
+            {/* ==================== CENTER CORE PRODUCTION SPINE ==================== */}
+            {/* Node 1: 标准任务书 */}
+            <rect x="228" y="14" width="176" height="48" rx="6" fill="#323D7A" />
+            <text x="316" y="34" textAnchor="middle" fill="#FFFFFF" fontSize="12" fontWeight="700">
+              标准任务书（五要素）
+            </text>
+            <text x="316" y="50" textAnchor="middle" fill="#B8CAFF" fontSize="9.5">
+              场景 · 教具 · 步骤 · 标准 · 视频
+            </text>
+
+            {/* 3 Parallel Mini Colored Arrows Showing Simultaneous Trigger */}
+            <line x1="292" y1="62" x2="292" y2="85" stroke="#E66F33" strokeWidth="2.2" markerEnd="url(#arrowS6Orange)" />
+            <line x1="316" y1="62" x2="316" y2="85" stroke="#3559E0" strokeWidth="2.2" markerEnd="url(#arrowS6Blue)" />
+            <line x1="340" y1="62" x2="340" y2="85" stroke="#7862E8" strokeWidth="2.2" markerEnd="url(#arrowS6Purple)" />
+
+            {/* Node 2: 人操作真机（三训并行核心枢纽） */}
+            <rect x="228" y="90" width="176" height="52" rx="6" fill="#FFFFFF" stroke="#323D7A" strokeWidth="2" />
+            {/* 3-Color Top Accent Strip Inside Hub */}
+            <rect x="230" y="91" width="57" height="4" fill="#E66F33" />
+            <rect x="287" y="91" width="58" height="4" fill="#3559E0" />
+            <rect x="345" y="91" width="57" height="4" fill="#7862E8" />
+            <text x="316" y="114" textAnchor="middle" fill="#262E5C" fontSize="12" fontWeight="700">
+              人操作真机（三训并行）
+            </text>
+            <text x="316" y="131" textAnchor="middle" fill="#E66F33" fontSize="9.5" fontWeight="600">
+              56门课工位轮转 ＋ 实景作业
+            </text>
+
+            {/* Purple Data & Model Spine Downward */}
+            <line x1="316" y1="142" x2="316" y2="165" stroke="#7862E8" strokeWidth="2.4" markerEnd="url(#arrowS6Purple)" />
+
+            {/* Node 3: 三源汇聚 + 25% 质检 */}
+            <rect x="228" y="170" width="176" height="46" rx="6" fill="#FFFFFF" stroke="#7862E8" strokeWidth="1.6" />
+            <text x="316" y="190" textAnchor="middle" fill="#262E5C" fontSize="11.5" fontWeight="700">
+              三源汇聚 ＋ 25% 质检
+            </text>
+            <text x="316" y="205" textAnchor="middle" fill="#475569" fontSize="9.5">
+              培训 / 专采 / 场景 · 驳回重采
+            </text>
+
+            <line x1="316" y1="216" x2="316" y2="237" stroke="#7862E8" strokeWidth="2.4" markerEnd="url(#arrowS6Purple)" />
+
+            {/* Node 4: OPC 可信定版数据集 */}
+            <rect x="228" y="242" width="176" height="46" rx="6" fill="#F6F4FF" stroke="#7862E8" strokeWidth="1.8" />
+            <text x="316" y="262" textAnchor="middle" fill="#262E5C" fontSize="11.5" fontWeight="700">
+              OPC 可信定版数据集
+            </text>
+            <text x="316" y="277" textAnchor="middle" fill="#5B46C8" fontSize="9.5" fontWeight="600">
+              近源加密 · 四编号可追溯
+            </text>
+
+            <line x1="316" y1="288" x2="316" y2="309" stroke="#7862E8" strokeWidth="2.4" markerEnd="url(#arrowS6Purple)" />
+
+            {/* Node 5: 模型训练 → 仿真 → 部署 */}
+            <rect x="228" y="314" width="176" height="46" rx="6" fill="#323D7A" />
+            <rect x="228" y="356" width="176" height="4" rx="2" fill="#7862E8" />
+            <text x="316" y="334" textAnchor="middle" fill="#FFFFFF" fontSize="11.5" fontWeight="700">
+              模型训练 → 仿真 → 部署
+            </text>
+            <text x="316" y="349" textAnchor="middle" fill="#D5DDF8" fontSize="9.5">
+              ACT / Diffusion / VLA 策略进化
+            </text>
+
+            {/* ==================== RIGHT 3-COLOR INDEPENDENT EXPORTS ==================== */}
+            {/* Orange Track 1: 训人线 → ① 人才出口 */}
+            <path
+              d="M 404 105 L 448 105 L 448 56 L 492 56"
+              fill="none"
+              stroke="#E66F33"
+              strokeWidth="2.4"
+              markerEnd="url(#arrowS6Orange)"
+            />
+            <rect x="424" y="69" width="48" height="17" rx="3" fill="#FFF8F4" stroke="#E66F33" strokeWidth="1" />
+            <text x="448" y="80.5" textAnchor="middle" fill="#E66F33" fontSize="8.5" fontWeight="700">
+              训人线
+            </text>
+
+            {/* Blue Track 2: 训机器线 → ② 机器人出口 */}
+            <path
+              d="M 404 127 L 448 127 L 448 144 L 492 144"
+              fill="none"
+              stroke="#3559E0"
+              strokeWidth="2.4"
+              markerEnd="url(#arrowS6Blue)"
+            />
+            <rect x="422" y="135" width="52" height="17" rx="3" fill="#EEF3FE" stroke="#3559E0" strokeWidth="1" />
+            <text x="448" y="146.5" textAnchor="middle" fill="#3559E0" fontSize="8.5" fontWeight="700">
+              训机器线
+            </text>
+
+            {/* Purple Track 3: 训模型线 → ③ 数据与模型出口 (from both Dataset & Trained Model) */}
+            <path
+              d="M 404 265 L 448 265 L 448 232 L 492 232"
+              fill="none"
+              stroke="#7862E8"
+              strokeWidth="2.4"
+              markerEnd="url(#arrowS6Purple)"
+            />
+            <path
+              d="M 404 336 L 448 336 L 448 265"
+              fill="none"
+              stroke="#7862E8"
+              strokeWidth="1.8"
+              strokeDasharray="4 3"
+            />
+            <rect x="422" y="236" width="52" height="17" rx="3" fill="#F6F4FF" stroke="#7862E8" strokeWidth="1" />
+            <text x="448" y="247.5" textAnchor="middle" fill="#7862E8" fontSize="8.5" fontWeight="700">
+              训模型线
+            </text>
+
+            {/* Export Card ① 人才出口 */}
+            <g>
+              <rect x="498" y="28" width="154" height="54" rx="5" fill="#FFF8F4" stroke="#E66F33" strokeWidth="1.8" />
+              <rect x="498" y="28" width="5" height="54" rx="2" fill="#E66F33" />
+              <text x="577" y="50" textAnchor="middle" fill="#262E5C" fontSize="11.5" fontWeight="700">
+                ① 人才出口
+              </text>
+              <text x="577" y="67" textAnchor="middle" fill="#C8531A" fontSize="9.5" fontWeight="600">
+                国证/企证 · 就业 · OPC创业
+              </text>
+            </g>
+
+            {/* Export Card ② 机器人出口 */}
+            <g>
+              <rect x="498" y="116" width="154" height="54" rx="5" fill="#F2F6FF" stroke="#3559E0" strokeWidth="1.8" />
+              <rect x="498" y="116" width="5" height="54" rx="2" fill="#3559E0" />
+              <text x="577" y="138" textAnchor="middle" fill="#262E5C" fontSize="11.5" fontWeight="700">
+                ② 机器人出口
+              </text>
+              <text x="577" y="155" textAnchor="middle" fill="#3559E0" fontSize="9.5" fontWeight="600">
+                实景验证 · 产线稳定交付
+              </text>
+            </g>
+
+            {/* Export Card ③ 数据与模型出口 */}
+            <g>
+              <rect x="498" y="204" width="154" height="54" rx="5" fill="#F6F4FF" stroke="#7862E8" strokeWidth="1.8" />
+              <rect x="498" y="204" width="5" height="54" rx="2" fill="#7862E8" />
+              <text x="577" y="226" textAnchor="middle" fill="#262E5C" fontSize="11.5" fontWeight="700">
+                ③ 数据与模型出口
+              </text>
+              <text x="577" y="243" textAnchor="middle" fill="#5B46C8" fontSize="9.5" fontWeight="600">
+                可信数据集 · 模型 · SOP库
+              </text>
+            </g>
+
+            {/* Far-Right Unified Convergence Bus from all 3 Exports into Regional Impact */}
+            <line x1="652" y1="55" x2="668" y2="55" stroke="#E66F33" strokeWidth="2" />
+            <line x1="652" y1="143" x2="668" y2="143" stroke="#3559E0" strokeWidth="2" />
+            <line x1="652" y1="231" x2="668" y2="231" stroke="#7862E8" strokeWidth="2" />
+            <path
+              d="M 668 55 L 668 330 L 656 330"
+              fill="none"
+              stroke="#323D7A"
+              strokeWidth="2"
+              markerEnd="url(#arrowS6Dark)"
+            />
+
+            {/* Unified Regional Impact Box */}
+            <rect x="498" y="298" width="154" height="62" rx="6" fill="#323D7A" />
+            <text x="575" y="323" textAnchor="middle" fill="#FFFFFF" fontSize="12" fontWeight="700">
+              {isXiongan ? '赋能区域产业升级' : '赋能重庆产业升级'}
+            </text>
+            <text x="575" y="342" textAnchor="middle" fill="#B8CAFF" fontSize="9.5">
+              三出口联动汇聚 · 反向聚产
+            </text>
+          </svg>
+        </div>
+
+        {/* Right 5 cols: Three Color-Matched Static Pillars + Product Anchor */}
+        <div className="col-span-5 flex flex-col justify-between gap-2.5">
+          <div className="p-3 rounded border border-[#F5D8C8] border-l-4 border-l-[#E66F33] bg-[#FFFDFB]">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[13.5px] font-bold text-[#E66F33] flex items-center gap-1.5">
+                <CheckCircle2 className="w-4 h-4 shrink-0" /> 训人 · 可上岗复合人才
+              </span>
+              <span className="text-[10px] font-mono-num font-bold text-[#E66F33] bg-[#FFF0E6] px-1.5 py-0.5 rounded shrink-0">
+                橙线 · 出口①
+              </span>
+            </div>
+            <p className="text-[11.5px] text-slate-600 mt-1.5 leading-snug">
+              T型能力模型牵引，56门课进入6类工位轮转，先理论后实训再验收、安全项一票否决，沉淀可核验实操证据与联合认证。
+            </p>
+          </div>
+
+          <div className="p-3 rounded border border-[#D4E0FA] border-l-4 border-l-[#3559E0] bg-[#FAFDFE]">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[13.5px] font-bold text-[#3559E0] flex items-center gap-1.5">
+                <Wrench className="w-4 h-4 shrink-0" /> 训机器 · 稳定工业作业力
+              </span>
+              <span className="text-[10px] font-mono-num font-bold text-[#3559E0] bg-[#EEF3FE] px-1.5 py-0.5 rounded shrink-0">
+                蓝线 · 外循环
+              </span>
+            </div>
+            <p className="text-[11.5px] text-slate-600 mt-1.5 leading-snug">
+              高保真复现7大行业央国企与制造龙头真实工位，试采3–5条快速校准步骤，驱动本体能力增强并反推更难更真任务。
+            </p>
+          </div>
+
+          <div className="p-3 rounded border border-[#DDD5FA] border-l-4 border-l-[#7862E8] bg-[#FCFBFF]">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[13.5px] font-bold text-[#7862E8] flex items-center gap-1.5">
+                <Database className="w-4 h-4 shrink-0" /> 训模型 · 可信数据集与模型
+              </span>
+              <span className="text-[10px] font-mono-num font-bold text-[#7862E8] bg-[#F3F0FF] px-1.5 py-0.5 rounded shrink-0">
+                紫线 · 内循环
+              </span>
+            </div>
+            <p className="text-[11.5px] text-slate-600 mt-1.5 leading-snug">
+              生产过程即数据生产，OPC平台国密近源加密与四版本绑定，驱动 ACT / Diffusion / VLA 持续进化并回流真机本体。
+            </p>
+          </div>
+
+          <div className="bg-[#323D7A] text-white rounded p-3 flex items-center justify-between gap-3">
+            <div>
+              <div className="text-xs font-bold text-[#E66F33]">标准化产品核心壁垒</div>
+              <div className="text-[11.5px] text-[#D5DDF8] mt-0.5">
+                可重复运行 · 可量化验收 · 可持续迭代 · 可跨城快速复制
+              </div>
+            </div>
+            <Shield className="w-7 h-7 text-[#7EA2FF] shrink-0 opacity-90" />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};

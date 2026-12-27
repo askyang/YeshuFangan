@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    --font-body: 'Noto Sans SC', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    /* Refined & Softened Digitwin Corporate Color System (Executive Light-Airy Calibration) */
+    --brand-blue: #3559E0;
+    --brand-orange: #E66F33;
+    --brand-dark: #323D7A;
+    --brand-purple: #7862E8;
+    --brand-gradient: linear-gradient(135deg, #3559E0 0%, #7862E8 52%, #E66F33 100%);
+
+    /* Airy Cool Indigo-Tinted Neutrals (<4% saturation) */
+    --surface-canvas: #F5F7FC;
+    --surface-slide: #FFFFFF;
+    --surface-subtle: #F7F9FE;
+    --surface-orange-tint: #FFF8F4;
+    --border-hairline: #E2E8F6;
+    --ink-primary: #22284E;
+  }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--ink-primary);
+    background-color: var(--surface-canvas);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.bg-digitwin-gradient {
+  background: linear-gradient(90deg, #3559E0 0%, #7862E8 55%, #E66F33 100%);
+}
+
+.bg-digitwin-gradient-diag {
+  background: linear-gradient(135deg, #3559E0 0%, #7862E8 52%, #E66F33 100%);
+}
+
+/* Smooth slide entrance transition */
+@keyframes slideReveal {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-reveal {
+  animation: slideReveal 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-slide-reveal {
+    animation: none;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CFD8EE;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9AAAD4;
+}
+
+/* Hide web-only interactive overlays during off-screen PDF / PPTX snapshot export */
+.exporting-slide .no-print {
+  display: none !important;
+}
+
+/* Print to 16:9 PPT-ready PDF: each slide fills an exact 16:9 widescreen page */
+.print-deck {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: 13.333in 7.5in;
+    margin: 0;
+  }
+
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #FFFFFF !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-deck {
+    display: block !important;
+  }
+
+  .print-slide-page {
+    page-break-after: always;
+    break-after: page;
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .print-slide-page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}

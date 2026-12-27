@@ -1,0 +1,639 @@
+import React, { useState } from 'react';
+import { ArrowRight, Building2, Compass, Cpu, Factory, Layers, ShieldCheck, Users } from 'lucide-react';
+import { DualCityBackdrop } from '../DualCityBackdrop';
+import { useDeckEdition } from '../../context/DeckEditionContext';
+
+export const Slide01Cover: React.FC = () => {
+  const { isXiongan } = useDeckEdition();
+
+  return (
+    <div className="relative w-full h-full flex flex-col justify-between p-10 xl:p-12 overflow-hidden bg-[#263175]">
+      {/* Airier Digitwin luminous Architectural Wireframe */}
+      <DualCityBackdrop variant="cover" />
+
+      {/* Top institutional & Digitwin brand bar */}
+      <div className="relative z-10 flex items-center justify-between border-b border-white/15 pb-4">
+        <div className="flex items-center gap-3 text-xs tracking-widest text-[#DCE5FF] font-medium">
+          <span className="inline-block w-2.5 h-2.5 bg-[#E66F33]" />
+          <span>
+            {isXiongan
+              ? '国家具身智能战略 · 雄安示范 → 区域复制'
+              : '国家具身智能战略 · 雄安示范 → 重庆复制'}
+          </span>
+        </div>
+        <div className="flex items-center gap-4 text-xs font-mono-num text-[#DCE5FF] tracking-wider">
+          <span>
+            {isXiongan
+              ? '2026年12月 ｜ 雄安示范标准建设版'
+              : '2026年12月 ｜ 重庆专项汇报版'}
+          </span>
+          <div className="bg-white/95 rounded-md px-2.5 py-1 shadow-md border border-white/40 flex items-center justify-center">
+            <img
+              src="/assets/aistudio/__logo1_d5ea5564.png"
+              alt="Digitwin 孪数科技"
+              className="h-[34px] w-auto object-contain select-none"
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* Main Hero Headline */}
+      <div className="relative z-10 my-auto max-w-4xl">
+        <p className="text-xs font-semibold tracking-[0.22em] text-[#B8CCFF] mb-3 font-mono-num">
+          {isXiongan
+            ? "EMBODIED AI TRAINING FIELD · XIONG'AN FLAGSHIP STANDARD"
+            : 'EMBODIED AI TRAINING FIELD · NATIONAL DUAL-HUB ARCHITECTURE'}
+        </p>
+        <h1 className="text-4xl xl:text-[46px] font-bold tracking-tight text-white leading-[1.16]">
+          {isXiongan ? (
+            <>
+              具身智能训练场
+              <br />
+              <span className="text-[#C7D8FF]">雄安建设与运营标准方案</span>
+            </>
+          ) : (
+            <>
+              具身智能训练场产品与
+              <br />
+              <span className="text-[#C7D8FF]">重庆落地汇报方案</span>
+            </>
+          )}
+        </h1>
+        <div className="w-24 h-1.5 bg-digitwin-gradient my-6 rounded-full" />
+        <p className="text-lg xl:text-xl text-white/95 font-medium leading-relaxed">
+          训人 · 训机器 · 训模型 —— 以可信高质量数据集为核心的训练场生产系统
+        </p>
+        <p className="mt-2.5 text-sm text-[#E0E7FA]/90 max-w-3xl leading-relaxed">
+          {isXiongan
+            ? '基于雄安新区已投运旗舰范式，沉淀可模块化复制的实景载体、56门课程与可信数据底座，跑通“培训人 → 留下人 → 服务产业 → 聚集产业”高质量聚产闭环'
+            : '复制雄安新区已投运旗舰范式，锚定重庆“33618”现代制造业集群，跑通“培训人 → 留下人 → 服务产业 → 聚集产业”高质量聚产闭环'}
+        </p>
+      </div>
+
+      {/* Bottom 4 Strategic Anchors */}
+      <div className="relative z-10 grid grid-cols-4 gap-5 pt-4 pb-2 px-5 -mx-4 rounded-md bg-[#1F2760]/55 backdrop-blur-[2px] border-t border-white/20">
+        <div>
+          <div className="text-[11px] text-[#B8CCFF] mb-1">旗舰样板底座</div>
+          <div className="text-base font-bold font-mono-num text-white">
+            7万㎡ / 1000㎡核心
+          </div>
+          <div className="text-[11px] text-[#DCE5FF]/85 mt-0.5">多形态异构本体 · 已实景投运</div>
+        </div>
+        <div>
+          <div className="text-[11px] text-[#B8CCFF] mb-1">确权加密平台</div>
+          <div className="text-base font-bold text-white">OPC数据可信空间</div>
+          <div className="text-[11px] text-[#DCE5FF]/85 mt-0.5">采集即加密 · 平台不见明文</div>
+        </div>
+        <div>
+          <div className="text-[11px] text-[#B8CCFF] mb-1">实景生态共建</div>
+          <div className="text-base font-bold font-mono-num text-white">7大行业已落位</div>
+          <div className="text-[11px] text-[#DCE5FF]/85 mt-0.5">央国企与世界500强联合实训</div>
+        </div>
+        <div>
+          <div className="text-[11px] text-[#B8CCFF] mb-1">
+            {isXiongan ? '标准快建周期' : '重庆快建周期'}
+          </div>
+          <div className="text-base font-bold font-mono-num text-[#FF9B6A]">90天标准复刻</div>
+          <div className="text-[11px] text-[#DCE5FF]/85 mt-0.5">
+            {isXiongan ? '雄安示范引领 · 模块化区域复制' : '赋能“33618”集群与成渝双核'}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export const Slide02Strategy: React.FC = () => {
+  const [activeStage, setActiveStage] = useState<number>(1);
+
+  const stages = [
+    {
+      num: '01',
+      title: '技术验证期',
+      sub: '实验室演示与单点突破',
+      desc: '单任务 Demo 演示，非标环境泛化弱，尚无法进入真实工位。',
+    },
+    {
+      num: '02',
+      title: '规模交付期（当前拐点）',
+      sub: '2026H1 全球出货 +432.1%',
+      desc: '出货近 2.5 万台，生产作业场景收入 0.78 亿美元、增速第一，急需实景训练场补齐数据与人才。',
+    },
+    {
+      num: '03',
+      title: '常态作业期',
+      sub: '真实产线规模化用工',
+      desc: '多形态机器人稳定接入央国企与制造业产线，成为新质生产力核心要素。',
+    },
+  ];
+
+  const policies = [
+    {
+      code: '01',
+      title: '“十五五”规划建议',
+      tag: '顶层定调',
+      desc: '明确前瞻布局具身智能、量子科技等未来产业，将具身智能确立为培育新质生产力的核心引擎。',
+      accent: 'blue' as const,
+    },
+    {
+      code: '02',
+      title: '国务院“人工智能+”行动与未来产业机制',
+      tag: '产融结合',
+      desc: '深化大模型与先进制造业、实体经济融合，建立面向未来产业基础设施的长效投入增长机制。',
+      accent: 'purple' as const,
+    },
+    {
+      code: '03',
+      title: '工信部 & 国资委 · 2026实景实训专项行动',
+      tag: '刚性落点',
+      desc: '明确要求在工业、能源、市政等真实作业场景系统训练人形机器人，沉淀高质量合规行业数据集。',
+      accent: 'orange' as const,
+    },
+  ];
+
+  return (
+    <div className="h-full flex flex-col gap-3">
+      {/* Top 3-Stage Industry Progression (Lightened Soft-Indigo Highlight for Current Stage) */}
+      <div className="shrink-0 grid grid-cols-3 gap-3">
+        {stages.map((st, idx) => {
+          const isActive = activeStage === idx;
+          return (
+            <button
+              key={st.num}
+              type="button"
+              onClick={() => setActiveStage(idx)}
+              className={`text-left px-4 py-2.5 rounded border transition-colors cursor-pointer ${
+                isActive
+                  ? 'bg-[#EEF3FE] text-[#22284E] border-[#3559E0] shadow-2xs ring-1 ring-[#3559E0]/20'
+                  : 'bg-[#F8FAFE] text-[#22284E] border-[#E2E8F6] hover:border-[#3559E0]/50'
+              }`}
+            >
+              <div className="flex items-center justify-between">
+                <span
+                  className={`text-xs font-mono-num font-bold ${
+                    isActive ? 'text-[#E66F33]' : 'text-[#3559E0]'
+                  }`}
+                >
+                  STAGE {st.num}
+                </span>
+                <span
+                  className={`text-[11px] font-mono-num ${
+                    isActive ? 'text-[#3559E0] font-semibold' : 'text-slate-500'
+                  }`}
+                >
+                  {st.sub}
+                </span>
+              </div>
+              <div className="text-[13.5px] font-bold text-[#262E5C] mt-0.5 flex items-center gap-1.5">
+                <span>{st.title}</span>
+                {idx < 2 && <ArrowRight className="w-3.5 h-3.5 text-[#3559E0]/60 shrink-0" />}
+              </div>
+              <p className="text-[11px] text-slate-600 mt-1 leading-snug">{st.desc}</p>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Middle Split: Left 3 Balanced Industry Gap Cards, Right Zero-Gap Policy Stack + Pain Points */}
+      <div className="flex-1 min-h-0 grid grid-cols-12 gap-3.5">
+        {/* Left 7 cols: Three Structured Rigid Gap Cards (Zero Empty Void) */}
+        <div className="col-span-7 flex flex-col gap-2.5 min-h-0">
+          {/* Gap 1: Talent */}
+          <div className="flex-1 bg-[#F7F9FE] border border-[#E2E8F6] border-l-[3.5px] border-l-[#E66F33] rounded px-4 py-3 flex flex-col justify-between gap-2">
+            <div className="flex items-start justify-between gap-4">
+              <div className="min-w-0">
+                <div className="flex items-center gap-2 text-xs font-bold text-[#E66F33]">
+                  <Users className="w-3.5 h-3.5 shrink-0" />
+                  <span>缺人 · 复合型工程与运维人才极度稀缺</span>
+                </div>
+                <p className="text-[12px] text-slate-700 mt-1 leading-relaxed">
+                  具身智能由实验室走向产线交付，急需兼具机器人运维、数据采集质检与策略部署能力的复合型工程人才，传统高校培养体系严重滞后。
+                </p>
+              </div>
+              <div className="shrink-0 text-right pl-4 border-l border-[#DCE4F5]">
+                <div className="text-[24px] font-bold font-mono-num text-[#E66F33] leading-none">
+                  约 100 万
+                </div>
+                <div className="text-[10.5px] text-slate-500 mt-1">全国具身人才缺口</div>
+              </div>
+            </div>
+            <div className="grid grid-cols-3 gap-2 pt-2 border-t border-[#E6ECF8]">
+              <div className="bg-white border border-[#E6ECF8] rounded px-2.5 py-1 flex items-center justify-between text-[10.5px]">
+                <span className="text-slate-500">数据采集岗需求</span>
+                <span className="font-mono-num font-bold text-[#E66F33]">+769%</span>
+              </div>
+              <div className="bg-white border border-[#E6ECF8] rounded px-2.5 py-1 flex items-center justify-between text-[10.5px]">
+                <span className="text-slate-500">标注/训练师需求</span>
+                <span className="font-mono-num font-bold text-[#E66F33]">+2250%</span>
+              </div>
+              <div className="bg-white border border-[#E6ECF8] rounded px-2.5 py-1 flex items-center justify-between text-[10.5px]">
+                <span className="text-slate-500">缺口核心结构</span>
+                <span className="font-semibold text-[#262E5C]">懂机 + 懂数 + 懂产</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Gap 2: Data */}
+          <div className="flex-1 bg-[#F7F9FE] border border-[#E2E8F6] border-l-[3.5px] border-l-[#3559E0] rounded px-4 py-3 flex flex-col justify-between gap-2">
+            <div className="flex items-start justify-between gap-4">
+              <div className="min-w-0">
+                <div className="flex items-center gap-2 text-xs font-bold text-[#3559E0]">
+                  <Layers className="w-3.5 h-3.5 shrink-0" />
+                  <span>缺数据 · 高质量真机数据存在 60 倍供需鸿沟</span>
+                </div>
+                <p className="text-[12px] text-slate-700 mt-1 leading-relaxed">
+                  全国合规真机有效存量仅 50万–百万小时级，距离具身大模型训练所需亿小时级规模差距巨大，且单靠零散遥操成本居高不下。
+                </p>
+              </div>
+              <div className="shrink-0 text-right pl-4 border-l border-[#DCE4F5]">
+                <div className="text-[22px] font-bold font-mono-num text-[#3559E0] leading-none">
+                  百万 → 亿h
+                </div>
+                <div className="text-[10.5px] text-slate-500 mt-1">约 60 倍真机缺口</div>
+              </div>
+            </div>
+            <div className="grid grid-cols-3 gap-2 pt-2 border-t border-[#E6ECF8]">
+              <div className="bg-white border border-[#E6ECF8] rounded px-2.5 py-1 flex items-center justify-between text-[10.5px]">
+                <span className="text-slate-500">行业合规存量</span>
+                <span className="font-mono-num font-bold text-[#3559E0]">50–100万h</span>
+              </div>
+              <div className="bg-white border border-[#E6ECF8] rounded px-2.5 py-1 flex items-center justify-between text-[10.5px]">
+                <span className="text-slate-500">遥操采集均价</span>
+                <span className="font-mono-num font-bold text-[#262E5C]">500–1000元/h</span>
+              </div>
+              <div className="bg-white border border-[#E6ECF8] rounded px-2.5 py-1 flex items-center justify-between text-[10.5px]">
+                <span className="text-slate-500">核心破局路径</span>
+                <span className="font-semibold text-[#3559E0]">实训即产数 · 降本60%</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Gap 3: Scenarios */}
+          <div className="flex-1 bg-[#F7F9FE] border border-[#E2E8F6] border-l-[3.5px] border-l-[#7862E8] rounded px-4 py-3 flex flex-col justify-between gap-2">
+            <div className="flex items-start justify-between gap-4">
+              <div className="min-w-0">
+                <div className="flex items-center gap-2 text-xs font-bold text-[#5A48C8]">
+                  <Factory className="w-3.5 h-3.5 shrink-0" />
+                  <span>缺场景 · 工业与城市场景亟需高保真前置验证</span>
+                </div>
+                <p className="text-[12px] text-slate-700 mt-1 leading-relaxed">
+                  真实工厂产线停机试错代价极高，本体厂商与算法团队普遍缺乏标准化、可复用、低风险的工业与城市实景试炼验证空间。
+                </p>
+              </div>
+              <div className="shrink-0 text-right pl-4 border-l border-[#DCE4F5]">
+                <div className="text-[22px] font-bold font-mono-num text-[#5A48C8] leading-none">
+                  2.5万台+
+                </div>
+                <div className="text-[10.5px] text-slate-500 mt-1">2026H1 规模放量</div>
+              </div>
+            </div>
+            <div className="grid grid-cols-3 gap-2 pt-2 border-t border-[#E6ECF8]">
+              <div className="bg-white border border-[#E6ECF8] rounded px-2.5 py-1 flex items-center justify-between text-[10.5px]">
+                <span className="text-slate-500">生产作业收入</span>
+                <span className="font-mono-num font-bold text-[#5A48C8]">0.78 亿美元</span>
+              </div>
+              <div className="bg-white border border-[#E6ECF8] rounded px-2.5 py-1 flex items-center justify-between text-[10.5px]">
+                <span className="text-slate-500">增速行业排名</span>
+                <span className="font-semibold text-[#E66F33]">全场景第 1</span>
+              </div>
+              <div className="bg-white border border-[#E6ECF8] rounded px-2.5 py-1 flex items-center justify-between text-[10.5px]">
+                <span className="text-slate-500">刚需基础设施</span>
+                <span className="font-semibold text-[#262E5C]">前置复刻真工位</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Right 5 cols: Lightened Airy National Policy Stack (Zero Empty Hole!) + Dual Pain Points */}
+        <div className="col-span-5 flex flex-col gap-2.5 min-h-0">
+          <div className="flex-1 bg-[#F2F6FF] border border-[#D4E0FA] rounded p-3.5 flex flex-col gap-2.5 min-h-0">
+            <div className="shrink-0 flex items-center justify-between pb-2 border-b border-[#D8E3FA]">
+              <div className="flex items-center gap-2 text-xs font-bold text-[#262E5C] tracking-wide">
+                <Compass className="w-4 h-4 text-[#E66F33]" />
+                <span>国家战略顶层牵引 · 新质生产力核心赛道</span>
+              </div>
+              <span className="text-[10px] font-semibold text-[#3559E0] bg-white border border-[#D4E0FA] px-2 py-0.5 rounded">
+                政策同向叠加
+              </span>
+            </div>
+
+            {/* 3 Evenly Distributed White Policy Cards — Zero Vertical Blank Space */}
+            <div className="flex-1 flex flex-col gap-2 min-h-0">
+              {policies.map((pol) => (
+                <div
+                  key={pol.code}
+                  className="flex-1 bg-white border border-[#DCE5FA] rounded px-3 py-2 flex flex-col justify-center"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-1.5 min-w-0">
+                      <span
+                        className={`text-[10.5px] font-mono-num font-bold ${
+                          pol.accent === 'orange'
+                            ? 'text-[#E66F33]'
+                            : pol.accent === 'purple'
+                              ? 'text-[#6A56D6]'
+                              : 'text-[#3559E0]'
+                        }`}
+                      >
+                        {pol.code}
+                      </span>
+                      <span className="text-[12px] font-bold text-[#262E5C] truncate">
+                        {pol.title}
+                      </span>
+                    </div>
+                    <span
+                      className={`text-[9.5px] font-semibold px-1.5 py-0.5 rounded shrink-0 ${
+                        pol.accent === 'orange'
+                          ? 'bg-[#FFF5EE] text-[#D45C20]'
+                          : pol.accent === 'purple'
+                            ? 'bg-[#F4F1FF] text-[#6A56D6]'
+                            : 'bg-[#EEF3FE] text-[#3559E0]'
+                      }`}
+                    >
+                      {pol.tag}
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-slate-600 mt-1 leading-snug">{pol.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Bottom Dual Structural Pain Points */}
+          <div className="shrink-0 bg-[#FFF8F4] border border-[#F5D8C8] rounded p-3">
+            <div className="text-xs font-bold text-[#262E5C] mb-2 flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 bg-[#E66F33] inline-block" />
+              <span>产业深层痛点诊断（产教融合视角）</span>
+            </div>
+            <div className="grid grid-cols-2 gap-2.5 text-[11px]">
+              <div className="bg-white rounded p-2.5 border border-[#F5D8C8]">
+                <div className="font-bold text-[#262E5C]">01 学术与工业脱节</div>
+                <p className="text-slate-600 mt-0.5 leading-snug">
+                  高校重论文仿真、缺真实产线工艺与多品牌硬件实操。
+                </p>
+              </div>
+              <div className="bg-white rounded p-2.5 border border-[#F5D8C8]">
+                <div className="font-bold text-[#262E5C]">02 算法与设备割裂</div>
+                <p className="text-slate-600 mt-0.5 leading-snug">
+                  懂大模型不懂本体运维，懂机电集成不懂 VLA 数据工程。
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export const Slide03TopDesign: React.FC = () => {
+  const { isXiongan } = useDeckEdition();
+
+  const commercialSteps = [
+    {
+      idx: '01',
+      tag: '培训人',
+      title: '先落地实训基地',
+      desc: '依托标准创训核心与56门课程，面向高校、社会与央国企规模化开展具身智能实景实训。',
+      output: '年培养认证 1400+ 人次，奠定稳定现金流与人才池',
+      accent: 'blue' as const,
+      icon: Users,
+    },
+    {
+      idx: '02',
+      tag: '留下人',
+      title: '筛选人才与 OPC 创业',
+      desc: '通过实训考核与全球具身智能挑战赛/OPC大赛，甄选顶尖开发者入驻 OPC 社区并提供低成本数采算力与创业孵化。',
+      output: '孵化 20+ 具身智能超级个体与初创团队扎根本地',
+      accent: 'blue' as const,
+      icon: Cpu,
+    },
+    {
+      idx: '03',
+      tag: '服务产业',
+      title: '输送央国企与链主产线',
+      desc: isXiongan
+        ? '定向为央国企、区域重点制造龙头输送急缺的运维/调试/数采/FAE 工程师及定制化场景模型。'
+        : '定向为本地央国企、33618 制造龙头输送急缺的运维/调试/数采/FAE 工程师及定制化场景模型。',
+      output: '交付 30+ 垂直场景二开订单，打通产业用工最后一公里',
+      accent: 'purple' as const,
+      icon: Building2,
+    },
+    {
+      idx: '04',
+      tag: '聚集产业',
+      title: '以人才和场景反向聚产',
+      desc: '凭“即插即用的人才供给 + 真实可信数据 + 开放实景场”，强力磁吸全国本体厂商、算法公司与集成商落户。',
+      output: '从单一基地跃升为国家具身智能区域产业集聚高地',
+      accent: 'orange' as const,
+      icon: ShieldCheck,
+    },
+  ];
+
+  return (
+    <div className="h-full flex flex-col justify-between gap-3">
+      {/* Top Split: Left Trident SVG Architecture, Right 4-Step Static Commercial Flywheel */}
+      <div className="flex-1 min-h-0 grid grid-cols-12 gap-4">
+        {/* Left 5 cols: Xiong'an Trident Model */}
+        <div className="col-span-5 bg-[#F7F9FE] border border-[#E2E8F6] rounded p-4 flex flex-col justify-between">
+          <div>
+            <div className="text-xs font-bold text-[#262E5C] tracking-wide">
+              雄安已验证“三叉戟”载体协同范式
+            </div>
+            <p className="text-[11px] text-slate-500 mt-0.5">
+              技术策源、实景实训与创业孵化三位一体，打破“建完闲置”魔咒
+            </p>
+          </div>
+
+          {/* Crisp Softened Digitwin SVG Trident Diagram */}
+          <svg viewBox="0 0 380 230" className="w-full h-auto my-1" role="img" aria-label="雄安三叉戟协同架构图">
+            <defs>
+              <linearGradient id="tridentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#3559E0" />
+                <stop offset="55%" stopColor="#7862E8" />
+                <stop offset="100%" stopColor="#E66F33" />
+              </linearGradient>
+            </defs>
+            {/* Connector paths */}
+            <path d="M 190 54 L 190 120" stroke="#323D7A" strokeWidth="2" />
+            <path d="M 190 95 L 72 95 L 72 128" fill="none" stroke="#3559E0" strokeWidth="1.6" />
+            <path d="M 190 95 L 308 95 L 308 128" fill="none" stroke="#E66F33" strokeWidth="1.6" />
+            <path d="M 72 192 L 190 212 L 308 192" fill="none" stroke="#7862E8" strokeWidth="1.4" strokeDasharray="4 3" />
+
+            {/* Top Apex */}
+            <rect x="68" y="8" width="244" height="46" rx="6" fill="#323D7A" />
+            <rect x="68" y="8" width="244" height="3.5" rx="1.5" fill="url(#tridentGrad)" />
+            <text x="190" y="29" textAnchor="middle" fill="#FFFFFF" fontSize="12.5" fontWeight="700">
+              具身智能创新发展高地
+            </text>
+            <text x="190" y="45" textAnchor="middle" fill="#C9D8FF" fontSize="10">
+              {isXiongan
+                ? '国家具身智能战略 · 雄安示范 → 区域复制'
+                : '国家具身智能战略 · 雄安示范 × 重庆复制'}
+            </text>
+
+            {/* Left Prong */}
+            <rect x="12" y="128" width="118" height="64" rx="5" fill="#FFFFFF" stroke="#3559E0" strokeWidth="1.4" />
+            <text x="71" y="149" textAnchor="middle" fill="#262E5C" fontSize="12" fontWeight="700">
+              具身研究院
+            </text>
+            <text x="71" y="166" textAnchor="middle" fill="#475569" fontSize="9.5">
+              顶层标准 · 科研攻关
+            </text>
+            <text x="71" y="180" textAnchor="middle" fill="#3559E0" fontSize="9.5" fontWeight="700">
+              技术策源引擎
+            </text>
+
+            {/* Center Prong (Core Focus) */}
+            <rect x="136" y="120" width="108" height="72" rx="5" fill="#EEF3FE" stroke="#3559E0" strokeWidth="1.8" />
+            <text x="190" y="143" textAnchor="middle" fill="#262E5C" fontSize="12" fontWeight="700">
+              AI 创训基地
+            </text>
+            <text x="190" y="160" textAnchor="middle" fill="#334155" fontSize="9.5">
+              1000㎡实景训练场
+            </text>
+            <text x="190" y="175" textAnchor="middle" fill="#3559E0" fontSize="9.5" fontWeight="700">
+              育人 + 训机 + 产数
+            </text>
+
+            {/* Right Prong */}
+            <rect x="250" y="128" width="118" height="64" rx="5" fill="#FFF8F4" stroke="#E66F33" strokeWidth="1.4" />
+            <text x="309" y="149" textAnchor="middle" fill="#262E5C" fontSize="12" fontWeight="700">
+              OPC 创新社区
+            </text>
+            <text x="309" y="166" textAnchor="middle" fill="#475569" fontSize="9.5">
+              可信模数空间 · 孵化
+            </text>
+            <text x="309" y="180" textAnchor="middle" fill="#E66F33" fontSize="9.5" fontWeight="700">
+              留人创业引擎
+            </text>
+
+            <text x="190" y="224" textAnchor="middle" fill="#262E5C" fontSize="10" fontWeight="600">
+              以可信数据底座与联合认证体系打通三方协同
+            </text>
+          </svg>
+
+          <div className="grid grid-cols-3 gap-2 pt-2 border-t border-[#E2E8F6] text-center">
+            <div>
+              <div className="text-[11px] font-bold text-[#262E5C]">重资产共用</div>
+              <div className="text-[10px] text-slate-500">48台本体共享</div>
+            </div>
+            <div>
+              <div className="text-[11px] font-bold text-[#3559E0]">轻资产创业</div>
+              <div className="text-[10px] text-slate-500">OPC 拎包研发</div>
+            </div>
+            <div>
+              <div className="text-[11px] font-bold text-[#E66F33]">高确定招商</div>
+              <div className="text-[10px] text-slate-500">以才引产聚链</div>
+            </div>
+          </div>
+        </div>
+
+        {/* Right 7 cols: 4-Step Commercial Logic (Lightened Airy Highlight for Step 04) */}
+        <div className="col-span-7 flex flex-col justify-between gap-2.5">
+          <div className="flex items-center justify-between">
+            <div className="text-xs font-bold text-[#262E5C]">
+              项目核心商业推进逻辑 · 四步聚产闭环
+            </div>
+            <span className="text-[11px] font-semibold text-[#3559E0]">
+              培训人 → 留下人 → 服务产业 → 聚集产业
+            </span>
+          </div>
+
+          <div className="grid grid-cols-2 gap-2.5 flex-1">
+            {commercialSteps.map((step) => {
+              const Icon = step.icon;
+              const isFinal = step.accent === 'orange';
+              const isPurple = step.accent === 'purple';
+              return (
+                <div
+                  key={step.idx}
+                  className={`p-3.5 rounded border flex flex-col justify-between ${
+                    isFinal
+                      ? 'bg-[#FFF8F4] text-[#22284E] border-[#F2C9B3]'
+                      : isPurple
+                        ? 'bg-[#F5F7FE] text-[#22284E] border-[#D4E0FA]'
+                        : 'bg-white text-[#22284E] border-[#E2E8F6]'
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-1">
+                      <span
+                        className={`text-xs font-mono-num font-bold ${
+                          isFinal
+                            ? 'text-[#E66F33]'
+                            : isPurple
+                              ? 'text-[#6A56D6]'
+                              : 'text-[#3559E0]'
+                        }`}
+                      >
+                        STEP {step.idx} · {step.tag}
+                      </span>
+                      <Icon
+                        className={`w-3.5 h-3.5 ${
+                          isFinal ? 'text-[#E66F33]' : 'text-[#3559E0]/65'
+                        }`}
+                      />
+                    </div>
+                    <div className="text-[14px] font-bold text-[#262E5C]">{step.title}</div>
+                    <p className="text-[11px] mt-1 leading-snug text-slate-600">{step.desc}</p>
+                  </div>
+                  <div
+                    className={`mt-2 pt-2 border-t text-[10.5px] font-semibold ${
+                      isFinal
+                        ? 'border-[#F2C9B3] text-[#C8531A]'
+                        : 'border-[#E6ECF8] text-[#262E5C]'
+                    }`}
+                  >
+                    量化产出：{step.output}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom National 3-Tier Positioning Elevation Bar (Lightened Executive Band) */}
+      <div className="bg-[#EEF3FE] border border-[#D4E0FA] text-[#22284E] rounded px-5 py-2.5 grid grid-cols-3 gap-4 items-center">
+        <div className="flex items-center gap-3">
+          <span className="text-lg font-bold font-mono-num text-[#E66F33]">01</span>
+          <div>
+            <div className="text-xs font-bold text-[#262E5C]">
+              {isXiongan ? '雄安示范 · 跑通全链路标准' : '立足重庆 · 精准赋能“33618”'}
+            </div>
+            <div className="text-[10.5px] text-slate-600">
+              {isXiongan
+                ? '沉淀载体、56门课、7大实景与可信数据标杆'
+                : '紧扣智能网联汽车、电子制造与山地治理'}
+            </div>
+          </div>
+        </div>
+        <div className="flex items-center gap-3 border-l border-[#D4E0FA] pl-4">
+          <span className="text-lg font-bold font-mono-num text-[#3559E0]">02</span>
+          <div>
+            <div className="text-xs font-bold text-[#262E5C]">
+              {isXiongan ? '区域复制 · 精准锚定主导产业' : '辐射成渝 · 打造西部具身枢纽'}
+            </div>
+            <div className="text-[10.5px] text-slate-600">
+              {isXiongan
+                ? '模块化快速复制，联动区域高校与本地链主'
+                : '联动川渝高校与陆海新通道构建区域标准'}
+            </div>
+          </div>
+        </div>
+        <div className="flex items-center gap-3 border-l border-[#D4E0FA] pl-4">
+          <span className="text-lg font-bold font-mono-num text-[#6A56D6]">03</span>
+          <div>
+            <div className="text-xs font-bold text-[#262E5C]">
+              {isXiongan ? '服务国家 · 跨区标准与数据互联' : '服务国家 · 雄安×重庆南北双核'}
+            </div>
+            <div className="text-[10.5px] text-slate-600">
+              多基地标准互通、数据可信互联、领跑国家战略
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};

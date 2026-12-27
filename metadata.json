@@ -1,0 +1,8 @@
+{
+  "name": "具身智能训练场产品与重庆落地汇报系统PPT版",
+  "description": "面向重庆领导汇报的具身智能训练场在线交互式PPT演示系统，融合雄安三叉戟模式、国家具身智能战略、T型复合人才体系、七大实景伙伴、最新实测CAD布局及OPC数据可信底座。",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

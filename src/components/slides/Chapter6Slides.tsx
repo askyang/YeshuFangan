@@ -1,0 +1,932 @@
+import React, { useState } from 'react';
+import {
+  ArrowRight,
+  Building2,
+  CheckCircle2,
+  Compass,
+  Cpu,
+  Eye,
+  Factory,
+  Layers,
+  MapPin,
+  Rocket,
+  Trophy,
+  X,
+  Zap,
+} from 'lucide-react';
+import { DualCityBackdrop } from '../DualCityBackdrop';
+import { useDeckEdition } from '../../context/DeckEditionContext';
+
+export const Slide17CommercialModel: React.FC = () => {
+  const { isXiongan } = useDeckEdition();
+
+  const rings = [
+    {
+      name: '内环 · 生产闭环',
+      accent: '#E66F33',
+      flow: '任务书 → 真机作业 → 三源数据 → 25%质检 → 训模型 → 回流本体',
+    },
+    {
+      name: '中环 · 能力闭环',
+      accent: '#3559E0',
+      flow: '产业 JD → 56 门课 → 6 工位轮转 → 考核证据 → 权威证书 → 就业迭代',
+    },
+    {
+      name: '外环 · 区域产业闭环',
+      accent: '#323D7A',
+      flow: isXiongan
+        ? '人才 + 机器人 + 可信数据 → 赋能区域产业升级 → 新需求回流扩容'
+        : '人才 + 机器人 + 可信数据 → 赋能“33618”升级 → 新需求回流扩容',
+    },
+  ];
+
+  const tiers = [
+    {
+      code: '01',
+      title: '标准基础班 · 人才底座',
+      price: '0.4 万 / 人次',
+      role: '规模流量 + 稳定现金流',
+      tag: '高复购基盘',
+      cardCls: 'bg-white border-[#D6E0F5]',
+      titleCls: 'text-[#262E5C]',
+      priceCls: 'text-[#3559E0]',
+      tagCls: 'text-[#3559E0]',
+      target: '本地高校学生、职业院校与社会转岗人员',
+      content: 'L1–L2 具身数采、基础运维与工信部/人社部职业等级认证，50–90 人标准滚动开班、高频复用教具',
+    },
+    {
+      code: '02',
+      title: '精英实战班 · 研创留人',
+      price: '2.5–3.2 万 / 人次',
+      role: '选拔留人 + 创业孵化',
+      tag: 'OPC 孵化引擎',
+      cardCls: 'bg-[#FFF8F4] border-[#F5D8C8]',
+      titleCls: 'text-[#262E5C]',
+      priceCls: 'text-[#E66F33]',
+      tagCls: 'text-[#E66F33]',
+      target: '重点高校硕博、算法开发者与具身创业团队',
+      content: 'L3–L5 仿真部署、模型微调与项目实战，优秀团队直通 OPC 创新社区，依托数采与算力底座留人孵化',
+    },
+    {
+      code: '03',
+      title: '专家定制班 · 央国企专供',
+      price: '2.5–3.2 万 / 人次',
+      role: '核心高毛利造血引擎',
+      tag: '直接服务产业',
+      cardCls: 'bg-[#EEF3FE] border-[#C6D6FB]',
+      titleCls: 'text-[#3559E0]',
+      priceCls: 'text-[#E66F33]',
+      tagCls: 'text-[#3559E0]',
+      target: isXiongan
+        ? '行业央国企与区域制造链主在岗骨干及定向储备生'
+        : '在渝央国企、“33618”制造链主在岗骨干与定向储备生',
+      content: '按真实产线任务书定制实训并定向输送，同步承接企业垂直场景二次开发、专项数采与产线 FAE 服务',
+    },
+  ];
+
+  return (
+    <div className="h-full flex flex-col justify-between gap-2.5">
+      {/* Main 12-Col Split: Left 5 Cols Enlarged 3-Ring Flywheel | Right 7 Cols Self-Sustaining Business Model */}
+      <div className="flex-1 min-h-0 grid grid-cols-12 gap-3.5 items-stretch">
+        {/* Left 5 cols: Enlarged Concentric 3-Ring Flywheel (Zero Overlap) + 3 Loop Specs */}
+        <div className="col-span-5 bg-[#F7F9FE] border border-[#C9D6FF] rounded-lg px-3.5 py-2.5 flex flex-col justify-between gap-2">
+          <div className="flex items-center justify-between shrink-0">
+            <span className="text-[12.5px] font-bold text-[#262E5C]">三层闭环自转飞轮</span>
+            <span className="text-[10px] font-semibold text-[#3559E0] bg-white border border-[#D4E0FA] px-2 py-0.5 rounded">
+              内产 · 中育 · 外聚 · 三环互促
+            </span>
+          </div>
+
+          {/* Enlarged SVG Flywheel — Mathematically spaced 40px+ annular bands so ZERO text touches any ring */}
+          <div className="flex-1 min-h-0 flex items-center justify-center">
+            <svg
+              viewBox="0 0 420 286"
+              className="w-full h-full max-h-[282px]"
+              role="img"
+              aria-label="三层闭环同心自转飞轮图"
+            >
+              {/* Outer Ring (r=135, top=8, bottom=278) */}
+              <circle
+                cx="210"
+                cy="143"
+                r="135"
+                fill="#EEF3FF"
+                stroke="#323D7A"
+                strokeWidth="2.4"
+              />
+              {/* Outer Clockwise Rotation Chevrons (3 o'clock down, 9 o'clock up) */}
+              <polygon points="345,151 339,138 351,138" fill="#323D7A" />
+              <polygon points="75,135 69,148 81,148" fill="#323D7A" />
+
+              {/* Outer Top Band (y=8..48 -> 40px band, text dead-center y=32) */}
+              <text x="210" y="33" textAnchor="middle" fill="#323D7A" fontSize="12.5" fontWeight="700">
+                外环 · 区域产业闭环
+              </text>
+              {/* Outer Bottom Band (y=238..278 -> 40px band, text dead-center y=262) */}
+              <text x="210" y="262" textAnchor="middle" fill="#323D7A" fontSize="10.5" fontWeight="600">
+                {isXiongan ? '赋能区域产业 · 自转扩容' : '赋能“33618” · 产业自转扩容'}
+              </text>
+
+              {/* Middle Ring (r=95, top=48, bottom=238) */}
+              <circle
+                cx="210"
+                cy="143"
+                r="95"
+                fill="#FFFFFF"
+                stroke="#3559E0"
+                strokeWidth="2.4"
+              />
+              {/* Middle Clockwise Rotation Chevrons */}
+              <polygon points="305,150 300,139 310,139" fill="#3559E0" />
+              <polygon points="115,136 110,147 120,147" fill="#3559E0" />
+
+              {/* Middle Top Band (y=48..90 -> 42px band, text dead-center y=73) */}
+              <text x="210" y="74" textAnchor="middle" fill="#3559E0" fontSize="12" fontWeight="700">
+                中环 · 能力闭环
+              </text>
+              {/* Middle Bottom Band (y=196..238 -> 42px band, text dead-center y=220) */}
+              <text x="210" y="220" textAnchor="middle" fill="#3559E0" fontSize="10.5" fontWeight="600">
+                学用贯通 · 持证就业
+              </text>
+
+              {/* Inner Core Ring (r=53, diameter=106px, y=90..196) */}
+              <circle cx="210" cy="143" r="53" fill="#E66F33" />
+              <circle
+                cx="210"
+                cy="143"
+                r="47"
+                fill="none"
+                stroke="rgba(255,255,255,0.28)"
+                strokeWidth="1.2"
+                strokeDasharray="4 3"
+              />
+              <text x="210" y="139" textAnchor="middle" fill="#FFFFFF" fontSize="12.5" fontWeight="700">
+                内环 · 生产
+              </text>
+              <text x="210" y="157" textAnchor="middle" fill="#FFF3EB" fontSize="9.8" fontWeight="600">
+                三训并行 · 三源成集
+              </text>
+            </svg>
+          </div>
+
+          {/* 3 Compact Loop Explanation Strips */}
+          <div className="space-y-1.5 shrink-0">
+            {rings.map((r) => (
+              <div
+                key={r.name}
+                className="bg-white border border-[#E2E8F6] rounded px-2.5 py-1.5 border-l-[3px]"
+                style={{ borderLeftColor: r.accent }}
+              >
+                <div className="text-[10.5px] font-bold leading-tight" style={{ color: r.accent }}>
+                  {r.name}
+                </div>
+                <div className="text-[9.5px] text-slate-600 mt-0.5 leading-snug">{r.flow}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Right 7 cols: 3 Annual Self-Sustaining KPIs + 3-Tier Commercial Product Matrix */}
+        <div className="col-span-7 flex flex-col justify-between gap-2.5">
+          {/* Top 3 Verified Operational KPIs (Focused on Training, Delivery & Cluster Growth — No Unready Competition KPI) */}
+          <div className="grid grid-cols-3 gap-2.5 shrink-0">
+            {[
+              { num: '1400+', unit: '人次 / 年', label: '年度实训与职业认证规模', accent: false },
+              { num: '30+', unit: '项订单 / 年', label: '垂直场景二开与数采交付', accent: true },
+              { num: '20+', unit: '家企业 / 年', label: 'OPC 孵化与反向聚集企业', accent: true },
+            ].map((kpi) => (
+              <div
+                key={kpi.label}
+                className={`rounded-lg px-3.5 py-2.5 border ${
+                  kpi.accent
+                    ? 'bg-[#FFF8F4] border-[#F5D8C8]'
+                    : 'bg-[#F7F9FE] border-[#C9D6FF]'
+                }`}
+              >
+                <div className="flex items-baseline gap-1.5">
+                  <span
+                    className={`text-2xl font-bold font-mono-num leading-none ${
+                      kpi.accent ? 'text-[#E66F33]' : 'text-[#3559E0]'
+                    }`}
+                  >
+                    {kpi.num}
+                  </span>
+                  <span className="text-[10.5px] font-medium text-slate-500">{kpi.unit}</span>
+                </div>
+                <div className="text-[11px] font-semibold text-[#262E5C] mt-1">{kpi.label}</div>
+              </div>
+            ))}
+          </div>
+
+          {/* 3-Tier Commercial Product Stack */}
+          <div className="flex-1 min-h-0 flex flex-col justify-between gap-2.5">
+            {tiers.map((tier) => (
+              <div
+                key={tier.code}
+                className={`flex-1 rounded-lg border px-4 py-2.5 flex flex-col justify-between ${tier.cardCls}`}
+              >
+                <div className="flex items-center justify-between pb-1.5 border-b border-slate-200/75">
+                  <div className="flex items-center gap-2">
+                    <span className="text-[11px] font-mono-num font-bold text-[#E66F33]">
+                      {tier.code}
+                    </span>
+                    <span className={`text-[13px] font-bold ${tier.titleCls}`}>{tier.title}</span>
+                  </div>
+                  <div className="flex items-center gap-2.5">
+                    <span className={`text-[12.5px] font-mono-num font-bold ${tier.priceCls}`}>
+                      {tier.price}
+                    </span>
+                    <span className={`text-[10px] font-bold px-2 py-0.5 rounded bg-white/80 border border-slate-200/80 ${tier.tagCls}`}>
+                      {tier.tag}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="mt-1.5 space-y-1 text-[11px] text-slate-700 leading-snug">
+                  <p>
+                    <strong className="text-[#262E5C]">目标客群：</strong>
+                    {tier.target}
+                  </p>
+                  <p>
+                    <strong className="text-[#262E5C]">核心交付：</strong>
+                    {tier.content}
+                  </p>
+                </div>
+
+                <div className="mt-1 pt-1 border-t border-slate-200/60 flex items-center justify-between text-[10px]">
+                  <span className="text-slate-500">商业角色：{tier.role}</span>
+                  <span className="font-semibold text-[#262E5C]">对应飞轮供能 · 稳定自造血</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom Business Priority Hierarchy Bar */}
+      <div className="bg-[#323D7A] text-white rounded px-4 py-1.5 flex items-center justify-between text-[11px] shrink-0">
+        <span className="font-bold text-[#B8CAFF]">可持续发展经营优先级：</span>
+        <div className="flex items-center gap-2.5">
+          <span className="font-bold text-[#FFB088]">① 核心盈利（定制班 / 认证班 / 场景二开）</span>
+          <ArrowRight className="w-3 h-3 text-[#9FB4FF]" />
+          <span className="font-bold text-white">② 支撑衍生（OPC 孵化 / 数据与算力服务）</span>
+          <ArrowRight className="w-3 h-3 text-[#9FB4FF]" />
+          <span className="font-semibold text-[#D5DDF8]">③ 生态增值（产教联盟 / 实景示范 / 招商聚产）</span>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export const Slide19ProvenCases: React.FC = () => {
+  const { isXiongan } = useDeckEdition();
+  const [zoomedIndex, setZoomedIndex] = useState<number | null>(null);
+
+  const chain = [
+    { n: '01', t: '旗舰载体', s: isXiongan ? '7万㎡+1000㎡标杆' : '7万㎡+1000㎡投运' },
+    { n: '02', t: '三训并行', s: '人·机器·模型同产' },
+    { n: '03', t: '三源汇聚', s: '培训·数采·场景' },
+    { n: '04', t: '定版数据', s: '5000h 96.7%合格' },
+    { n: '05', t: '仿真部署', s: '2Sim验证→真机' },
+    { n: '06', t: '产线交付', s: '走进500强实景' },
+  ];
+
+  const cases = [
+    {
+      idx: '01',
+      tag: '规模数采实景',
+      title: '规模化原子任务数采矩阵',
+      metrics: '人效 2.05→3.65h · 合格 96.7%',
+      desc: '多台套轮式双臂按标准工位并行数采，两个月实测合格率从 86.2% 跃升至 96.7%，月停机由 200h 压降至 155h。',
+      generalFit: '复刻：1000㎡ 标准创训核心数采区',
+      chongqingFit: '复刻：重庆 1000㎡ 创训核心数采区',
+      img: '/assets/aistudio/____-_____6210f025.png',
+      imgClass: 'w-full h-full object-cover object-[42%_20%] scale-[1.34]',
+      icon: Layers,
+      accent: 'blue' as const,
+    },
+    {
+      idx: '02',
+      tag: '世界 500 强产线',
+      title: '施耐德灯塔工厂料箱协同',
+      metrics: '多 SKU 节拍达标 · 人机协同',
+      desc: '轮式双臂机器人直入施耐德离散制造车间，与工人同岗协同完成多规格料箱拆码垛与打包转运。',
+      generalFit: '复刻：汽车/装备离散制造柔性产线',
+      chongqingFit: '复刻：重庆汽车/装备制造柔性产线',
+      img: '/assets/aistudio/____-______________f333a974.png',
+      imgClass: 'w-full h-full object-cover object-center',
+      icon: Factory,
+      accent: 'orange' as const,
+    },
+    {
+      idx: '03',
+      tag: '3C 精密制造',
+      title: '3C 服务器主机柔顺装配',
+      metrics: '匹配度 >90% · 成本降 60%',
+      desc: '力控协作臂配双目深度视觉，完成服务器机箱内部高精度器件插装、线束整理与装配策略验证。',
+      generalFit: '复刻：3C 电子与精密制造装配产线',
+      chongqingFit: '复刻：重庆万亿级笔电与 3C 集群',
+      img: '/assets/aistudio/____-3C________c6f1c452.png',
+      imgClass: 'w-full h-full object-cover object-center scale-[1.12]',
+      icon: Cpu,
+      accent: 'blue' as const,
+    },
+    {
+      idx: '04',
+      tag: '能源电力运维',
+      title: '工业电气开关柜双臂操作',
+      metrics: '高压替代 · 精准旋钮/合分闸',
+      desc: '移动轨道双臂机器人执行高压配电/开关柜旋钮识别、仪表复核与开关操作，验证高危运维替代。',
+      generalFit: '复刻：能源电网与智慧电站运维实景',
+      chongqingFit: '复刻：川渝特高压电网与智慧电站',
+      img: '/assets/aistudio/____-___________f3bd9f09.png',
+      imgClass: 'w-full h-full object-cover object-[56%_36%] scale-[1.12]',
+      icon: Zap,
+      accent: 'orange' as const,
+    },
+  ];
+
+  const zoomedCase = zoomedIndex !== null ? cases[zoomedIndex] : null;
+
+  return (
+    <div className="relative h-full flex flex-col justify-between gap-2.5">
+      {/* Top 6-Node Verification Chain (Compact Airy Strip) */}
+      <div className="shrink-0 bg-[#F2F6FF] border border-[#D4E0FA] text-[#22284E] rounded px-3.5 py-2">
+        <div className="flex items-center justify-between mb-1.5">
+          <span className="text-[11.5px] font-bold text-[#262E5C]">
+            全链路可核验证据链：从旗舰训练场到世界 500 强与 3C / 电力真实产线
+          </span>
+          <span className="text-[10px] font-mono-num font-bold text-[#E66F33]">
+            END-TO-END VERIFIED
+          </span>
+        </div>
+        <div className="grid grid-cols-6 gap-2">
+          {chain.map((c) => (
+            <div key={c.n} className="bg-white border border-[#DCE5FA] rounded px-2.5 py-1.5 flex items-center justify-between gap-1.5">
+              <div className="min-w-0">
+                <div className="flex items-center gap-1">
+                  <span className="text-[9.5px] font-mono-num font-bold text-[#E66F33]">{c.n}</span>
+                  <span className="text-[11px] font-bold text-[#262E5C] truncate">{c.t}</span>
+                </div>
+                <div className="text-[9.5px] text-slate-500 truncate">{c.s}</div>
+              </div>
+              <ArrowRight className="w-3 h-3 text-[#3559E0]/50 shrink-0" />
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Center 4-Column Real Project Case Photo Showcase */}
+      <div className="flex-1 min-h-0 grid grid-cols-4 gap-3">
+        {cases.map((item, idx) => {
+          const Icon = item.icon;
+          const isOrange = item.accent === 'orange';
+          return (
+            <div
+              key={item.idx}
+              className="bg-white border border-[#E2E8F6] rounded-md overflow-hidden flex flex-col justify-between shadow-2xs"
+            >
+              {/* Clean Borderless Photo Viewport */}
+              <div className="relative h-[188px] shrink-0 overflow-hidden bg-[#F5F7FC] border-b border-[#E2E8F6] group">
+                <img
+                  src={item.img}
+                  alt={item.title}
+                  className={item.imgClass}
+                />
+                <div className="absolute top-2 left-2 flex items-center gap-1 bg-white/92 backdrop-blur-[2px] border border-[#DCE5FA] px-2 py-0.5 rounded text-[10px] font-bold text-[#262E5C] shadow-2xs">
+                  <Icon className={`w-3 h-3 ${isOrange ? 'text-[#E66F33]' : 'text-[#3559E0]'}`} />
+                  <span>{item.tag}</span>
+                </div>
+                <span className="absolute top-2 right-2 bg-[#323D7A]/88 text-white font-mono-num text-[9.5px] font-bold px-1.5 py-0.5 rounded">
+                  CASE {item.idx}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setZoomedIndex(idx)}
+                  className="no-print absolute bottom-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity bg-[#323D7A]/90 hover:bg-[#3559E0] text-white text-[10px] font-semibold px-2 py-0.5 rounded flex items-center gap-1 cursor-pointer"
+                  title="查看实景原图"
+                >
+                  <Eye className="w-3 h-3" />
+                  <span>看大图</span>
+                </button>
+              </div>
+
+              {/* Structured Case Evidence Body */}
+              <div className="flex-1 p-3 flex flex-col justify-between gap-1.5">
+                <div>
+                  <div className="flex items-center justify-between gap-1">
+                    <span
+                      className={`text-[10px] font-mono-num font-bold ${
+                        isOrange ? 'text-[#E66F33]' : 'text-[#3559E0]'
+                      }`}
+                    >
+                      {item.metrics}
+                    </span>
+                  </div>
+                  <h3 className="text-[13.5px] font-bold text-[#262E5C] mt-0.5 leading-snug">
+                    {item.title}
+                  </h3>
+                  <p className="text-[10.8px] text-slate-600 mt-1 leading-relaxed">
+                    {item.desc}
+                  </p>
+                </div>
+
+                <div
+                  className={`pt-1.5 border-t text-[10px] font-semibold truncate ${
+                    isOrange
+                      ? 'border-[#F5D8C8] text-[#C8531A]'
+                      : 'border-[#E6ECF8] text-[#3559E0]'
+                  }`}
+                >
+                  {isXiongan ? item.generalFit : item.chongqingFit}
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Bottom National Media, Universities & Competition Ecosystem Strip */}
+      <div className="shrink-0 bg-[#F7F9FE] border border-[#E2E8F6] rounded px-4 py-2 grid grid-cols-3 gap-4 items-center">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <Building2 className="w-4 h-4 text-[#E66F33] shrink-0" />
+          <div className="min-w-0">
+            <div className="text-[11px] font-bold text-[#262E5C] truncate">
+              央视网权威报道 · 雄安旗舰实景投运
+            </div>
+            <div className="text-[9.5px] text-slate-500 truncate">
+              2000+ 人次 · 36 期实训 · 《我给机器人当老师》专题实证
+            </div>
+          </div>
+        </div>
+        <div className="flex items-center gap-2.5 border-l border-[#DCE5FA] pl-4 min-w-0">
+          <Trophy className="w-4 h-4 text-[#3559E0] shrink-0" />
+          <div className="min-w-0">
+            <div className="text-[11px] font-bold text-[#262E5C] truncate">
+              300+ 合作院校 · 全国产教融合网络
+            </div>
+            <div className="text-[9.5px] text-slate-500 truncate">
+              深耕省级市域产教联合体建设与双师型师资研修组织
+            </div>
+          </div>
+        </div>
+        <div className="flex items-center gap-2.5 border-l border-[#DCE5FA] pl-4 min-w-0">
+          <CheckCircle2 className="w-4 h-4 text-[#7862E8] shrink-0" />
+          <div className="min-w-0">
+            <div className="text-[11px] font-bold text-[#262E5C] truncate">
+              睿抗白名单赛事 · 可核验可复刻标准
+            </div>
+            <div className="text-[9.5px] text-slate-500 truncate">
+              {isXiongan
+                ? '以赛促训选拔 OPC 种子团队，全部案例可模块化区域复制'
+                : '以赛促训选拔 OPC 种子团队，全部案例可直接移植重庆'}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Optional Live Q&A Lightbox Modal (no-print) */}
+      {zoomedCase && (
+        <div
+          className="no-print absolute inset-0 z-30 bg-[#1F2760]/80 backdrop-blur-[2px] rounded flex items-center justify-center p-6"
+          onClick={() => setZoomedIndex(null)}
+        >
+          <div
+            className="bg-white rounded-lg shadow-2xl border border-[#E2E8F6] max-w-3xl w-full max-h-full flex flex-col overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="px-4 py-2.5 bg-[#323D7A] text-white flex items-center justify-between">
+              <div className="flex items-center gap-2 text-xs font-bold">
+                <span className="text-[#FF9B6A] font-mono-num">CASE {zoomedCase.idx}</span>
+                <span>{zoomedCase.title}</span>
+                <span className="text-[#C7D8FF] font-normal">· {zoomedCase.metrics}</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setZoomedIndex(null)}
+                className="p-1 hover:bg-white/15 rounded cursor-pointer"
+                aria-label="关闭大图"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="p-4 bg-[#F7F9FE] flex items-center justify-center max-h-[500px] overflow-hidden">
+              <img
+                src={zoomedCase.img}
+                alt={zoomedCase.title}
+                className="max-h-[460px] w-auto object-contain rounded shadow-sm"
+              />
+            </div>
+            <div className="px-4 py-2.5 bg-white border-t border-[#E2E8F6] flex items-center justify-between text-xs">
+              <span className="text-slate-600">{zoomedCase.desc}</span>
+              <span className="font-bold text-[#3559E0] shrink-0 ml-4">
+                {isXiongan ? zoomedCase.generalFit : zoomedCase.chongqingFit}
+              </span>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export const Slide20ChongqingBlueprint: React.FC = () => {
+  const { isXiongan } = useDeckEdition();
+
+  const mappings = isXiongan
+    ? [
+        {
+          xiongan: '智能制造与特种制造（施耐德 / 一汽 / 中远重工）',
+          target: '区域主导汽车、3C 电子与高端装备制造链主产线',
+          scene: '上下料、精密装配、焊装与拆码垛',
+        },
+        {
+          xiongan: '石油石化 & 能源电力（昆仑数智 / 中国华能）',
+          target: '区域化工园区、输变电主网与新能源智慧场站',
+          scene: '高危阀门操作、配电柜巡检与倒闸辅助',
+        },
+        {
+          xiongan: '市政管廊 & 城市应急 & 公园（雄安管廊 / 消防 / 园林）',
+          target: '城市综合管网、应急消防侦检与智慧园区治理',
+          scene: '多地形越障巡检、受限空间先遣侦检',
+        },
+        {
+          xiongan: '快递物流分拣（雄安邮政）',
+          target: '区域物流枢纽、智慧仓储与保税港区智能分拨',
+          scene: '非标包裹柔性分拣、仓储无人转运',
+        },
+        {
+          xiongan: '雄安“三叉戟”载体 + 56门课 + OPC可信平台',
+          target: '1000㎡ 标准创训核心 + 本地高校“1+1”产教联盟',
+          scene: '育人→留人OPC创业→服产→反向聚产',
+        },
+      ]
+    : [
+        {
+          xiongan: '智能制造与特种制造（施耐德 / 一汽 / 中远重工）',
+          target: '重庆“33618”万亿级智能网联新能源汽车、笔电 3C 与高端装备产线',
+          scene: '上下料、精密装配、焊装与拆码垛',
+        },
+        {
+          xiongan: '石油石化 & 能源电力（昆仑数智 / 中国华能）',
+          target: '川渝天然气化工园区、特高压电网与抽水蓄能智慧电站',
+          scene: '高危阀门操作、配电柜巡检与倒闸辅助',
+        },
+        {
+          xiongan: '市政管廊 & 城市应急 & 公园（雄安管廊 / 消防 / 园林）',
+          target: '重庆 8D 山地超大城市隧道管网、桥隧消防应急与两江四岸治理',
+          scene: '多地形越障巡检、受限空间先遣侦检',
+        },
+        {
+          xiongan: '快递物流分拣（雄安邮政）',
+          target: '西部陆海新通道国际物流枢纽、果园港与保税港区智能分拨',
+          scene: '非标包裹柔性分拣、仓储无人转运',
+        },
+        {
+          xiongan: '雄安“三叉戟”载体 + 56门课 + OPC可信平台',
+          target: '重庆两江/西部科学城 1000㎡ 创训核心 + 重庆大学/重邮等高校联盟',
+          scene: '育人→留人OPC创业→服产→反向聚产',
+        },
+      ];
+
+  const phases = isXiongan
+    ? [
+        {
+          phase: '一期 · 标准载体快建验收',
+          window: '0–90 天',
+          tag: '快建即用',
+          variant: 'dark' as const,
+          items: [
+            '按最新实测 CAD 蓝图落地 1000㎡ 标准创训核心区',
+            '部署 27 台移动计算节点与全形态跨本体机器人集群',
+            '上线本地化 OPC 具身数据可信平台（零信任网关+一体机）',
+          ],
+          deliverable: '核心创训载体投运 · 数据可信底座验收 · 首批课程开班',
+        },
+        {
+          phase: '二期 · 企景共建与自造血',
+          window: '3–12 个月',
+          tag: '育人服产',
+          variant: 'blue' as const,
+          items: [
+            '携手区域链主落地「景·训·岗」三维赋能，固化本土特色任务书',
+            '联动合作院校跑通“1+1”模式，年培认证 1400+ 具身人才',
+            '举办区域具身智能技能赛与 OPC 创新创业团队孵化',
+          ],
+          deliverable: '30+ 垂直场景二开/数采交付 · 订单班定向就业闭环',
+        },
+        {
+          phase: '三期 · 跨区标准与数据互联',
+          window: '2–3 年',
+          tag: '战略领跑',
+          variant: 'orange' as const,
+          items: [
+            '打通与雄安示范基地的课程标准、职业考核与可信数据互联',
+            '反向聚集 50+ 具身本体、核心零部件与模型算法企业落户',
+            '建成辐射区域产业链、具备自我造血能力的具身智能创新标杆',
+          ],
+          deliverable: '国家级示范网络节点 · 产业链反向集聚与规模化自转',
+        },
+      ]
+    : [
+        {
+          phase: '一期 · 快速复制验收',
+          window: '0–90 天',
+          tag: '快建即用',
+          variant: 'dark' as const,
+          items: [
+            '按最新实测 CAD 蓝图落地 1000㎡ 重庆创训核心区',
+            '部署 27 台移动计算节点与跨本体机器人集群',
+            '上线本地化 OPC 具身数据可信安全平台（零信任网关+一体机）',
+          ],
+          deliverable: '重庆创训核心投运 · OPC 密文底座验收 · 首批课程开班',
+        },
+        {
+          phase: '二期 · 本土深耕造血',
+          window: '3–12 个月',
+          tag: '育人服产',
+          variant: 'blue' as const,
+          items: [
+            '对接长安、赛力斯、笔电与在渝央国企固化首批重庆特色任务书',
+            '联动重庆大学、重邮、重庆理工等院校年培认证 1400+ 人才',
+            '联合主办“西部具身智能创新挑战赛 & OPC 创新大赛”',
+          ],
+          deliverable: '30+ 产线场景二开/数采交付 · 链主企业订单班直通就业',
+        },
+        {
+          phase: '三期 · 国家双核互联',
+          window: '2–3 年',
+          tag: '战略领跑',
+          variant: 'orange' as const,
+          items: [
+            '打通“雄安—重庆”南北双核课程标准、考核互认与可信数据互联',
+            '反向聚集 50+ 具身本体、核心零部件与模型算法企业落户重庆',
+            '形成辐射成渝双城经济圈、服务国家具身智能战略的西部标杆',
+          ],
+          deliverable: '雄安—重庆南北双核互联 · 50+ 具身生态企业反向集聚',
+        },
+      ];
+
+  return (
+    <div className="h-full flex flex-col justify-between gap-3.5">
+      {/* Top Standardized Mapping Matrix (Balanced ~49% Vertical Share) */}
+      <div className="shrink-0 bg-white border border-[#E2E8F6] rounded-md p-3.5 shadow-2xs">
+        <div className="flex items-center justify-between mb-2">
+          <span className="text-[13px] font-bold text-[#262E5C]">
+            {isXiongan
+              ? '“雄安标准模块 × 区域产业禀赋”标准化复制映射矩阵'
+              : '“雄安标准模块 × 重庆产业禀赋”精准映射蓝图'}
+          </span>
+          <span className="text-[11px] font-bold text-[#E66F33]">
+            {isXiongan
+              ? '标准化底座 + 属地化场景接口 · 90 天模块复刻'
+              : '不做生硬照搬 · 锚定重庆“33618”现代制造业集群'}
+          </span>
+        </div>
+
+        <table className="w-full text-[11.5px] border-collapse">
+          <thead>
+            <tr className="bg-[#323D7A] text-white">
+              <th className="text-left py-2 px-3 font-semibold w-[33%]">雄安已验证成熟模块</th>
+              <th className="text-left py-2 px-3 font-semibold w-[43%]">
+                {isXiongan ? '区域产业禀赋标准化承接接口' : '重庆“33618”与超大城市精准锚定'}
+              </th>
+              <th className="text-left py-2 px-3 font-semibold w-[24%]">核心落地作业</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-[#E6ECFA]">
+            {mappings.map((row, idx) => (
+              <tr key={row.xiongan} className={idx % 2 === 0 ? 'bg-white' : 'bg-[#F7F9FE]'}>
+                <td className="py-2 px-3 font-medium text-slate-700 leading-snug">{row.xiongan}</td>
+                <td className="py-2 px-3 font-bold text-[#3559E0] leading-snug">{row.target}</td>
+                <td className="py-2 px-3 text-[#E66F33] font-semibold leading-snug">{row.scene}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      {/* Bottom 3-Phase Roadmap (Balanced ~49% Vertical Share — Zero Dead Bottom Whitespace) */}
+      <div className="flex-1 min-h-0 grid grid-cols-3 gap-3.5">
+        {phases.map((p) => (
+          <div
+            key={p.phase}
+            className={`rounded-md border p-4 flex flex-col justify-between ${
+              p.variant === 'dark'
+                ? 'bg-[#EEF3FE] text-[#22284E] border-[#C6D6FB]'
+                : p.variant === 'blue'
+                  ? 'bg-[#F7F9FE] text-[#22284E] border-[#DCE5FA]'
+                  : 'bg-[#FFF8F4] text-[#22284E] border-[#F5D8C8]'
+            }`}
+          >
+            <div>
+              {/* Card Header */}
+              <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-200/80">
+                <div className="min-w-0">
+                  <div
+                    className={`text-[13.5px] font-bold leading-tight truncate ${
+                      p.variant === 'dark'
+                        ? 'text-[#3559E0]'
+                        : p.variant === 'blue'
+                          ? 'text-[#262E5C]'
+                          : 'text-[#E66F33]'
+                    }`}
+                  >
+                    {p.phase}
+                  </div>
+                  <div className="text-[10.5px] font-mono-num font-semibold text-slate-500 mt-0.5">
+                    实施周期：{p.window}
+                  </div>
+                </div>
+                <span
+                  className={`shrink-0 text-[10.5px] font-mono-num px-2 py-0.5 rounded font-bold ${
+                    p.variant === 'dark'
+                      ? 'bg-[#3559E0] text-white'
+                      : p.variant === 'orange'
+                        ? 'bg-[#E66F33] text-white'
+                        : 'bg-white border border-[#C9D6FF] text-[#3559E0]'
+                  }`}
+                >
+                  {p.tag}
+                </span>
+              </div>
+
+              {/* Phase Bullets (Spacious & Easy to Read) */}
+              <ul className="space-y-2.5 mt-3">
+                {p.items.map((it) => (
+                  <li
+                    key={it}
+                    className="text-[11.8px] flex items-start gap-2 leading-[1.48] text-slate-700"
+                  >
+                    <CheckCircle2
+                      className={`w-4 h-4 shrink-0 mt-0.5 ${
+                        p.variant === 'orange' ? 'text-[#E66F33]' : 'text-[#3559E0]'
+                      }`}
+                    />
+                    <span>{it}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Bottom Milestone Deliverable Anchor (Eliminates Vertical Void) */}
+            <div
+              className={`mt-3 rounded px-3 py-2 border ${
+                p.variant === 'dark'
+                  ? 'bg-white/90 border-[#C6D6FB]'
+                  : p.variant === 'blue'
+                    ? 'bg-white border-[#DCE5FA]'
+                    : 'bg-white/95 border-[#F5D8C8]'
+              }`}
+            >
+              <div className="text-[9.5px] font-bold tracking-wide text-slate-500">
+                阶段验收交付物
+              </div>
+              <div
+                className={`text-[11px] font-bold mt-0.5 leading-snug ${
+                  p.variant === 'orange' ? 'text-[#C8531A]' : 'text-[#262E5C]'
+                }`}
+              >
+                {p.deliverable}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export const Slide21Closing: React.FC = () => {
+  const { isXiongan } = useDeckEdition();
+
+  const actions = isXiongan
+    ? [
+        {
+          num: '01',
+          title: '启动标准载体选址与空间规划',
+          desc: '敲定 1000㎡ 具身智能创训核心区及“三叉戟”配套选址，按最新实测 CAD 蓝图启动 90 天标准快建筹备。',
+          icon: MapPin,
+        },
+        {
+          num: '02',
+          title: '锁定链主落位「三维赋能」共建',
+          desc: '对接 3–5 家行业央国企与区域制造链主，以“场景共建—业务定训—就业托底”闭环固化首批本土实景任务书。',
+          icon: Factory,
+        },
+        {
+          num: '03',
+          title: '筹建“1+1”产教联盟与 OPC 生态',
+          desc: '联合区域重点高校、职业院校及行业学会共建产教联合体，同步启动区域具身智能 OPC 创新孵化与技能赛。',
+          icon: Rocket,
+        },
+      ]
+    : [
+        {
+          num: '01',
+          title: '启动标准载体选址与空间规划',
+          desc: '共同敲定重庆 1000㎡ 具身智能创训核心区及“三叉戟”配套选址，按最新实测 CAD 蓝图启动 90 天快建筹备。',
+          icon: MapPin,
+        },
+        {
+          num: '02',
+          title: '对接首批链主企业与场景清单',
+          desc: '恳请市经信及园区牵头对接 3–5 家重庆“33618”龙头制造及在渝央国企，固化首批本土实景任务书与用人需求。',
+          icon: Factory,
+        },
+        {
+          num: '03',
+          title: '筹建产教联盟与西部 OPC 大赛',
+          desc: '联合重庆大学、重邮等本地高校及行业学会共建产教联合体，同步策划首届成渝具身智能 OPC 创新大赛。',
+          icon: Rocket,
+        },
+      ];
+
+  return (
+    <div className="relative w-full h-full flex flex-col justify-between p-10 xl:p-12 overflow-hidden bg-[#323D7A]">
+      {/* Bespoke Digitwin luminous Dual-City Architectural Wireframe matching Cover */}
+      <DualCityBackdrop variant="closing" />
+
+      {/* Top Bar */}
+      <div className="relative z-10 flex items-center justify-between border-b border-white/15 pb-4">
+        <div className="flex items-center gap-2.5 text-xs tracking-widest text-[#C7D4FF] font-medium">
+          <Compass className="w-4 h-4 text-[#E66F33]" />
+          <span>
+            {isXiongan
+              ? '合作倡议与近期推进建议 · REGIONAL REPLICATION PLAN'
+              : '合作倡议与近期推进建议 · ACTION PLAN FOR CHONGQING'}
+          </span>
+        </div>
+        <div className="flex items-center gap-3.5 text-xs font-mono-num text-[#C7D4FF]">
+          <span>20 / 20</span>
+          <div className="bg-white/95 rounded-md px-2.5 py-1 shadow-md border border-white/40 flex items-center justify-center">
+            <img
+              src="/assets/aistudio/__logo1_d5ea5564.png"
+              alt="Digitwin 孪数科技"
+              className="h-[34px] w-auto object-contain select-none"
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* Center Message */}
+      <div className="relative z-10 my-auto">
+        <h2 className="text-3xl xl:text-[38px] font-bold text-white leading-tight">
+          {isXiongan ? (
+            <>
+              以雄安已验证之标准，赋能全国重点产业区域
+              <br />
+              <span className="text-[#B8CAFF]">共建标准化、可复制的国家具身智能训练场</span>
+            </>
+          ) : (
+            <>
+              以雄安已验证之标准，赴重庆制造之沃土
+              <br />
+              <span className="text-[#B8CAFF]">共建国家具身智能训练场“雄安—重庆”南北双核</span>
+            </>
+          )}
+        </h2>
+        <div className="w-24 h-1.5 bg-digitwin-gradient my-5 rounded-full" />
+        <p className="text-sm xl:text-base text-[#D5DDF8]/90 max-w-3xl">
+          {isXiongan
+            ? '一套经过雄安实景投运验证的标准化生产系统、一座安全可控的 OPC 具身数据可信底座、一条“育人—留人—服产—聚产”自造血闭环——助力区域抢占具身智能新质生产力战略制高点。'
+            : '一套经过实景投运验证的标准化生产系统、一座安全可控的 OPC 具身数据可信底座、一条“育人—留人—服产—聚产”自造血闭环——助力重庆抢占全国具身智能新质生产力战略制高点。'}
+        </p>
+
+        {/* Three Immediate Action Cards */}
+        <div className="grid grid-cols-3 gap-5 mt-8">
+          {actions.map((act) => {
+            const Icon = act.icon;
+            return (
+              <div
+                key={act.num}
+                className="bg-[#1F2760]/70 backdrop-blur-[3px] border border-white/20 rounded-md p-5 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="text-lg font-bold font-mono-num text-[#E66F33]">
+                      STEP {act.num}
+                    </span>
+                    <Icon className="w-5 h-5 text-[#9FB4FF]" />
+                  </div>
+                  <h3 className="text-base font-bold text-white">{act.title}</h3>
+                  <p className="text-xs text-[#D5DDF8]/85 mt-2 leading-relaxed">{act.desc}</p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Bottom Closing Signature */}
+      <div className="relative z-10 pt-4 border-t border-white/15 flex items-center justify-between text-xs text-[#C7D4FF]">
+        <div className="font-semibold text-white">汇报完毕 · 敬请各位领导批评指正</div>
+        <div className="font-mono-num text-[#B8CAFF]">
+          {isXiongan
+            ? '2026年12月 ｜ 具身智能训练场标准建设与运营方案（雄安示范 → 区域复制）'
+            : '2026年12月 ｜ 具身智能训练场产品与重庆落地汇报方案'}
+        </div>
+      </div>
+    </div>
+  );
+};

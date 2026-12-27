@@ -1,0 +1,672 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import {
+  Archive,
+  BookOpen,
+  ChevronLeft,
+  ChevronRight,
+  ClipboardList,
+  Download,
+  Grid,
+  Maximize2,
+  Mic,
+  Minimize2,
+  PanelLeftClose,
+  PanelLeftOpen,
+  Play,
+} from 'lucide-react';
+import { DeckEditionProvider, type DeckEdition } from './context/DeckEditionContext';
+import { EDITION_META, getChaptersForEdition, getSlidesForEdition } from './data/editionAdapter';
+import { SlideRenderer } from './components/SlideRenderer';
+import { RevisionGuideDrawer } from './components/RevisionGuideDrawer';
+import { SpeakerNotesPanel } from './components/SpeakerNotesPanel';
+import { OverviewGridModal } from './components/OverviewGridModal';
+import { CurriculumAppendixModal, type CurriculumTab } from './components/CurriculumAppendixModal';
+import { ExportDeckModal } from './components/ExportDeckModal';
+
+const NOTES_STORAGE_KEY = 'embodied_ppt_notes_v2';
+const EDITION_STORAGE_KEY = 'embodied_ppt_edition_v1';
+const BASE_SLIDE_WIDTH = 1280;
+const BASE_SLIDE_HEIGHT = 720;
+
+export default function App() {
+  const [edition, setEditionState] = useState<DeckEdition>(() => {
+    try {
+      const saved = localStorage.getItem(EDITION_STORAGE_KEY);
+      if (saved === 'xiongan' || saved === 'chongqing') return saved;
+    } catch {
+      // Ignore storage errors
+    }
+    return 'xiongan';
+  });
+
+  const setEdition = useCallback((next: DeckEdition) => {
+    setEditionState(next);
+    try {
+      localStorage.setItem(EDITION_STORAGE_KEY, next);
+    } catch {
+      // Ignore storage errors
+    }
+  }, []);
+
+  const chapters = useMemo(() => getChaptersForEdition(edition), [edition]);
+  const slides = useMemo(() => getSlidesForEdition(edition), [edition]);
+  const editionMeta = EDITION_META[edition];
+
+  const [currentIndex, setCurrentIndex] = useState<number>(0);
+  const [sidebarOpen, setSidebarOpen] = useState<boolean>(true);
+  const [notesOpen, setNotesOpen] = useState<boolean>(false);
+  const [revisionOpen, setRevisionOpen] = useState<boolean>(false);
+  const [overviewOpen, setOverviewOpen] = useState<boolean>(false);
+  const [curriculumOpen, setCurriculumOpen] = useState<boolean>(false);
+  const [exportOpen, setExportOpen] = useState<boolean>(false);
+  const [curriculumTab, setCurriculumTab] = useState<CurriculumTab>('syllabus');
+  const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
+  const [stageScale, setStageScale] = useState<number>(0.88);
+  const [customNotesByEdition, setCustomNotesByEdition] = useState<
+    Record<DeckEdition, Record<number, string>>
+  >(() => {
+    const readMap = (key: string): Record<number, string> => {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : {};
+      } catch {
+        return {};
+      }
+    };
+    return {
+      xiongan: readMap(`${NOTES_STORAGE_KEY}_xiongan`),
+      chongqing: readMap(NOTES_STORAGE_KEY),
+    };
+  });
+
+  const customNotes = customNotesByEdition[edition];
+
+  const stageRef = useRef<HTMLDivElement>(null);
+  const currentSlide = slides[currentIndex] ?? slides[0];
+  const totalSlides = slides.length;
+
+  const goPrev = useCallback(() => {
+    setCurrentIndex((prev) => Math.max(0, prev - 1));
+  }, []);
+
+  const goNext = useCallback(() => {
+    setCurrentIndex((prev) => Math.min(totalSlides - 1, prev + 1));
+  }, [totalSlides]);
+
+  const jumpToSlideId = useCallback(
+    (slideId: number) => {
+      const idx = slides.findIndex((s) => s.id === slideId);
+      if (idx !== -1) setCurrentIndex(idx);
+    },
+    [slides]
+  );
+
+  const toggleFullscreen = useCallback(async () => {
+    try {
+      if (!document.fullscreenElement) {
+        if (stageRef.current?.requestFullscreen) {
+          await stageRef.current.requestFullscreen();
+        } else {
+          setIsFullscreen(true);
+        }
+      } else {
+        await document.exitFullscreen();
+      }
+    } catch {
+      setIsFullscreen((prev) => !prev);
+    }
+  }, []);
+
+  // PowerPoint-grade proportional 16:9 canvas scaling (locked 1280x720 coordinate system)
+  useLayoutEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
+
+    const updateScale = () => {
+      const rect = el.getBoundingClientRect();
+      const padX = isFullscreen ? 24 : 36;
+      const padY = isFullscreen ? 24 : 32;
+      const availW = Math.max(320, rect.width - padX);
+      const availH = Math.max(180, rect.height - padY);
+      const nextScale = Math.min(availW / BASE_SLIDE_WIDTH, availH / BASE_SLIDE_HEIGHT);
+      setStageScale(Math.max(0.35, Number(nextScale.toFixed(4))));
+    };
+
+    updateScale();
+    const ro = new ResizeObserver(updateScale);
+    ro.observe(el);
+    window.addEventListener('resize', updateScale);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', updateScale);
+    };
+  }, [isFullscreen, sidebarOpen, notesOpen]);
+
+  useEffect(() => {
+    const handleFsChange = () => {
+      setIsFullscreen(Boolean(document.fullscreenElement));
+    };
+    document.addEventListener('fullscreenchange', handleFsChange);
+    return () => document.removeEventListener('fullscreenchange', handleFsChange);
+  }, []);
+
+  // Listen for in-slide requests to open the searchable curriculum appendix
+  useEffect(() => {
+    const handleOpenCurriculum = (e: Event) => {
+      const custom = e as CustomEvent<{ tab?: CurriculumTab }>;
+      if (custom.detail?.tab) {
+        setCurriculumTab(custom.detail.tab);
+      } else {
+        setCurriculumTab('syllabus');
+      }
+      setCurriculumOpen(true);
+    };
+    window.addEventListener('open-curriculum-appendix', handleOpenCurriculum);
+    return () => window.removeEventListener('open-curriculum-appendix', handleOpenCurriculum);
+  }, []);
+
+  // Keyboard shortcuts
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target && (target.tagName === 'TEXTAREA' || target.tagName === 'INPUT')) {
+        if (e.key === 'Escape') {
+          setCurriculumOpen(false);
+        }
+        return;
+      }
+
+      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+        if (!overviewOpen && !revisionOpen && !curriculumOpen && !exportOpen) {
+          e.preventDefault();
+          goNext();
+        }
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        if (!overviewOpen && !revisionOpen && !curriculumOpen && !exportOpen) {
+          e.preventDefault();
+          goPrev();
+        }
+      } else if (e.key === 'g' || e.key === 'G') {
+        e.preventDefault();
+        setOverviewOpen((prev) => !prev);
+      } else if (e.key === 'n' || e.key === 'N') {
+        e.preventDefault();
+        setNotesOpen((prev) => !prev);
+      } else if (e.key === 'r' || e.key === 'R') {
+        e.preventDefault();
+        setRevisionOpen((prev) => !prev);
+      } else if (e.key === 'c' || e.key === 'C') {
+        e.preventDefault();
+        setCurriculumOpen((prev) => !prev);
+      } else if (e.key === 'e' || e.key === 'E') {
+        e.preventDefault();
+        setExportOpen((prev) => !prev);
+      } else if (e.key === 'f' || e.key === 'F') {
+        e.preventDefault();
+        toggleFullscreen();
+      } else if (e.key === 'Escape') {
+        setOverviewOpen(false);
+        setRevisionOpen(false);
+        setCurriculumOpen(false);
+        setExportOpen(false);
+        if (isFullscreen && !document.fullscreenElement) {
+          setIsFullscreen(false);
+        }
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [goNext, goPrev, overviewOpen, revisionOpen, curriculumOpen, exportOpen, toggleFullscreen, isFullscreen]);
+
+  const handleNoteChange = (val: string) => {
+    const nextEditionNotes = { ...customNotes, [currentSlide.id]: val };
+    setCustomNotesByEdition((prev) => ({
+      ...prev,
+      [edition]: nextEditionNotes,
+    }));
+    try {
+      const storageKey =
+        edition === 'chongqing' ? NOTES_STORAGE_KEY : `${NOTES_STORAGE_KEY}_${edition}`;
+      localStorage.setItem(storageKey, JSON.stringify(nextEditionNotes));
+    } catch {
+      // Ignore storage quota errors
+    }
+  };
+
+  const handleResetNote = () => {
+    const nextEditionNotes = { ...customNotes };
+    delete nextEditionNotes[currentSlide.id];
+    setCustomNotesByEdition((prev) => ({
+      ...prev,
+      [edition]: nextEditionNotes,
+    }));
+    try {
+      const storageKey =
+        edition === 'chongqing' ? NOTES_STORAGE_KEY : `${NOTES_STORAGE_KEY}_${edition}`;
+      localStorage.setItem(storageKey, JSON.stringify(nextEditionNotes));
+    } catch {
+      // Ignore storage quota errors
+    }
+  };
+
+  const activeNote =
+    customNotes[currentSlide.id] !== undefined
+      ? customNotes[currentSlide.id]
+      : currentSlide.speakerNotes;
+
+  return (
+    <DeckEditionProvider edition={edition} setEdition={setEdition}>
+      <div className="no-print h-screen w-screen overflow-hidden flex flex-col bg-[#F5F7FC] text-[#22284E]">
+        {/* Soft Top Digitwin Brand Accent Line */}
+        {!isFullscreen && <div className="shrink-0 h-0.5 w-full bg-digitwin-gradient opacity-90" />}
+
+        {/* Strict 3-Zone Top Header Bar */}
+        {!isFullscreen && (
+          <header className="shrink-0 h-14 bg-white border-b border-[#E2E8F6] px-5 flex items-center justify-between gap-5">
+            {/* Zone 1: Brand Wordmark + Dual-Edition Switcher (Xiong'an Standard vs Archived Chongqing Edition) */}
+            <div className="flex items-center gap-3 shrink-0 whitespace-nowrap">
+              <div className="flex items-center gap-2">
+                <span className="w-2.5 h-2.5 bg-[#E66F33] inline-block shrink-0" />
+                <span className="text-sm font-bold tracking-tight text-[#262E5C]">
+                  {editionMeta.headerTitle}
+                </span>
+              </div>
+
+              <div
+                className="inline-flex items-center bg-[#F3F6FD] border border-[#D8E2F8] rounded-md p-0.5"
+                role="group"
+                aria-label="汇报版本切换"
+              >
+                <button
+                  type="button"
+                  onClick={() => setEdition('xiongan')}
+                  className={`px-2.5 py-1 rounded text-[11px] font-bold transition-colors cursor-pointer ${
+                    edition === 'xiongan'
+                      ? 'bg-[#3559E0] text-white shadow-2xs'
+                      : 'text-slate-600 hover:text-[#262E5C]'
+                  }`}
+                  title="雄安标准版 V3.0：聚焦雄安标准建设方案，右下角显示「雄安示范 → 区域复制」"
+                >
+                  雄安标准版 V3.0
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setEdition('chongqing')}
+                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded text-[11px] font-bold transition-colors cursor-pointer ${
+                    edition === 'chongqing'
+                      ? 'bg-[#E66F33] text-white shadow-2xs'
+                      : 'text-slate-600 hover:text-[#C8531A]'
+                  }`}
+                  title="重庆专版 V3.0：可随时切换审阅或单独导出 PPT / PDF"
+                >
+                  <Archive className="w-3 h-3" />
+                  <span>重庆专版 V3.0</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Zone 2: Clean Chapter Jump Links */}
+            <nav
+              className="hidden xl:flex items-center gap-5 overflow-x-auto"
+              aria-label="汇报章节导航"
+            >
+              {chapters.map((ch) => {
+                const isActive = currentSlide.chapterId === ch.id;
+                return (
+                  <button
+                    key={ch.id}
+                    type="button"
+                    onClick={() => jumpToSlideId(ch.startSlide)}
+                    className={`whitespace-nowrap shrink-0 text-xs font-semibold py-1 border-b-2 transition-colors cursor-pointer ${
+                      isActive
+                        ? 'text-[#3559E0] border-[#3559E0]'
+                        : 'text-slate-500 border-transparent hover:text-[#262E5C]'
+                    }`}
+                  >
+                    {ch.label}
+                  </button>
+                );
+              })}
+            </nav>
+
+            {/* Zone 3: Primary Export & Presentation CTAs */}
+            <div className="shrink-0 whitespace-nowrap flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setExportOpen(true)}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-[#E66F33]/40 bg-[#FFF8F4] hover:bg-[#FFEFE5] text-[#C8531A] text-xs font-semibold transition-colors cursor-pointer"
+                title="导出无变形 16:9 PDF / PPTX (E)"
+              >
+                <Download className="w-3.5 h-3.5 text-[#E66F33]" />
+                <span>下载 PPT / PDF</span>
+              </button>
+              <button
+                type="button"
+                onClick={toggleFullscreen}
+                className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded bg-[#3559E0] hover:bg-[#2A48B8] text-white text-xs font-semibold transition-colors cursor-pointer shadow-xs"
+              >
+                <Play className="w-3.5 h-3.5 fill-current" />
+                <span>开始演示</span>
+              </button>
+            </div>
+          </header>
+        )}
+
+        {/* Main Workspace Body */}
+        <div className="flex-1 min-h-0 flex overflow-hidden">
+          {/* Collapsible Left Slide Outline Rail */}
+          {!isFullscreen && sidebarOpen && (
+            <aside className="w-60 shrink-0 bg-white border-r border-[#E2E8F6] flex flex-col overflow-hidden">
+              <div className="px-4 py-2.5 border-b border-[#E2E8F6] flex items-center justify-between bg-[#F7F9FE]">
+                <span className="text-[11px] font-bold text-[#262E5C] tracking-wider">
+                  汇报目录（共 {totalSlides} 页）
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setSidebarOpen(false)}
+                  className="p-1 text-slate-400 hover:text-[#3559E0] cursor-pointer"
+                  title="收起左侧目录"
+                >
+                  <PanelLeftClose className="w-4 h-4" />
+                </button>
+              </div>
+              <div className="flex-1 overflow-y-auto py-2 px-2 space-y-1">
+                {slides.map((s, idx) => {
+                  const active = idx === currentIndex;
+                  return (
+                    <button
+                      key={s.id}
+                      type="button"
+                      onClick={() => setCurrentIndex(idx)}
+                      className={`w-full text-left px-2.5 py-2 rounded transition-colors cursor-pointer flex items-start gap-2.5 ${
+                        active
+                          ? 'bg-[#EEF3FE] text-[#262E5C] border border-[#C9D8FC] shadow-2xs'
+                          : 'text-[#22284E] border border-transparent hover:bg-[#F7F9FE]'
+                      }`}
+                    >
+                      <span
+                        className={`text-[11px] font-mono-num font-bold shrink-0 mt-0.5 ${
+                          active ? 'text-[#E66F33]' : 'text-[#3559E0]/75'
+                        }`}
+                      >
+                        {String(s.id).padStart(2, '0')}
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <div className="text-xs font-semibold truncate">{s.shortTitle}</div>
+                        <div
+                          className={`text-[10px] truncate mt-0.5 ${
+                            active ? 'text-[#3559E0]' : 'text-slate-400'
+                          }`}
+                        >
+                          {s.chapterLabel}
+                        </div>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </aside>
+          )}
+
+          {/* Center 16:9 Presentation Stage Container (True 1280x720 Proportional PPT Scaling) */}
+          <div
+            ref={stageRef}
+            className={`flex-1 min-w-0 flex flex-col items-center justify-center relative overflow-hidden ${
+              isFullscreen ? 'bg-[#1D234A] p-3' : 'p-4'
+            }`}
+          >
+            {/* Scaled 16:9 Frame Container */}
+            <div
+              key={`${edition}-${currentSlide.id}`}
+              className="animate-slide-reveal relative shrink-0 shadow-lg border border-[#DCE4F5] rounded overflow-hidden bg-white"
+              style={{
+                width: `${BASE_SLIDE_WIDTH * stageScale}px`,
+                height: `${BASE_SLIDE_HEIGHT * stageScale}px`,
+              }}
+            >
+              <div
+                style={{
+                  width: `${BASE_SLIDE_WIDTH}px`,
+                  height: `${BASE_SLIDE_HEIGHT}px`,
+                  transform: `scale(${stageScale})`,
+                  transformOrigin: 'top left',
+                }}
+              >
+                <SlideRenderer slide={currentSlide} />
+              </div>
+            </div>
+
+            {/* Floating Fullscreen Minimal Control Bar */}
+            {isFullscreen && (
+              <div className="fixed bottom-4 left-1/2 -translate-x-1/2 bg-[#263175]/95 text-white px-4 py-2 rounded-md border border-white/20 shadow-xl flex items-center gap-4 opacity-25 hover:opacity-100 transition-opacity">
+                <button
+                  type="button"
+                  onClick={goPrev}
+                  disabled={currentIndex === 0}
+                  className="p-1 disabled:opacity-30 hover:text-[#FF9B6A] cursor-pointer"
+                  aria-label="上一页"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <span className="text-xs font-mono-num font-semibold">
+                  {String(currentSlide.id).padStart(2, '0')} / {String(totalSlides).padStart(2, '0')}
+                </span>
+                <button
+                  type="button"
+                  onClick={goNext}
+                  disabled={currentIndex === totalSlides - 1}
+                  className="p-1 disabled:opacity-30 hover:text-[#FF9B6A] cursor-pointer"
+                  aria-label="下一页"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+                <span className="h-3.5 w-px bg-white/20" />
+                <button
+                  type="button"
+                  onClick={toggleFullscreen}
+                  className="inline-flex items-center gap-1 text-xs text-[#C7D8FF] hover:text-white cursor-pointer"
+                >
+                  <Minimize2 className="w-3.5 h-3.5" />
+                  <span>退出全屏</span>
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Collapsible Speaker Notes Panel */}
+        {!isFullscreen && (
+          <SpeakerNotesPanel
+            open={notesOpen}
+            onClose={() => setNotesOpen(false)}
+            slide={currentSlide}
+            noteValue={activeNote}
+            onNoteChange={handleNoteChange}
+            onResetNote={handleResetNote}
+            isCustomized={customNotes[currentSlide.id] !== undefined}
+          />
+        )}
+
+        {/* Bottom Workspace Toolbar */}
+        {!isFullscreen && (
+          <footer className="shrink-0 h-12 bg-white border-t border-[#E2E8F6] px-5 flex items-center justify-between gap-4">
+            {/* Left: Sidebar Toggle & Slide Counter */}
+            <div className="flex items-center gap-3">
+              {!sidebarOpen && (
+                <button
+                  type="button"
+                  onClick={() => setSidebarOpen(true)}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-[#E2E8F6] text-xs text-slate-600 hover:text-[#3559E0] hover:border-[#3559E0]/50 cursor-pointer"
+                >
+                  <PanelLeftOpen className="w-3.5 h-3.5" />
+                  <span>目录</span>
+                </button>
+              )}
+
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={goPrev}
+                  disabled={currentIndex === 0}
+                  className="p-1.5 rounded border border-[#E2E8F6] text-[#262E5C] hover:bg-[#F7F9FE] disabled:opacity-35 cursor-pointer"
+                  aria-label="上一页"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <span className="px-2.5 text-xs font-mono-num font-bold text-[#262E5C]">
+                  {String(currentSlide.id).padStart(2, '0')} / {String(totalSlides).padStart(2, '0')}
+                </span>
+                <button
+                  type="button"
+                  onClick={goNext}
+                  disabled={currentIndex === totalSlides - 1}
+                  className="p-1.5 rounded border border-[#E2E8F6] text-[#262E5C] hover:bg-[#F7F9FE] disabled:opacity-35 cursor-pointer"
+                  aria-label="下一页"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+
+              {/* Thin progress scrubber */}
+              <div className="hidden md:flex items-center gap-1 ml-2">
+                {slides.map((s, idx) => (
+                  <button
+                    key={s.id}
+                    type="button"
+                    onClick={() => setCurrentIndex(idx)}
+                    title={`P${String(s.id).padStart(2, '0')} ${s.shortTitle}`}
+                    className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                      idx === currentIndex
+                        ? 'w-5 bg-[#E66F33]'
+                        : idx < currentIndex
+                          ? 'w-2 bg-[#3559E0]/45'
+                          : 'w-2 bg-[#DCE4F5] hover:bg-[#3559E0]/30'
+                    }`}
+                  />
+                ))}
+              </div>
+            </div>
+
+            {/* Right: Secondary Presenter Tools */}
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setOverviewOpen(true)}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-[#E2E8F6] text-xs font-medium text-[#262E5C] hover:border-[#3559E0] hover:text-[#3559E0] cursor-pointer"
+              >
+                <Grid className="w-3.5 h-3.5" />
+                <span>总览 (G)</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setNotesOpen((prev) => !prev)}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border text-xs font-medium cursor-pointer transition-colors ${
+                  notesOpen
+                    ? 'bg-[#3559E0] text-white border-[#3559E0]'
+                    : 'border-[#E2E8F6] text-[#262E5C] hover:border-[#3559E0] hover:text-[#3559E0]'
+                }`}
+              >
+                <Mic className="w-3.5 h-3.5" />
+                <span>演讲备注 (N)</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setCurriculumTab('syllabus');
+                  setCurriculumOpen(true);
+                }}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border text-xs font-semibold cursor-pointer transition-colors ${
+                  curriculumOpen
+                    ? 'bg-[#3559E0] text-white border-[#3559E0]'
+                    : 'border-[#3559E0]/30 bg-[#F7F9FE] text-[#3559E0] hover:bg-[#EEF3FE]'
+                }`}
+              >
+                <BookOpen className="w-3.5 h-3.5" />
+                <span>课程总纲 (C)</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setRevisionOpen(true)}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-[#E66F33]/35 bg-[#FFF8F4] text-xs font-semibold text-[#C8531A] hover:bg-[#FFF0E6] cursor-pointer"
+              >
+                <ClipboardList className="w-3.5 h-3.5 text-[#E66F33]" />
+                <span>修改指导 (R)</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setExportOpen(true)}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border text-xs font-semibold cursor-pointer transition-colors ${
+                  exportOpen
+                    ? 'bg-[#E66F33] text-white border-[#E66F33]'
+                    : 'border-[#3559E0]/35 bg-[#EEF3FE] text-[#3559E0] hover:bg-[#E1EAFF]'
+                }`}
+                title="导出 16:9 无变形 PDF 或 PowerPoint PPTX (E)"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>导出 PDF / PPT (E)</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={toggleFullscreen}
+                className="p-1.5 rounded border border-[#E2E8F6] text-[#262E5C] hover:border-[#3559E0] hover:text-[#3559E0] cursor-pointer"
+                title="全屏演示 (F)"
+              >
+                <Maximize2 className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </footer>
+        )}
+
+        {/* Drawers & Modals */}
+        <RevisionGuideDrawer
+          open={revisionOpen}
+          onClose={() => setRevisionOpen(false)}
+          currentSlide={currentSlide}
+        />
+
+        <OverviewGridModal
+          open={overviewOpen}
+          onClose={() => setOverviewOpen(false)}
+          currentSlideId={currentSlide.id}
+          onSelectSlide={jumpToSlideId}
+          slides={slides}
+          chapters={chapters}
+        />
+
+        <CurriculumAppendixModal
+          open={curriculumOpen}
+          initialTab={curriculumTab}
+          onClose={() => setCurriculumOpen(false)}
+        />
+
+        <ExportDeckModal
+          open={exportOpen}
+          onClose={() => setExportOpen(false)}
+          currentSlide={currentSlide}
+          slides={slides}
+          customNotes={customNotes}
+        />
+      </div>
+
+      {/* Landscape 16:9 Print / PDF Export Container (all 20 slides at native 1280x720) */}
+      <div className="print-deck">
+        {slides.map((s) => (
+          <div key={`${edition}-${s.id}`} className="print-slide-page">
+            <SlideRenderer slide={s} />
+          </div>
+        ))}
+      </div>
+    </DeckEditionProvider>
+  );
+}
