@@ -14,22 +14,22 @@ export const EDITION_META: Record<
   }
 > = {
   xiongan: {
-    name: '雄安标准版 V3.0（区域复制）',
-    shortBadge: '雄安标准版 V3.0',
-    headerTitle: '具身智能训练场建设方案 · 雄安示范 V3.0',
+    name: '雄安标准版 V3.1（区域复制）',
+    shortBadge: '雄安标准版 V3.1',
+    headerTitle: '具身智能训练场',
     footerWatermark: '具身智能训练场 · 雄安示范 → 区域复制',
-    fileBaseName: '具身智能训练场建设方案_雄安标准版_V3.0',
-    docTitle: '具身智能训练场建设方案（雄安标准版 V3.0）',
-    docSubject: '雄安示范 → 区域复制 · 具身智能训练场标准建设与运营方案 V3.0',
+    fileBaseName: '具身智能训练场建设方案_雄安标准版_V3.1',
+    docTitle: '具身智能训练场建设方案（雄安标准版 V3.1）',
+    docSubject: '雄安示范 → 区域复制 · 具身智能训练场标准建设与运营方案 V3.1',
   },
   chongqing: {
-    name: '重庆专版 V3.0',
-    shortBadge: '重庆专版 V3.0',
-    headerTitle: '具身智能训练场 · 重庆汇报专版 V3.0',
+    name: '重庆专版 V3.1',
+    shortBadge: '重庆专版 V3.1',
+    headerTitle: '具身智能训练场',
     footerWatermark: '具身智能训练场 · 雄安示范 → 重庆复制',
-    fileBaseName: '具身智能训练场与重庆落地汇报方案_重庆专版_V3.0',
-    docTitle: '具身智能训练场产品与重庆落地汇报方案（重庆专版 V3.0）',
-    docSubject: '雄安示范 → 重庆复制 · 具身智能训练场汇报方案 V3.0（16:9 专版）',
+    fileBaseName: '具身智能训练场与重庆落地汇报方案_重庆专版_V3.1',
+    docTitle: '具身智能训练场产品与重庆落地汇报方案（重庆专版 V3.1）',
+    docSubject: '雄安示范 → 重庆复制 · 具身智能训练场汇报方案 V3.1（16:9 专版）',
   },
 };
 
@@ -38,7 +38,7 @@ const XIONGAN_SLIDE_OVERRIDES: Partial<Record<number, Partial<SlideMeta>>> = {
     kicker: '国家具身智能战略 · 雄安示范 → 区域复制',
     title: '具身智能训练场标准建设与运营方案',
     shortTitle: '封面 · 雄安旗舰建设与区域复制',
-    sources: '雄安示范建设方案 · 区域标准化复制专版 ｜ 版本：V3.0 16:9 汇报专版（共 20 页 · Digitwin 视觉规范）',
+    sources: '雄安示范建设方案 · 区域标准化复制专版 ｜ 版本：V3.1 16:9 汇报专版（共 20 页 · Digitwin 视觉规范）',
     speakerNotes:
       '各位领导好。今天汇报的是《具身智能训练场标准建设与运营方案》。我们将雄安新区已投运验证的具身智能训练场载体产品、56门课程体系、7大类11子场景与可信数据运营机制进行了系统沉淀，形成一套可快速复制到各重点产业区域的标准化建设范式。【口述发挥提示：可结合本次汇报所在城市/园区的主导制造业集群、高校与本地链主企业需求顺势展开。】',
   },

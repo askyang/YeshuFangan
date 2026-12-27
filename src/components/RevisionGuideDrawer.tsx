@@ -31,7 +31,7 @@ export const RevisionGuideDrawer: React.FC<RevisionGuideDrawerProps> = ({
         <div className="px-6 py-4 border-b border-[#E2E8F6] flex items-center justify-between bg-[#323D7A] text-white">
           <div>
             <div className="text-[11px] text-[#B8CAFF] tracking-wider font-medium">
-              Digitwin VI 标准色 × 16:9 静态 PPT 汇报版 (V3.0) × {EDITION_META[edition].name}
+              Digitwin VI 标准色 × 16:9 静态 PPT 汇报版 (V3.1) × {EDITION_META[edition].name}
             </div>
             <h3 className="text-base font-bold mt-0.5">方案修改指导意见与总纲对照</h3>
           </div>
@@ -64,7 +64,7 @@ export const RevisionGuideDrawer: React.FC<RevisionGuideDrawerProps> = ({
           {/* 5 Executive Pillars */}
           <div>
             <div className="text-xs font-bold text-[#262E5C] mb-3 tracking-wide">
-              五大核心重构与修改原则（V3.0 静态 PPT 正式版）
+              五大核心重构与修改原则（V3.1 静态 PPT 正式版）
             </div>
             <div className="space-y-3">
               {REVISION_PILLARS.map((pillar) => (

@@ -12,14 +12,17 @@ import {
   ClipboardList,
   Download,
   Grid,
+  LogOut,
   Maximize2,
   Mic,
   Minimize2,
   PanelLeftClose,
   PanelLeftOpen,
   Play,
+  Users,
 } from 'lucide-react';
 import { DeckEditionProvider, type DeckEdition } from './context/DeckEditionContext';
+import { AuthProvider, useAuth } from './context/AuthContext';
 import { EDITION_META, getChaptersForEdition, getSlidesForEdition } from './data/editionAdapter';
 import { SlideRenderer } from './components/SlideRenderer';
 import { RevisionGuideDrawer } from './components/RevisionGuideDrawer';
@@ -27,13 +30,16 @@ import { SpeakerNotesPanel } from './components/SpeakerNotesPanel';
 import { OverviewGridModal } from './components/OverviewGridModal';
 import { CurriculumAppendixModal, type CurriculumTab } from './components/CurriculumAppendixModal';
 import { ExportDeckModal } from './components/ExportDeckModal';
+import { AuthGateModal } from './components/AuthGateModal';
+import { AdminAccountModal } from './components/AdminAccountModal';
 
 const NOTES_STORAGE_KEY = 'embodied_ppt_notes_v2';
 const EDITION_STORAGE_KEY = 'embodied_ppt_edition_v1';
 const BASE_SLIDE_WIDTH = 1280;
 const BASE_SLIDE_HEIGHT = 720;
 
-export default function App() {
+function AppWorkspace() {
+  const { user, isAuthenticated, isSuperAdmin, logout } = useAuth();
   const [edition, setEditionState] = useState<DeckEdition>(() => {
     try {
       const saved = localStorage.getItem(EDITION_STORAGE_KEY);
@@ -64,9 +70,19 @@ export default function App() {
   const [overviewOpen, setOverviewOpen] = useState<boolean>(false);
   const [curriculumOpen, setCurriculumOpen] = useState<boolean>(false);
   const [exportOpen, setExportOpen] = useState<boolean>(false);
+  const [authOpen, setAuthOpen] = useState<boolean>(false);
+  const [adminOpen, setAdminOpen] = useState<boolean>(false);
   const [curriculumTab, setCurriculumTab] = useState<CurriculumTab>('syllabus');
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
   const [stageScale, setStageScale] = useState<number>(0.88);
+
+  const handleRequestDownload = useCallback(() => {
+    if (isAuthenticated) {
+      setExportOpen(true);
+    } else {
+      setAuthOpen(true);
+    }
+  }, [isAuthenticated]);
   const [customNotesByEdition, setCustomNotesByEdition] = useState<
     Record<DeckEdition, Record<number, string>>
   >(() => {
@@ -182,12 +198,12 @@ export default function App() {
       }
 
       if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
-        if (!overviewOpen && !revisionOpen && !curriculumOpen && !exportOpen) {
+        if (!overviewOpen && !revisionOpen && !curriculumOpen && !exportOpen && !authOpen && !adminOpen) {
           e.preventDefault();
           goNext();
         }
       } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
-        if (!overviewOpen && !revisionOpen && !curriculumOpen && !exportOpen) {
+        if (!overviewOpen && !revisionOpen && !curriculumOpen && !exportOpen && !authOpen && !adminOpen) {
           e.preventDefault();
           goPrev();
         }
@@ -205,7 +221,11 @@ export default function App() {
         setCurriculumOpen((prev) => !prev);
       } else if (e.key === 'e' || e.key === 'E') {
         e.preventDefault();
-        setExportOpen((prev) => !prev);
+        if (exportOpen) {
+          setExportOpen(false);
+        } else {
+          handleRequestDownload();
+        }
       } else if (e.key === 'f' || e.key === 'F') {
         e.preventDefault();
         toggleFullscreen();
@@ -214,6 +234,8 @@ export default function App() {
         setRevisionOpen(false);
         setCurriculumOpen(false);
         setExportOpen(false);
+        setAuthOpen(false);
+        setAdminOpen(false);
         if (isFullscreen && !document.fullscreenElement) {
           setIsFullscreen(false);
         }
@@ -222,7 +244,19 @@ export default function App() {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [goNext, goPrev, overviewOpen, revisionOpen, curriculumOpen, exportOpen, toggleFullscreen, isFullscreen]);
+  }, [
+    goNext,
+    goPrev,
+    overviewOpen,
+    revisionOpen,
+    curriculumOpen,
+    exportOpen,
+    authOpen,
+    adminOpen,
+    handleRequestDownload,
+    toggleFullscreen,
+    isFullscreen,
+  ]);
 
   const handleNoteChange = (val: string) => {
     const nextEditionNotes = { ...customNotes, [currentSlide.id]: val };
@@ -291,9 +325,9 @@ export default function App() {
                       ? 'bg-[#3559E0] text-white shadow-2xs'
                       : 'text-slate-600 hover:text-[#262E5C]'
                   }`}
-                  title="雄安标准版 V3.0：聚焦雄安标准建设方案，右下角显示「雄安示范 → 区域复制」"
+                  title="雄安标准版 V3.1：聚焦雄安标准建设方案，右下角显示「雄安示范 → 区域复制」"
                 >
-                  雄安标准版 V3.0
+                  雄安标准版 V3.1
                 </button>
                 <button
                   type="button"
@@ -303,10 +337,10 @@ export default function App() {
                       ? 'bg-[#E66F33] text-white shadow-2xs'
                       : 'text-slate-600 hover:text-[#C8531A]'
                   }`}
-                  title="重庆专版 V3.0：可随时切换审阅或单独导出 PPT / PDF"
+                  title="重庆专版 V3.1：可随时切换审阅或单独导出 PPT / PDF"
                 >
                   <Archive className="w-3 h-3" />
-                  <span>重庆专版 V3.0</span>
+                  <span>重庆专版 V3.1</span>
                 </button>
               </div>
             </div>
@@ -335,13 +369,35 @@ export default function App() {
               })}
             </nav>
 
-            {/* Zone 3: Primary Export & Presentation CTAs */}
+            {/* Zone 3: Account Controls + Primary Export & Presentation CTAs */}
             <div className="shrink-0 whitespace-nowrap flex items-center gap-2">
+              {isSuperAdmin && (
+                <button
+                  type="button"
+                  onClick={() => setAdminOpen(true)}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-[#C9D8FC] bg-[#EEF3FE] hover:bg-[#E1EAFF] text-[#3559E0] text-xs font-semibold transition-colors cursor-pointer"
+                  title="超级管理员：新增与管理下载授权账号"
+                >
+                  <Users className="w-3.5 h-3.5" />
+                  <span>账号管理</span>
+                </button>
+              )}
+              {isAuthenticated && user && (
+                <button
+                  type="button"
+                  onClick={logout}
+                  className="inline-flex items-center gap-1 px-2 py-1.5 rounded border border-[#E2E8F6] bg-white hover:bg-[#F7F9FE] text-slate-600 text-[11px] font-semibold transition-colors cursor-pointer"
+                  title={`当前已登录：${user.name}（点击退出登录）`}
+                >
+                  <span>{user.name}</span>
+                  <LogOut className="w-3 h-3 text-slate-400" />
+                </button>
+              )}
               <button
                 type="button"
-                onClick={() => setExportOpen(true)}
+                onClick={handleRequestDownload}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-[#E66F33]/40 bg-[#FFF8F4] hover:bg-[#FFEFE5] text-[#C8531A] text-xs font-semibold transition-colors cursor-pointer"
-                title="导出无变形 16:9 PDF / PPTX (E)"
+                title="登录后导出无变形 16:9 PDF / PPTX (E)"
               >
                 <Download className="w-3.5 h-3.5 text-[#E66F33]" />
                 <span>下载 PPT / PDF</span>
@@ -604,13 +660,13 @@ export default function App() {
 
               <button
                 type="button"
-                onClick={() => setExportOpen(true)}
+                onClick={handleRequestDownload}
                 className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border text-xs font-semibold cursor-pointer transition-colors ${
                   exportOpen
                     ? 'bg-[#E66F33] text-white border-[#E66F33]'
                     : 'border-[#3559E0]/35 bg-[#EEF3FE] text-[#3559E0] hover:bg-[#E1EAFF]'
                 }`}
-                title="导出 16:9 无变形 PDF 或 PowerPoint PPTX (E)"
+                title="登录后导出 16:9 无变形 PDF 或 PowerPoint PPTX (E)"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>导出 PDF / PPT (E)</span>
@@ -651,22 +707,49 @@ export default function App() {
         />
 
         <ExportDeckModal
-          open={exportOpen}
+          open={exportOpen && isAuthenticated}
           onClose={() => setExportOpen(false)}
           currentSlide={currentSlide}
           slides={slides}
           customNotes={customNotes}
+          onRequireReauth={() => {
+            setExportOpen(false);
+            setAuthOpen(true);
+          }}
+          onOpenAdmin={() => setAdminOpen(true)}
         />
+
+        <AuthGateModal
+          open={authOpen}
+          onClose={() => setAuthOpen(false)}
+          onSuccess={() => {
+            setAuthOpen(false);
+            setExportOpen(true);
+          }}
+          purpose="download"
+        />
+
+        <AdminAccountModal open={adminOpen} onClose={() => setAdminOpen(false)} />
       </div>
 
-      {/* Landscape 16:9 Print / PDF Export Container (all 20 slides at native 1280x720) */}
-      <div className="print-deck">
-        {slides.map((s) => (
-          <div key={`${edition}-${s.id}`} className="print-slide-page">
-            <SlideRenderer slide={s} />
-          </div>
-        ))}
-      </div>
+      {/* Landscape 16:9 Print / PDF Export Container (rendered only after authorized login) */}
+      {isAuthenticated && (
+        <div className="print-deck">
+          {slides.map((s) => (
+            <div key={`${edition}-${s.id}`} className="print-slide-page">
+              <SlideRenderer slide={s} />
+            </div>
+          ))}
+        </div>
+      )}
     </DeckEditionProvider>
+  );
+}
+
+export default function App() {
+  return (
+    <AuthProvider>
+      <AppWorkspace />
+    </AuthProvider>
   );
 }

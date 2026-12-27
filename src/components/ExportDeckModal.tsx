@@ -7,13 +7,16 @@ import {
   Layers,
   Loader2,
   Lock,
+  LogOut,
   Printer,
   ShieldCheck,
   Sparkles,
+  Users,
   X,
 } from 'lucide-react';
 import { SLIDES, type SlideMeta } from '../data/deckData';
 import { useDeckEdition } from '../context/DeckEditionContext';
+import { useAuth } from '../context/AuthContext';
 import { EDITION_META } from '../data/editionAdapter';
 import { SlideRenderer } from './SlideRenderer';
 import {
@@ -42,6 +45,8 @@ interface ExportDeckModalProps {
   currentSlide: SlideMeta;
   slides?: SlideMeta[];
   customNotes: Record<number, string>;
+  onRequireReauth?: () => void;
+  onOpenAdmin?: () => void;
 }
 
 type ExportScope = 'all' | 'current';
@@ -62,8 +67,11 @@ export const ExportDeckModal: React.FC<ExportDeckModalProps> = ({
   currentSlide,
   slides = SLIDES,
   customNotes,
+  onRequireReauth,
+  onOpenAdmin,
 }) => {
   const { edition, isXiongan } = useDeckEdition();
+  const { user, isSuperAdmin, verifyDownload, logout } = useAuth();
   const editionMeta = EDITION_META[edition];
   const [scope, setScope] = useState<ExportScope>('all');
   const [quality, setQuality] = useState<ExportQuality>('hd');
@@ -132,8 +140,26 @@ export const ExportDeckModal: React.FC<ExportDeckModalProps> = ({
     });
   };
 
+  const ensureDownloadAuthorized = async (): Promise<boolean> => {
+    try {
+      const ok = await verifyDownload();
+      if (!ok) {
+        onClose();
+        onRequireReauth?.();
+        return false;
+      }
+      return true;
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : '登录状态已失效，请重新登录。');
+      onClose();
+      onRequireReauth?.();
+      return false;
+    }
+  };
+
   const handleExportEditablePptx = async () => {
     if (exportingFormat) return;
+    if (!(await ensureDownloadAuthorized())) return;
     cancelFlagRef.current = false;
     setExportingFormat('pptx-editable');
     setErrorMsg(null);
@@ -255,6 +281,7 @@ export const ExportDeckModal: React.FC<ExportDeckModalProps> = ({
 
   const handleExportFlat = async (format: 'pdf' | 'pptx-flat') => {
     if (exportingFormat) return;
+    if (!(await ensureDownloadAuthorized())) return;
     cancelFlagRef.current = false;
     setExportingFormat(format);
     setErrorMsg(null);
@@ -373,7 +400,8 @@ export const ExportDeckModal: React.FC<ExportDeckModalProps> = ({
     setRenderingItem(null);
   };
 
-  const handleBrowserPrint = () => {
+  const handleBrowserPrint = async () => {
+    if (!(await ensureDownloadAuthorized())) return;
     onClose();
     window.setTimeout(() => {
       window.print();
@@ -416,20 +444,57 @@ export const ExportDeckModal: React.FC<ExportDeckModalProps> = ({
                 >
                   当前版本：{editionMeta.name}
                 </span>
+                {user && (
+                  <span className="inline-flex items-center gap-1 text-[10.5px] font-semibold px-2 py-0.5 rounded border border-emerald-200 bg-emerald-50 text-emerald-700">
+                    <ShieldCheck className="w-3 h-3" />
+                    已授权：{user.name}
+                  </span>
+                )}
               </div>
               <p className="text-xs text-slate-500 mt-0.5">
                 基于 1280×720 浏览器实测坐标自动分层拆解：可编辑原生文字 + 独立照片 + 锁定底板（支持分别导出雄安标准版与重庆专版）
               </p>
             </div>
-            <button
-              type="button"
-              onClick={exportingFormat ? undefined : onClose}
-              disabled={Boolean(exportingFormat)}
-              className="p-1.5 rounded text-slate-400 hover:text-[#262E5C] hover:bg-white disabled:opacity-35 cursor-pointer"
-              aria-label="关闭导出窗口"
-            >
-              <X className="w-4 h-4" />
-            </button>
+            <div className="flex items-center gap-1.5 shrink-0">
+              {isSuperAdmin && onOpenAdmin && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    onOpenAdmin();
+                  }}
+                  disabled={Boolean(exportingFormat)}
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#C9D8FC] bg-white hover:bg-[#EEF3FE] text-[11px] font-semibold text-[#3559E0] cursor-pointer disabled:opacity-40"
+                >
+                  <Users className="w-3.5 h-3.5" />
+                  <span>账号管理</span>
+                </button>
+              )}
+              {user && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    logout();
+                    onClose();
+                  }}
+                  disabled={Boolean(exportingFormat)}
+                  className="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-[11px] font-semibold text-slate-600 cursor-pointer disabled:opacity-40"
+                  title="退出当前下载授权账号"
+                >
+                  <LogOut className="w-3.5 h-3.5" />
+                  <span>退出</span>
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={exportingFormat ? undefined : onClose}
+                disabled={Boolean(exportingFormat)}
+                className="p-1.5 rounded text-slate-400 hover:text-[#262E5C] hover:bg-white disabled:opacity-35 cursor-pointer"
+                aria-label="关闭导出窗口"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
           </div>
 
           {/* Modal Body */}
