@@ -1097,7 +1097,7 @@ export const Slide21Closing: React.FC<{ totalSlides?: number }> = ({ totalSlides
         <div className="font-semibold text-white">汇报完毕 · 敬请各位领导与老师指导</div>
         <div className="font-mono-num text-[#B8CAFF]">
           {isUniversity
-            ? '2026年12月 ｜ 具身智能训练场 · 雄安高校产教融合合作方案（V1.0）'
+            ? '2026年12月 ｜ 具身智能训练场 · 雄安高校产教融合合作方案（V1.1）'
             : isXiongan
               ? '2026年12月 ｜ 具身智能训练场标准建设与运营方案（雄安示范 → 区域复制）'
               : '2026年12月 ｜ 具身智能训练场产品与重庆落地汇报方案'}

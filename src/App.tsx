@@ -20,10 +20,12 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   Play,
-  Users,
+  Shield,
+  Smartphone,
 } from 'lucide-react';
 import { DeckEditionProvider, type DeckEdition } from './context/DeckEditionContext';
 import { AuthProvider, useAuth } from './context/AuthContext';
+import { FeedbackProvider, useFeedback } from './context/FeedbackContext';
 import { EDITION_META, getChaptersForEdition, getSlidesForEdition } from './data/editionAdapter';
 import { SlideRenderer } from './components/SlideRenderer';
 import { RevisionGuideDrawer } from './components/RevisionGuideDrawer';
@@ -31,16 +33,41 @@ import { SpeakerNotesPanel } from './components/SpeakerNotesPanel';
 import { OverviewGridModal } from './components/OverviewGridModal';
 import { CurriculumAppendixModal, type CurriculumTab } from './components/CurriculumAppendixModal';
 import { ExportDeckModal } from './components/ExportDeckModal';
-import { AuthGateModal } from './components/AuthGateModal';
-import { AdminAccountModal } from './components/AdminAccountModal';
+import { AuthGateModal, type AuthModalPurpose } from './components/AuthGateModal';
+import { AdminAccountModal, type AdminTab } from './components/AdminAccountModal';
+import { MobileDeckShell } from './components/MobileDeckShell';
 
 const NOTES_STORAGE_KEY = 'embodied_ppt_notes_v2';
 const EDITION_STORAGE_KEY = 'embodied_ppt_edition_v1';
 const BASE_SLIDE_WIDTH = 1280;
 const BASE_SLIDE_HEIGHT = 720;
 
+function detectIsMobileViewport(): boolean {
+  if (typeof window === 'undefined') return false;
+  const narrow = window.innerWidth < 900;
+  const coarseTouch =
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(pointer: coarse)').matches &&
+    window.innerWidth < 1024;
+  return narrow || coarseTouch;
+}
+
 function AppWorkspace() {
   const { user, isAuthenticated, isSuperAdmin, logout } = useAuth();
+  const { entries } = useFeedback();
+
+  const [isMobileDevice, setIsMobileDevice] = useState<boolean>(() => detectIsMobileViewport());
+  const [viewModeOverride, setViewModeOverride] = useState<'auto' | 'mobile' | 'desktop'>('auto');
+
+  useEffect(() => {
+    const onResize = () => setIsMobileDevice(detectIsMobileViewport());
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+
+  const showMobileUI =
+    viewModeOverride === 'mobile' || (viewModeOverride === 'auto' && isMobileDevice);
+
   const [edition, setEditionState] = useState<DeckEdition>(() => {
     try {
       const saved = localStorage.getItem(EDITION_STORAGE_KEY);
@@ -71,19 +98,56 @@ function AppWorkspace() {
   const [overviewOpen, setOverviewOpen] = useState<boolean>(false);
   const [curriculumOpen, setCurriculumOpen] = useState<boolean>(false);
   const [exportOpen, setExportOpen] = useState<boolean>(false);
+
+  // Unified Login Gate supporting download, feedback, and mobile flows
   const [authOpen, setAuthOpen] = useState<boolean>(false);
+  const [authPurpose, setAuthPurpose] = useState<AuthModalPurpose>('download');
+  const pendingAuthCallbackRef = useRef<(() => void) | null>(null);
+
+  // Admin Console (Feedback Book + Accounts)
   const [adminOpen, setAdminOpen] = useState<boolean>(false);
+  const [adminInitialTab, setAdminInitialTab] = useState<AdminTab>('feedback');
+  const [adminInitialEdition, setAdminInitialEdition] = useState<DeckEdition | 'all'>('all');
+
   const [curriculumTab, setCurriculumTab] = useState<CurriculumTab>('syllabus');
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
   const [stageScale, setStageScale] = useState<number>(0.88);
 
-  const handleRequestDownload = useCallback(() => {
-    if (isAuthenticated) {
-      setExportOpen(true);
-    } else {
+  const requestAuth = useCallback(
+    (purpose: AuthModalPurpose, onAuthed: () => void) => {
+      if (isAuthenticated) {
+        onAuthed();
+        return;
+      }
+      setAuthPurpose(purpose);
+      pendingAuthCallbackRef.current = onAuthed;
       setAuthOpen(true);
-    }
-  }, [isAuthenticated]);
+    },
+    [isAuthenticated]
+  );
+
+  const handleRequestDownload = useCallback(() => {
+    requestAuth('download', () => setExportOpen(true));
+  }, [requestAuth]);
+
+  const handleRequestFeedback = useCallback(() => {
+    requestAuth('feedback', () => setRevisionOpen(true));
+  }, [requestAuth]);
+
+  const openAdminConsole = useCallback(
+    (tab: AdminTab = 'feedback', editionFilter: DeckEdition | 'all' = 'all') => {
+      setAdminInitialTab(tab);
+      setAdminInitialEdition(editionFilter);
+      setAdminOpen(true);
+    },
+    []
+  );
+
+  const pendingFeedbackCount = useMemo(
+    () => entries.filter((e) => e.status === 'pending').length,
+    [entries]
+  );
+
   const [customNotesByEdition, setCustomNotesByEdition] = useState<
     Record<DeckEdition, Record<number, string>>
   >(() => {
@@ -149,6 +213,7 @@ function AppWorkspace() {
 
   // PowerPoint-grade proportional 16:9 canvas scaling (locked 1280x720 coordinate system)
   useLayoutEffect(() => {
+    if (showMobileUI) return;
     const el = stageRef.current;
     if (!el) return;
 
@@ -170,7 +235,7 @@ function AppWorkspace() {
       ro.disconnect();
       window.removeEventListener('resize', updateScale);
     };
-  }, [isFullscreen, sidebarOpen, notesOpen]);
+  }, [isFullscreen, sidebarOpen, notesOpen, showMobileUI]);
 
   useEffect(() => {
     const handleFsChange = () => {
@@ -195,11 +260,12 @@ function AppWorkspace() {
     return () => window.removeEventListener('open-curriculum-appendix', handleOpenCurriculum);
   }, []);
 
-  // Keyboard shortcuts
+  // Keyboard shortcuts (Desktop)
   useEffect(() => {
+    if (showMobileUI) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
-      if (target && (target.tagName === 'TEXTAREA' || target.tagName === 'INPUT')) {
+      if (target && (target.tagName === 'TEXTAREA' || target.tagName === 'INPUT' || target.tagName === 'SELECT')) {
         if (e.key === 'Escape') {
           setCurriculumOpen(false);
         }
@@ -224,7 +290,11 @@ function AppWorkspace() {
         setNotesOpen((prev) => !prev);
       } else if (e.key === 'r' || e.key === 'R') {
         e.preventDefault();
-        setRevisionOpen((prev) => !prev);
+        if (revisionOpen) {
+          setRevisionOpen(false);
+        } else {
+          handleRequestFeedback();
+        }
       } else if (e.key === 'c' || e.key === 'C') {
         e.preventDefault();
         setCurriculumOpen((prev) => !prev);
@@ -254,6 +324,7 @@ function AppWorkspace() {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [
+    showMobileUI,
     goNext,
     goPrev,
     overviewOpen,
@@ -263,6 +334,7 @@ function AppWorkspace() {
     authOpen,
     adminOpen,
     handleRequestDownload,
+    handleRequestFeedback,
     toggleFullscreen,
     isFullscreen,
   ]);
@@ -305,454 +377,496 @@ function AppWorkspace() {
 
   return (
     <DeckEditionProvider edition={edition} setEdition={setEdition}>
-      <div className="no-print h-screen w-screen overflow-hidden flex flex-col bg-[#F5F7FC] text-[#22284E]">
-        {/* Soft Top Digitwin Brand Accent Line */}
-        {!isFullscreen && <div className="shrink-0 h-0.5 w-full bg-digitwin-gradient opacity-90" />}
+      {showMobileUI ? (
+        <MobileDeckShell
+          edition={edition}
+          setEdition={setEdition}
+          currentIndex={safeIndex}
+          setCurrentIndex={setCurrentIndex}
+          slides={slides}
+          onSwitchToDesktop={() => setViewModeOverride('desktop')}
+          onRequestAuth={(purpose, afterLogin) => requestAuth(purpose, afterLogin)}
+          onOpenAdmin={(tab, edFilter) => openAdminConsole(tab ?? 'feedback', edFilter ?? 'all')}
+        />
+      ) : (
+        <div className="no-print h-screen w-screen overflow-hidden flex flex-col bg-[#F5F7FC] text-[#22284E]">
+          {/* Soft Top Digitwin Brand Accent Line */}
+          {!isFullscreen && <div className="shrink-0 h-0.5 w-full bg-digitwin-gradient opacity-90" />}
 
-        {/* Strict 3-Zone Top Header Bar */}
-        {!isFullscreen && (
-          <header className="shrink-0 h-14 bg-white border-b border-[#E2E8F6] px-5 flex items-center justify-between gap-5">
-            {/* Zone 1: Brand Wordmark + Dual-Edition Switcher (Xiong'an Standard vs Archived Chongqing Edition) */}
-            <div className="flex items-center gap-3 shrink-0 whitespace-nowrap">
-              <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 bg-[#E66F33] inline-block shrink-0" />
-                <span className="text-sm font-bold tracking-tight text-[#262E5C]">
-                  {editionMeta.headerTitle}
-                </span>
-              </div>
+          {/* Strict 3-Zone Top Header Bar */}
+          {!isFullscreen && (
+            <header className="shrink-0 h-14 bg-white border-b border-[#E2E8F6] px-5 flex items-center justify-between gap-5">
+              {/* Zone 1: Brand Wordmark + Edition Switcher */}
+              <div className="flex items-center gap-3 shrink-0 whitespace-nowrap">
+                <div className="flex items-center gap-2">
+                  <span className="w-2.5 h-2.5 bg-[#E66F33] inline-block shrink-0" />
+                  <span className="text-sm font-bold tracking-tight text-[#262E5C]">
+                    {editionMeta.headerTitle}
+                  </span>
+                </div>
 
-              <div
-                className="inline-flex items-center bg-[#F3F6FD] border border-[#D8E2F8] rounded-md p-0.5"
-                role="group"
-                aria-label="汇报版本切换"
-              >
-                <button
-                  type="button"
-                  onClick={() => setEdition('xiongan')}
-                  className={`px-2.5 py-1 rounded text-[11px] font-bold transition-colors cursor-pointer ${
-                    edition === 'xiongan'
-                      ? 'bg-[#3559E0] text-white shadow-2xs'
-                      : 'text-slate-600 hover:text-[#262E5C]'
-                  }`}
-                  title="雄安标准版 V3.1：聚焦雄安标准建设方案，右下角显示「雄安示范 → 区域复制」"
+                <div
+                  className="inline-flex items-center bg-[#F3F6FD] border border-[#D8E2F8] rounded-md p-0.5"
+                  role="group"
+                  aria-label="汇报版本切换"
                 >
-                  雄安标准版 V3.1
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setEdition('chongqing')}
-                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded text-[11px] font-bold transition-colors cursor-pointer ${
-                    edition === 'chongqing'
-                      ? 'bg-[#E66F33] text-white shadow-2xs'
-                      : 'text-slate-600 hover:text-[#C8531A]'
-                  }`}
-                  title="重庆专版 V3.1：可随时切换审阅或单独导出 PPT / PDF"
-                >
-                  <Archive className="w-3 h-3" />
-                  <span>重庆专版 V3.1</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setEdition('university')}
-                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded text-[11px] font-bold transition-colors cursor-pointer ${
-                    edition === 'university'
-                      ? 'bg-[#6D5CE7] text-white shadow-2xs'
-                      : 'text-slate-600 hover:text-[#5B48D9]'
-                  }`}
-                  title="雄安高校版 V1.0：面向首批4所疏解高校雄安校区（北交大/北科大/北林大/中国地大）产教融合合作方案"
-                >
-                  <GraduationCap className="w-3.5 h-3.5" />
-                  <span>雄安高校版 V1.0</span>
-                </button>
-              </div>
-            </div>
-
-            {/* Zone 2: Clean Chapter Jump Links */}
-            <nav
-              className="hidden xl:flex items-center gap-5 overflow-x-auto"
-              aria-label="汇报章节导航"
-            >
-              {chapters.map((ch) => {
-                const isActive = currentSlide.chapterId === ch.id;
-                return (
                   <button
-                    key={ch.id}
                     type="button"
-                    onClick={() => jumpToSlideId(ch.startSlide)}
-                    className={`whitespace-nowrap shrink-0 text-xs font-semibold py-1 border-b-2 transition-colors cursor-pointer ${
-                      isActive
-                        ? 'text-[#3559E0] border-[#3559E0]'
-                        : 'text-slate-500 border-transparent hover:text-[#262E5C]'
+                    onClick={() => setEdition('xiongan')}
+                    className={`px-2.5 py-1 rounded text-[11px] font-bold transition-colors cursor-pointer ${
+                      edition === 'xiongan'
+                        ? 'bg-[#3559E0] text-white shadow-2xs'
+                        : 'text-slate-600 hover:text-[#262E5C]'
                     }`}
+                    title="雄安标准版 V3.2：聚焦雄安标准建设方案，右下角显示「雄安示范 → 区域复制」"
                   >
-                    {ch.label}
+                    雄安标准版 V3.2
                   </button>
-                );
-              })}
-            </nav>
+                  <button
+                    type="button"
+                    onClick={() => setEdition('chongqing')}
+                    className={`inline-flex items-center gap-1 px-2.5 py-1 rounded text-[11px] font-bold transition-colors cursor-pointer ${
+                      edition === 'chongqing'
+                        ? 'bg-[#E66F33] text-white shadow-2xs'
+                        : 'text-slate-600 hover:text-[#C8531A]'
+                    }`}
+                    title="重庆专版 V3.2：可随时切换审阅或单独导出 PPT / PDF"
+                  >
+                    <Archive className="w-3 h-3" />
+                    <span>重庆专版 V3.2</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setEdition('university')}
+                    className={`inline-flex items-center gap-1 px-2.5 py-1 rounded text-[11px] font-bold transition-colors cursor-pointer ${
+                      edition === 'university'
+                        ? 'bg-[#6D5CE7] text-white shadow-2xs'
+                        : 'text-slate-600 hover:text-[#5B48D9]'
+                    }`}
+                    title="雄安高校版 V1.1：面向首批4所疏解高校雄安校区（北交大/北科大/北林大/中国地大）产教融合合作方案"
+                  >
+                    <GraduationCap className="w-3.5 h-3.5" />
+                    <span>雄安高校版 V1.1</span>
+                  </button>
+                </div>
+              </div>
 
-            {/* Zone 3: Account Controls + Primary Export & Presentation CTAs */}
-            <div className="shrink-0 whitespace-nowrap flex items-center gap-2">
-              {isSuperAdmin && (
-                <button
-                  type="button"
-                  onClick={() => setAdminOpen(true)}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-[#C9D8FC] bg-[#EEF3FE] hover:bg-[#E1EAFF] text-[#3559E0] text-xs font-semibold transition-colors cursor-pointer"
-                  title="超级管理员：新增与管理下载授权账号"
-                >
-                  <Users className="w-3.5 h-3.5" />
-                  <span>账号管理</span>
-                </button>
-              )}
-              {isAuthenticated && user && (
-                <button
-                  type="button"
-                  onClick={logout}
-                  className="inline-flex items-center gap-1 px-2 py-1.5 rounded border border-[#E2E8F6] bg-white hover:bg-[#F7F9FE] text-slate-600 text-[11px] font-semibold transition-colors cursor-pointer"
-                  title={`当前已登录：${user.name}（点击退出登录）`}
-                >
-                  <span>{user.name}</span>
-                  <LogOut className="w-3 h-3 text-slate-400" />
-                </button>
-              )}
-              <button
-                type="button"
-                onClick={handleRequestDownload}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-[#E66F33]/40 bg-[#FFF8F4] hover:bg-[#FFEFE5] text-[#C8531A] text-xs font-semibold transition-colors cursor-pointer"
-                title="登录后导出无变形 16:9 PDF / PPTX (E)"
+              {/* Zone 2: Clean Chapter Jump Links */}
+              <nav
+                className="hidden xl:flex items-center gap-5 overflow-x-auto"
+                aria-label="汇报章节导航"
               >
-                <Download className="w-3.5 h-3.5 text-[#E66F33]" />
-                <span>下载 PPT / PDF</span>
-              </button>
-              <button
-                type="button"
-                onClick={toggleFullscreen}
-                className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded bg-[#3559E0] hover:bg-[#2A48B8] text-white text-xs font-semibold transition-colors cursor-pointer shadow-xs"
-              >
-                <Play className="w-3.5 h-3.5 fill-current" />
-                <span>开始演示</span>
-              </button>
-            </div>
-          </header>
-        )}
+                {chapters.map((ch) => {
+                  const isActive = currentSlide.chapterId === ch.id;
+                  return (
+                    <button
+                      key={ch.id}
+                      type="button"
+                      onClick={() => jumpToSlideId(ch.startSlide)}
+                      className={`whitespace-nowrap shrink-0 text-xs font-semibold py-1 border-b-2 transition-colors cursor-pointer ${
+                        isActive
+                          ? 'text-[#3559E0] border-[#3559E0]'
+                          : 'text-slate-500 border-transparent hover:text-[#262E5C]'
+                      }`}
+                    >
+                      {ch.label}
+                    </button>
+                  );
+                })}
+              </nav>
 
-        {/* Main Workspace Body */}
-        <div className="flex-1 min-h-0 flex overflow-hidden">
-          {/* Collapsible Left Slide Outline Rail */}
-          {!isFullscreen && sidebarOpen && (
-            <aside className="w-60 shrink-0 bg-white border-r border-[#E2E8F6] flex flex-col overflow-hidden">
-              <div className="px-4 py-2.5 border-b border-[#E2E8F6] flex items-center justify-between bg-[#F7F9FE]">
-                <span className="text-[11px] font-bold text-[#262E5C] tracking-wider">
-                  汇报目录（共 {totalSlides} 页）
-                </span>
+              {/* Zone 3: Account Controls + Primary Export & Presentation CTAs */}
+              <div className="shrink-0 whitespace-nowrap flex items-center gap-2">
+                {isSuperAdmin && (
+                  <button
+                    type="button"
+                    onClick={() => openAdminConsole('feedback', edition)}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-[#C9D8FC] bg-[#EEF3FE] hover:bg-[#E1EAFF] text-[#3559E0] text-xs font-semibold transition-colors cursor-pointer"
+                    title="超级管理员后台：查看各方案意见簿与管理授权账号"
+                  >
+                    <Shield className="w-3.5 h-3.5" />
+                    <span>管理后台</span>
+                    {pendingFeedbackCount > 0 && (
+                      <span className="tabular-nums font-bold text-[#E66F33]">
+                        ({pendingFeedbackCount})
+                      </span>
+                    )}
+                  </button>
+                )}
+                {isAuthenticated && user && (
+                  <button
+                    type="button"
+                    onClick={logout}
+                    className="inline-flex items-center gap-1 px-2 py-1.5 rounded border border-[#E2E8F6] bg-white hover:bg-[#F7F9FE] text-slate-600 text-[11px] font-semibold transition-colors cursor-pointer"
+                    title={`当前已登录：${user.name}（点击退出登录）`}
+                  >
+                    <span>{user.name}</span>
+                    <LogOut className="w-3 h-3 text-slate-400" />
+                  </button>
+                )}
                 <button
                   type="button"
-                  onClick={() => setSidebarOpen(false)}
-                  className="p-1 text-slate-400 hover:text-[#3559E0] cursor-pointer"
-                  title="收起左侧目录"
+                  onClick={handleRequestDownload}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-[#E66F33]/40 bg-[#FFF8F4] hover:bg-[#FFEFE5] text-[#C8531A] text-xs font-semibold transition-colors cursor-pointer"
+                  title="登录后导出无变形 16:9 PDF / PPTX (E)"
                 >
-                  <PanelLeftClose className="w-4 h-4" />
+                  <Download className="w-3.5 h-3.5 text-[#E66F33]" />
+                  <span>下载 PPT / PDF</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={toggleFullscreen}
+                  className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded bg-[#3559E0] hover:bg-[#2A48B8] text-white text-xs font-semibold transition-colors cursor-pointer shadow-xs"
+                >
+                  <Play className="w-3.5 h-3.5 fill-current" />
+                  <span>开始演示</span>
                 </button>
               </div>
-              <div className="flex-1 overflow-y-auto py-2 px-2 space-y-1">
-                {slides.map((s, idx) => {
-                  const active = idx === currentIndex;
-                  return (
+            </header>
+          )}
+
+          {/* Main Workspace Body */}
+          <div className="flex-1 min-h-0 flex overflow-hidden">
+            {/* Collapsible Left Slide Outline Rail */}
+            {!isFullscreen && sidebarOpen && (
+              <aside className="w-60 shrink-0 bg-white border-r border-[#E2E8F6] flex flex-col overflow-hidden">
+                <div className="px-4 py-2.5 border-b border-[#E2E8F6] flex items-center justify-between bg-[#F7F9FE]">
+                  <span className="text-[11px] font-bold text-[#262E5C] tracking-wider">
+                    汇报目录（共 {totalSlides} 页）
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setSidebarOpen(false)}
+                    className="p-1 text-slate-400 hover:text-[#3559E0] cursor-pointer"
+                    title="收起左侧目录"
+                  >
+                    <PanelLeftClose className="w-4 h-4" />
+                  </button>
+                </div>
+                <div className="flex-1 overflow-y-auto py-2 px-2 space-y-1">
+                  {slides.map((s, idx) => {
+                    const active = idx === safeIndex;
+                    return (
+                      <button
+                        key={s.id}
+                        type="button"
+                        onClick={() => setCurrentIndex(idx)}
+                        className={`w-full text-left px-2.5 py-2 rounded transition-colors cursor-pointer flex items-start gap-2.5 ${
+                          active
+                            ? 'bg-[#EEF3FE] text-[#262E5C] border border-[#C9D8FC] shadow-2xs'
+                            : 'text-[#22284E] border border-transparent hover:bg-[#F7F9FE]'
+                        }`}
+                      >
+                        <span
+                          className={`text-[11px] font-mono-num font-bold shrink-0 mt-0.5 ${
+                            active ? 'text-[#E66F33]' : 'text-[#3559E0]/75'
+                          }`}
+                        >
+                          {String(s.displayNumber ?? s.id).padStart(2, '0')}
+                        </span>
+                        <div className="min-w-0 flex-1">
+                          <div className="text-xs font-semibold truncate">{s.shortTitle}</div>
+                          <div
+                            className={`text-[10px] truncate mt-0.5 ${
+                              active ? 'text-[#3559E0]' : 'text-slate-400'
+                            }`}
+                          >
+                            {s.chapterLabel}
+                          </div>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </aside>
+            )}
+
+            {/* Center 16:9 Presentation Stage Container */}
+            <div
+              ref={stageRef}
+              className={`flex-1 min-w-0 flex flex-col items-center justify-center relative overflow-hidden ${
+                isFullscreen ? 'bg-[#1D234A] p-3' : 'p-4'
+              }`}
+            >
+              <div
+                key={`${edition}-${currentSlide.id}`}
+                className="animate-slide-reveal relative shrink-0 shadow-lg border border-[#DCE4F5] rounded overflow-hidden bg-white"
+                style={{
+                  width: `${BASE_SLIDE_WIDTH * stageScale}px`,
+                  height: `${BASE_SLIDE_HEIGHT * stageScale}px`,
+                }}
+              >
+                <div
+                  style={{
+                    width: `${BASE_SLIDE_WIDTH}px`,
+                    height: `${BASE_SLIDE_HEIGHT}px`,
+                    transform: `scale(${stageScale})`,
+                    transformOrigin: 'top left',
+                  }}
+                >
+                  <SlideRenderer slide={currentSlide} totalSlides={totalSlides} />
+                </div>
+              </div>
+
+              {/* Floating Fullscreen Minimal Control Bar */}
+              {isFullscreen && (
+                <div className="fixed bottom-4 left-1/2 -translate-x-1/2 bg-[#263175]/95 text-white px-4 py-2 rounded-md border border-white/20 shadow-xl flex items-center gap-4 opacity-25 hover:opacity-100 transition-opacity">
+                  <button
+                    type="button"
+                    onClick={goPrev}
+                    disabled={safeIndex === 0}
+                    className="p-1 disabled:opacity-30 hover:text-[#FF9B6A] cursor-pointer"
+                    aria-label="上一页"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+                  <span className="text-xs font-mono-num font-semibold">
+                    {String(currentSlide.displayNumber ?? currentSlide.id).padStart(2, '0')} /{' '}
+                    {String(totalSlides).padStart(2, '0')}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={goNext}
+                    disabled={safeIndex === totalSlides - 1}
+                    className="p-1 disabled:opacity-30 hover:text-[#FF9B6A] cursor-pointer"
+                    aria-label="下一页"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                  <span className="h-3.5 w-px bg-white/20" />
+                  <button
+                    type="button"
+                    onClick={toggleFullscreen}
+                    className="inline-flex items-center gap-1 text-xs text-[#C7D8FF] hover:text-white cursor-pointer"
+                  >
+                    <Minimize2 className="w-3.5 h-3.5" />
+                    <span>退出全屏</span>
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Collapsible Speaker Notes Panel */}
+          {!isFullscreen && (
+            <SpeakerNotesPanel
+              open={notesOpen}
+              onClose={() => setNotesOpen(false)}
+              slide={currentSlide}
+              noteValue={activeNote}
+              onNoteChange={handleNoteChange}
+              onResetNote={handleResetNote}
+              isCustomized={customNotes[currentSlide.id] !== undefined}
+            />
+          )}
+
+          {/* Bottom Workspace Toolbar */}
+          {!isFullscreen && (
+            <footer className="shrink-0 h-12 bg-white border-t border-[#E2E8F6] px-5 flex items-center justify-between gap-4">
+              {/* Left: Sidebar Toggle & Slide Counter */}
+              <div className="flex items-center gap-3">
+                {!sidebarOpen && (
+                  <button
+                    type="button"
+                    onClick={() => setSidebarOpen(true)}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-[#E2E8F6] text-xs text-slate-600 hover:text-[#3559E0] hover:border-[#3559E0]/50 cursor-pointer"
+                  >
+                    <PanelLeftOpen className="w-3.5 h-3.5" />
+                    <span>目录</span>
+                  </button>
+                )}
+
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={goPrev}
+                    disabled={safeIndex === 0}
+                    className="p-1.5 rounded border border-[#E2E8F6] text-[#262E5C] hover:bg-[#F7F9FE] disabled:opacity-35 cursor-pointer"
+                    aria-label="上一页"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+                  <span className="px-2.5 text-xs font-mono-num font-bold text-[#262E5C]">
+                    {String(currentSlide.displayNumber ?? currentSlide.id).padStart(2, '0')} /{' '}
+                    {String(totalSlides).padStart(2, '0')}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={goNext}
+                    disabled={safeIndex === totalSlides - 1}
+                    className="p-1.5 rounded border border-[#E2E8F6] text-[#262E5C] hover:bg-[#F7F9FE] disabled:opacity-35 cursor-pointer"
+                    aria-label="下一页"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
+
+                {/* Thin progress scrubber */}
+                <div className="hidden md:flex items-center gap-1 ml-2">
+                  {slides.map((s, idx) => (
                     <button
                       key={s.id}
                       type="button"
                       onClick={() => setCurrentIndex(idx)}
-                      className={`w-full text-left px-2.5 py-2 rounded transition-colors cursor-pointer flex items-start gap-2.5 ${
-                        active
-                          ? 'bg-[#EEF3FE] text-[#262E5C] border border-[#C9D8FC] shadow-2xs'
-                          : 'text-[#22284E] border border-transparent hover:bg-[#F7F9FE]'
+                      title={`P${String(s.displayNumber ?? s.id).padStart(2, '0')} ${s.shortTitle}`}
+                      className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                        idx === safeIndex
+                          ? 'w-5 bg-[#E66F33]'
+                          : idx < safeIndex
+                            ? 'w-2 bg-[#3559E0]/45'
+                            : 'w-2 bg-[#DCE4F5] hover:bg-[#3559E0]/30'
                       }`}
-                    >
-                      <span
-                        className={`text-[11px] font-mono-num font-bold shrink-0 mt-0.5 ${
-                          active ? 'text-[#E66F33]' : 'text-[#3559E0]/75'
-                        }`}
-                      >
-                        {String(s.displayNumber ?? s.id).padStart(2, '0')}
-                      </span>
-                      <div className="min-w-0 flex-1">
-                        <div className="text-xs font-semibold truncate">{s.shortTitle}</div>
-                        <div
-                          className={`text-[10px] truncate mt-0.5 ${
-                            active ? 'text-[#3559E0]' : 'text-slate-400'
-                          }`}
-                        >
-                          {s.chapterLabel}
-                        </div>
-                      </div>
-                    </button>
-                  );
-                })}
+                    />
+                  ))}
+                </div>
               </div>
-            </aside>
-          )}
 
-          {/* Center 16:9 Presentation Stage Container (True 1280x720 Proportional PPT Scaling) */}
-          <div
-            ref={stageRef}
-            className={`flex-1 min-w-0 flex flex-col items-center justify-center relative overflow-hidden ${
-              isFullscreen ? 'bg-[#1D234A] p-3' : 'p-4'
-            }`}
-          >
-            {/* Scaled 16:9 Frame Container */}
-            <div
-              key={`${edition}-${currentSlide.id}`}
-              className="animate-slide-reveal relative shrink-0 shadow-lg border border-[#DCE4F5] rounded overflow-hidden bg-white"
-              style={{
-                width: `${BASE_SLIDE_WIDTH * stageScale}px`,
-                height: `${BASE_SLIDE_HEIGHT * stageScale}px`,
-              }}
-            >
-              <div
-                style={{
-                  width: `${BASE_SLIDE_WIDTH}px`,
-                  height: `${BASE_SLIDE_HEIGHT}px`,
-                  transform: `scale(${stageScale})`,
-                  transformOrigin: 'top left',
-                }}
-              >
-                <SlideRenderer slide={currentSlide} totalSlides={totalSlides} />
-              </div>
-            </div>
-
-            {/* Floating Fullscreen Minimal Control Bar */}
-            {isFullscreen && (
-              <div className="fixed bottom-4 left-1/2 -translate-x-1/2 bg-[#263175]/95 text-white px-4 py-2 rounded-md border border-white/20 shadow-xl flex items-center gap-4 opacity-25 hover:opacity-100 transition-opacity">
+              {/* Right: Presenter & Review Tools */}
+              <div className="flex items-center gap-2">
                 <button
                   type="button"
-                  onClick={goPrev}
-                  disabled={safeIndex === 0}
-                  className="p-1 disabled:opacity-30 hover:text-[#FF9B6A] cursor-pointer"
-                  aria-label="上一页"
+                  onClick={() => setOverviewOpen(true)}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-[#E2E8F6] text-xs font-medium text-[#262E5C] hover:border-[#3559E0] hover:text-[#3559E0] cursor-pointer"
                 >
-                  <ChevronLeft className="w-4 h-4" />
+                  <Grid className="w-3.5 h-3.5" />
+                  <span>总览 (G)</span>
                 </button>
-                <span className="text-xs font-mono-num font-semibold">
-                  {String(currentSlide.displayNumber ?? currentSlide.id).padStart(2, '0')} / {String(totalSlides).padStart(2, '0')}
-                </span>
+
                 <button
                   type="button"
-                  onClick={goNext}
-                  disabled={safeIndex === totalSlides - 1}
-                  className="p-1 disabled:opacity-30 hover:text-[#FF9B6A] cursor-pointer"
-                  aria-label="下一页"
+                  onClick={() => setNotesOpen((prev) => !prev)}
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border text-xs font-medium cursor-pointer transition-colors ${
+                    notesOpen
+                      ? 'bg-[#3559E0] text-white border-[#3559E0]'
+                      : 'border-[#E2E8F6] text-[#262E5C] hover:border-[#3559E0] hover:text-[#3559E0]'
+                  }`}
                 >
-                  <ChevronRight className="w-4 h-4" />
+                  <Mic className="w-3.5 h-3.5" />
+                  <span>演讲备注 (N)</span>
                 </button>
-                <span className="h-3.5 w-px bg-white/20" />
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCurriculumTab('syllabus');
+                    setCurriculumOpen(true);
+                  }}
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border text-xs font-semibold cursor-pointer transition-colors ${
+                    curriculumOpen
+                      ? 'bg-[#3559E0] text-white border-[#3559E0]'
+                      : 'border-[#3559E0]/30 bg-[#F7F9FE] text-[#3559E0] hover:bg-[#EEF3FE]'
+                  }`}
+                >
+                  <BookOpen className="w-3.5 h-3.5" />
+                  <span>课程总纲 (C)</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleRequestFeedback}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-[#E66F33]/35 bg-[#FFF8F4] text-xs font-semibold text-[#C8531A] hover:bg-[#FFF0E6] cursor-pointer"
+                  title="登录后按编号快速提交本方案修改意见 (R)"
+                >
+                  <ClipboardList className="w-3.5 h-3.5 text-[#E66F33]" />
+                  <span>修改指导 (R)</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleRequestDownload}
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border text-xs font-semibold cursor-pointer transition-colors ${
+                    exportOpen
+                      ? 'bg-[#E66F33] text-white border-[#E66F33]'
+                      : 'border-[#3559E0]/35 bg-[#EEF3FE] text-[#3559E0] hover:bg-[#E1EAFF]'
+                  }`}
+                  title="登录后导出 16:9 无变形 PDF 或 PowerPoint PPTX (E)"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>导出 PDF / PPT (E)</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setViewModeOverride('mobile')}
+                  className="p-1.5 rounded border border-[#E2E8F6] text-slate-500 hover:border-[#3559E0] hover:text-[#3559E0] cursor-pointer"
+                  title="体验手机端横屏预览与快捷提意见模式"
+                >
+                  <Smartphone className="w-3.5 h-3.5" />
+                </button>
+
                 <button
                   type="button"
                   onClick={toggleFullscreen}
-                  className="inline-flex items-center gap-1 text-xs text-[#C7D8FF] hover:text-white cursor-pointer"
+                  className="p-1.5 rounded border border-[#E2E8F6] text-[#262E5C] hover:border-[#3559E0] hover:text-[#3559E0] cursor-pointer"
+                  title="全屏演示 (F)"
                 >
-                  <Minimize2 className="w-3.5 h-3.5" />
-                  <span>退出全屏</span>
+                  <Maximize2 className="w-3.5 h-3.5" />
                 </button>
               </div>
-            )}
-          </div>
-        </div>
+            </footer>
+          )}
 
-        {/* Collapsible Speaker Notes Panel */}
-        {!isFullscreen && (
-          <SpeakerNotesPanel
-            open={notesOpen}
-            onClose={() => setNotesOpen(false)}
-            slide={currentSlide}
-            noteValue={activeNote}
-            onNoteChange={handleNoteChange}
-            onResetNote={handleResetNote}
-            isCustomized={customNotes[currentSlide.id] !== undefined}
+          {/* Desktop Drawers & Modals */}
+          <RevisionGuideDrawer
+            open={revisionOpen && isAuthenticated}
+            onClose={() => setRevisionOpen(false)}
+            currentSlide={currentSlide}
+            slides={slides}
+            onOpenAdminFeedback={() => openAdminConsole('feedback', edition)}
           />
-        )}
 
-        {/* Bottom Workspace Toolbar */}
-        {!isFullscreen && (
-          <footer className="shrink-0 h-12 bg-white border-t border-[#E2E8F6] px-5 flex items-center justify-between gap-4">
-            {/* Left: Sidebar Toggle & Slide Counter */}
-            <div className="flex items-center gap-3">
-              {!sidebarOpen && (
-                <button
-                  type="button"
-                  onClick={() => setSidebarOpen(true)}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-[#E2E8F6] text-xs text-slate-600 hover:text-[#3559E0] hover:border-[#3559E0]/50 cursor-pointer"
-                >
-                  <PanelLeftOpen className="w-3.5 h-3.5" />
-                  <span>目录</span>
-                </button>
-              )}
+          <OverviewGridModal
+            open={overviewOpen}
+            onClose={() => setOverviewOpen(false)}
+            currentSlideId={currentSlide.id}
+            onSelectSlide={jumpToSlideId}
+            slides={slides}
+            chapters={chapters}
+          />
 
-              <div className="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={goPrev}
-                  disabled={currentIndex === 0}
-                  className="p-1.5 rounded border border-[#E2E8F6] text-[#262E5C] hover:bg-[#F7F9FE] disabled:opacity-35 cursor-pointer"
-                  aria-label="上一页"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-                <span className="px-2.5 text-xs font-mono-num font-bold text-[#262E5C]">
-                  {String(currentSlide.displayNumber ?? currentSlide.id).padStart(2, '0')} / {String(totalSlides).padStart(2, '0')}
-                </span>
-                <button
-                  type="button"
-                  onClick={goNext}
-                  disabled={safeIndex === totalSlides - 1}
-                  className="p-1.5 rounded border border-[#E2E8F6] text-[#262E5C] hover:bg-[#F7F9FE] disabled:opacity-35 cursor-pointer"
-                  aria-label="下一页"
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-              </div>
+          <CurriculumAppendixModal
+            open={curriculumOpen}
+            initialTab={curriculumTab}
+            onClose={() => setCurriculumOpen(false)}
+          />
 
-              {/* Thin progress scrubber */}
-              <div className="hidden md:flex items-center gap-1 ml-2">
-                {slides.map((s, idx) => (
-                  <button
-                    key={s.id}
-                    type="button"
-                    onClick={() => setCurrentIndex(idx)}
-                    title={`P${String(s.displayNumber ?? s.id).padStart(2, '0')} ${s.shortTitle}`}
-                    className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                      idx === currentIndex
-                        ? 'w-5 bg-[#E66F33]'
-                        : idx < currentIndex
-                          ? 'w-2 bg-[#3559E0]/45'
-                          : 'w-2 bg-[#DCE4F5] hover:bg-[#3559E0]/30'
-                    }`}
-                  />
-                ))}
-              </div>
-            </div>
+          <ExportDeckModal
+            open={exportOpen && isAuthenticated}
+            onClose={() => setExportOpen(false)}
+            currentSlide={currentSlide}
+            slides={slides}
+            customNotes={customNotes}
+            onRequireReauth={() => {
+              setExportOpen(false);
+              requestAuth('download', () => setExportOpen(true));
+            }}
+            onOpenAdmin={() => openAdminConsole('accounts', 'all')}
+          />
+        </div>
+      )}
 
-            {/* Right: Secondary Presenter Tools */}
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setOverviewOpen(true)}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-[#E2E8F6] text-xs font-medium text-[#262E5C] hover:border-[#3559E0] hover:text-[#3559E0] cursor-pointer"
-              >
-                <Grid className="w-3.5 h-3.5" />
-                <span>总览 (G)</span>
-              </button>
+      {/* Shared Modals Available in Both Desktop & Mobile Views */}
+      <AuthGateModal
+        open={authOpen}
+        onClose={() => {
+          setAuthOpen(false);
+          pendingAuthCallbackRef.current = null;
+        }}
+        onSuccess={() => {
+          setAuthOpen(false);
+          const cb = pendingAuthCallbackRef.current;
+          pendingAuthCallbackRef.current = null;
+          if (cb) cb();
+        }}
+        purpose={authPurpose}
+      />
 
-              <button
-                type="button"
-                onClick={() => setNotesOpen((prev) => !prev)}
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border text-xs font-medium cursor-pointer transition-colors ${
-                  notesOpen
-                    ? 'bg-[#3559E0] text-white border-[#3559E0]'
-                    : 'border-[#E2E8F6] text-[#262E5C] hover:border-[#3559E0] hover:text-[#3559E0]'
-                }`}
-              >
-                <Mic className="w-3.5 h-3.5" />
-                <span>演讲备注 (N)</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setCurriculumTab('syllabus');
-                  setCurriculumOpen(true);
-                }}
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border text-xs font-semibold cursor-pointer transition-colors ${
-                  curriculumOpen
-                    ? 'bg-[#3559E0] text-white border-[#3559E0]'
-                    : 'border-[#3559E0]/30 bg-[#F7F9FE] text-[#3559E0] hover:bg-[#EEF3FE]'
-                }`}
-              >
-                <BookOpen className="w-3.5 h-3.5" />
-                <span>课程总纲 (C)</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setRevisionOpen(true)}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-[#E66F33]/35 bg-[#FFF8F4] text-xs font-semibold text-[#C8531A] hover:bg-[#FFF0E6] cursor-pointer"
-              >
-                <ClipboardList className="w-3.5 h-3.5 text-[#E66F33]" />
-                <span>修改指导 (R)</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={handleRequestDownload}
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border text-xs font-semibold cursor-pointer transition-colors ${
-                  exportOpen
-                    ? 'bg-[#E66F33] text-white border-[#E66F33]'
-                    : 'border-[#3559E0]/35 bg-[#EEF3FE] text-[#3559E0] hover:bg-[#E1EAFF]'
-                }`}
-                title="登录后导出 16:9 无变形 PDF 或 PowerPoint PPTX (E)"
-              >
-                <Download className="w-3.5 h-3.5" />
-                <span>导出 PDF / PPT (E)</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={toggleFullscreen}
-                className="p-1.5 rounded border border-[#E2E8F6] text-[#262E5C] hover:border-[#3559E0] hover:text-[#3559E0] cursor-pointer"
-                title="全屏演示 (F)"
-              >
-                <Maximize2 className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          </footer>
-        )}
-
-        {/* Drawers & Modals */}
-        <RevisionGuideDrawer
-          open={revisionOpen}
-          onClose={() => setRevisionOpen(false)}
-          currentSlide={currentSlide}
-        />
-
-        <OverviewGridModal
-          open={overviewOpen}
-          onClose={() => setOverviewOpen(false)}
-          currentSlideId={currentSlide.id}
-          onSelectSlide={jumpToSlideId}
-          slides={slides}
-          chapters={chapters}
-        />
-
-        <CurriculumAppendixModal
-          open={curriculumOpen}
-          initialTab={curriculumTab}
-          onClose={() => setCurriculumOpen(false)}
-        />
-
-        <ExportDeckModal
-          open={exportOpen && isAuthenticated}
-          onClose={() => setExportOpen(false)}
-          currentSlide={currentSlide}
-          slides={slides}
-          customNotes={customNotes}
-          onRequireReauth={() => {
-            setExportOpen(false);
-            setAuthOpen(true);
-          }}
-          onOpenAdmin={() => setAdminOpen(true)}
-        />
-
-        <AuthGateModal
-          open={authOpen}
-          onClose={() => setAuthOpen(false)}
-          onSuccess={() => {
-            setAuthOpen(false);
-            setExportOpen(true);
-          }}
-          purpose="download"
-        />
-
-        <AdminAccountModal open={adminOpen} onClose={() => setAdminOpen(false)} />
-      </div>
+      <AdminAccountModal
+        open={adminOpen}
+        onClose={() => setAdminOpen(false)}
+        initialTab={adminInitialTab}
+        initialEditionFilter={adminInitialEdition}
+      />
 
       {/* Landscape 16:9 Print / PDF Export Container (rendered only after authorized login) */}
       {isAuthenticated && (
@@ -771,7 +885,9 @@ function AppWorkspace() {
 export default function App() {
   return (
     <AuthProvider>
-      <AppWorkspace />
+      <FeedbackProvider>
+        <AppWorkspace />
+      </FeedbackProvider>
     </AuthProvider>
   );
 }

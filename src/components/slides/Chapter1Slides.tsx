@@ -26,7 +26,7 @@ export const Slide01Cover: React.FC = () => {
         <div className="flex items-center gap-4 text-xs font-mono-num text-[#DCE5FF] tracking-wider">
           <span>
             {isUniversity
-              ? '2026年12月 ｜ 雄安高校产教融合专版 V1.0'
+              ? '2026年12月 ｜ 雄安高校产教融合专版 V1.1'
               : isXiongan
                 ? '2026年12月 ｜ 雄安示范标准建设版'
                 : '2026年12月 ｜ 重庆专项汇报版'}
