@@ -92,7 +92,7 @@ function AppWorkspace() {
   const editionMeta = EDITION_META[edition];
 
   const [currentIndex, setCurrentIndex] = useState<number>(0);
-  const [sidebarOpen, setSidebarOpen] = useState<boolean>(true);
+  const [sidebarOpen, setSidebarOpen] = useState<boolean>(false);
   const [notesOpen, setNotesOpen] = useState<boolean>(false);
   const [revisionOpen, setRevisionOpen] = useState<boolean>(false);
   const [overviewOpen, setOverviewOpen] = useState<boolean>(false);
@@ -131,8 +131,12 @@ function AppWorkspace() {
   }, [requestAuth]);
 
   const handleRequestFeedback = useCallback(() => {
+    if (revisionOpen && isAuthenticated) {
+      setRevisionOpen(false);
+      return;
+    }
     requestAuth('feedback', () => setRevisionOpen(true));
-  }, [requestAuth]);
+  }, [isAuthenticated, requestAuth, revisionOpen]);
 
   const openAdminConsole = useCallback(
     (tab: AdminTab = 'feedback', editionFilter: DeckEdition | 'all' = 'all') => {
@@ -172,6 +176,8 @@ function AppWorkspace() {
   const totalSlides = slides.length;
   const safeIndex = Math.min(currentIndex, Math.max(0, totalSlides - 1));
   const currentSlide = slides[safeIndex] ?? slides[0];
+  const prevSlide = safeIndex > 0 ? slides[safeIndex - 1] : null;
+  const nextSlide = safeIndex < totalSlides - 1 ? slides[safeIndex + 1] : null;
 
   useEffect(() => {
     if (currentIndex >= totalSlides) {
@@ -190,6 +196,17 @@ function AppWorkspace() {
   const jumpToSlideId = useCallback(
     (slideId: number) => {
       const idx = slides.findIndex((s) => s.id === slideId);
+      if (idx !== -1) setCurrentIndex(idx);
+    },
+    [slides]
+  );
+
+  const jumpToSlideRef = useCallback(
+    (slideRef: string) => {
+      const match = slideRef.match(/^P(\d+)$/i);
+      if (!match) return;
+      const num = parseInt(match[1], 10);
+      const idx = slides.findIndex((s) => (s.displayNumber ?? s.id) === num);
       if (idx !== -1) setCurrentIndex(idx);
     },
     [slides]
@@ -219,12 +236,12 @@ function AppWorkspace() {
 
     const updateScale = () => {
       const rect = el.getBoundingClientRect();
-      const padX = isFullscreen ? 24 : 36;
+      const padX = isFullscreen ? 24 : 164;
       const padY = isFullscreen ? 24 : 32;
       const availW = Math.max(320, rect.width - padX);
       const availH = Math.max(180, rect.height - padY);
       const nextScale = Math.min(availW / BASE_SLIDE_WIDTH, availH / BASE_SLIDE_HEIGHT);
-      setStageScale(Math.max(0.35, Number(nextScale.toFixed(4))));
+      setStageScale(Math.max(0.32, Number(nextScale.toFixed(4))));
     };
 
     updateScale();
@@ -235,7 +252,7 @@ function AppWorkspace() {
       ro.disconnect();
       window.removeEventListener('resize', updateScale);
     };
-  }, [isFullscreen, sidebarOpen, notesOpen, showMobileUI]);
+  }, [isFullscreen, sidebarOpen, notesOpen, revisionOpen, isAuthenticated, showMobileUI]);
 
   useEffect(() => {
     const handleFsChange = () => {
@@ -272,13 +289,18 @@ function AppWorkspace() {
         return;
       }
 
-      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+        if (!overviewOpen && !curriculumOpen && !exportOpen && !authOpen && !adminOpen) {
+          e.preventDefault();
+          goNext();
+        }
+      } else if (e.key === ' ') {
         if (!overviewOpen && !revisionOpen && !curriculumOpen && !exportOpen && !authOpen && !adminOpen) {
           e.preventDefault();
           goNext();
         }
       } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
-        if (!overviewOpen && !revisionOpen && !curriculumOpen && !exportOpen && !authOpen && !adminOpen) {
+        if (!overviewOpen && !curriculumOpen && !exportOpen && !authOpen && !adminOpen) {
           e.preventDefault();
           goPrev();
         }
@@ -554,95 +576,213 @@ function AppWorkspace() {
           )}
 
           {/* Main Workspace Body */}
-          <div className="flex-1 min-h-0 flex overflow-hidden">
-            {/* Collapsible Left Slide Outline Rail */}
-            {!isFullscreen && sidebarOpen && (
-              <aside className="w-60 shrink-0 bg-white border-r border-[var(--ed-border)] flex flex-col overflow-hidden">
-                <div className="px-4 py-2.5 border-b border-[var(--ed-border)] flex items-center justify-between bg-[var(--ed-subtle)]">
-                  <span className="text-[11px] font-bold text-[var(--ed-ink)] tracking-wider">
-                    汇报目录（共 {totalSlides} 页）
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setSidebarOpen(false)}
-                    className="p-1 text-slate-400 hover:text-[#2B50D8] cursor-pointer"
-                    title="收起左侧目录"
-                  >
-                    <PanelLeftClose className="w-4 h-4" />
-                  </button>
-                </div>
-                <div className="flex-1 overflow-y-auto py-2 px-2 space-y-1">
-                  {slides.map((s, idx) => {
-                    const active = idx === safeIndex;
-                    return (
+          <div className="flex-1 min-h-0 flex overflow-hidden relative">
+            {/* Collapsible Left Slide Outline Rail + Prominent Vertical-Midpoint Toggle Handle */}
+            {!isFullscreen && (
+              <div className="relative shrink-0 flex h-full z-20">
+                <aside
+                  className={`bg-white border-r border-[var(--ed-border)] flex flex-col overflow-hidden transition-[width] duration-200 ease-out ${
+                    sidebarOpen
+                      ? 'w-60 opacity-100'
+                      : 'w-0 border-r-0 opacity-0 pointer-events-none'
+                  }`}
+                  aria-hidden={!sidebarOpen}
+                >
+                  <div className="w-60 shrink-0 h-full flex flex-col">
+                    <div className="px-4 py-2.5 border-b border-[var(--ed-border)] flex items-center justify-between bg-[var(--ed-subtle)]">
+                      <span className="text-[11px] font-bold text-[var(--ed-ink)] tracking-wider">
+                        汇报目录（共 {totalSlides} 页）
+                      </span>
                       <button
-                        key={s.id}
                         type="button"
-                        onClick={() => setCurrentIndex(idx)}
-                        className={`w-full text-left px-2.5 py-2 rounded-[5px] transition-colors cursor-pointer flex items-start gap-2.5 ${
-                          active
-                            ? edition === 'university'
-                              ? 'bg-[#F4F1E9] text-[#1B254A] border border-[#DFD9CD]'
-                              : edition === 'chongqing'
-                                ? 'bg-[#F4F5F7] text-[#161B2E] border border-[#DCDFE6] border-l-2 border-l-[#E66F33]'
-                                : 'bg-[#EEF3FE] text-[#1B2446] border border-[#C9D8FC]'
-                            : 'text-[var(--ed-ink)] border border-transparent hover:bg-[var(--ed-subtle)]'
-                        }`}
+                        onClick={() => setSidebarOpen(false)}
+                        className="p-1 text-slate-400 hover:text-[#2B50D8] cursor-pointer"
+                        title="收起左侧目录"
                       >
-                        <span
-                          className={`text-[11px] font-mono-num font-bold shrink-0 mt-0.5 ${
-                            active ? 'text-[#E66F33]' : 'text-[#2B50D8]/75'
-                          }`}
-                        >
-                          {String(s.displayNumber ?? s.id).padStart(2, '0')}
-                        </span>
-                        <div className="min-w-0 flex-1">
-                          <div className="text-xs font-semibold truncate">{s.shortTitle}</div>
-                          <div
-                            className={`text-[10px] truncate mt-0.5 ${
+                        <PanelLeftClose className="w-4 h-4" />
+                      </button>
+                    </div>
+                    <div className="flex-1 overflow-y-auto py-2 px-2 space-y-1">
+                      {slides.map((s, idx) => {
+                        const active = idx === safeIndex;
+                        return (
+                          <button
+                            key={s.id}
+                            type="button"
+                            onClick={() => setCurrentIndex(idx)}
+                            className={`w-full text-left px-2.5 py-2 rounded-[5px] transition-colors cursor-pointer flex items-start gap-2.5 ${
                               active
                                 ? edition === 'university'
-                                  ? 'text-[#6B665D]'
-                                  : 'text-[#2B50D8]'
-                                : 'text-slate-400'
+                                  ? 'bg-[#F4F1E9] text-[#1B254A] border border-[#DFD9CD]'
+                                  : edition === 'chongqing'
+                                    ? 'bg-[#F4F5F7] text-[#161B2E] border border-[#DCDFE6] border-l-2 border-l-[#E66F33]'
+                                    : 'bg-[#EEF3FE] text-[#1B2446] border border-[#C9D8FC]'
+                                : 'text-[var(--ed-ink)] border border-transparent hover:bg-[var(--ed-subtle)]'
                             }`}
                           >
-                            {s.chapterLabel}
-                          </div>
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-              </aside>
+                            <span
+                              className={`text-[11px] font-mono-num font-bold shrink-0 mt-0.5 ${
+                                active ? 'text-[#E66F33]' : 'text-[#2B50D8]/75'
+                              }`}
+                            >
+                              {String(s.displayNumber ?? s.id).padStart(2, '0')}
+                            </span>
+                            <div className="min-w-0 flex-1">
+                              <div className="text-xs font-semibold truncate">{s.shortTitle}</div>
+                              <div
+                                className={`text-[10px] truncate mt-0.5 ${
+                                  active
+                                    ? edition === 'university'
+                                      ? 'text-[#6B665D]'
+                                      : 'text-[#2B50D8]'
+                                    : 'text-slate-400'
+                                }`}
+                              >
+                                {s.chapterLabel}
+                              </div>
+                            </div>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </aside>
+
+                {/* Prominent Vertical Midpoint Collapse/Expand Handle */}
+                <button
+                  type="button"
+                  onClick={() => setSidebarOpen((prev) => !prev)}
+                  title={sidebarOpen ? '收起左侧汇报目录' : '展开左侧汇报目录'}
+                  aria-label={sidebarOpen ? '收起左侧汇报目录' : '展开左侧汇报目录'}
+                  aria-expanded={sidebarOpen}
+                  className={`absolute top-1/2 -translate-y-1/2 left-full -ml-px z-30 group flex flex-col items-center justify-center gap-1.5 w-7 py-3.5 rounded-r-lg border border-l-0 shadow-md hover:shadow-lg transition-all cursor-pointer ${
+                    sidebarOpen
+                      ? 'bg-white border-[#C9D8FC] text-[#2B50D8] hover:bg-[#2B50D8] hover:text-white'
+                      : 'bg-[#2B50D8] border-[#2B50D8] text-white hover:bg-[#1F3EB8]'
+                  }`}
+                >
+                  {sidebarOpen ? (
+                    <ChevronLeft className="w-4 h-4 stroke-[2.5] transition-transform group-hover:-translate-x-0.5" />
+                  ) : (
+                    <ChevronRight className="w-4 h-4 stroke-[2.5] transition-transform group-hover:translate-x-0.5" />
+                  )}
+                  <span className="text-[10px] font-bold leading-none [writing-mode:vertical-rl] tracking-widest">
+                    {sidebarOpen ? '收起' : '目录'}
+                  </span>
+                </button>
+              </div>
             )}
 
             {/* Center 16:9 Presentation Stage Container */}
             <div
               ref={stageRef}
-              className={`flex-1 min-w-0 flex flex-col items-center justify-center relative overflow-hidden ${
-                isFullscreen ? 'bg-[#101526] p-3' : 'p-4'
+              className={`flex-1 min-w-0 flex items-center justify-center relative overflow-hidden ${
+                isFullscreen ? 'bg-[#101526] p-3' : 'py-4 pl-10 pr-4'
               }`}
             >
-              <div
-                key={`${edition}-${currentSlide.id}`}
-                className="animate-slide-reveal relative shrink-0 shadow-md border border-[var(--ed-border)] rounded-[4px] overflow-hidden bg-white"
-                style={{
-                  width: `${BASE_SLIDE_WIDTH * stageScale}px`,
-                  height: `${BASE_SLIDE_HEIGHT * stageScale}px`,
-                }}
-              >
+              <div className="flex items-center justify-center gap-3 shrink-0">
+                {/* Floating Left Previous Slide Button (Workspace Mode) */}
+                {!isFullscreen && (
+                  <div className="relative group shrink-0">
+                    <button
+                      type="button"
+                      onClick={goPrev}
+                      disabled={!prevSlide}
+                      aria-label="上一页"
+                      title={
+                        prevSlide
+                          ? `上一页 (←)：P${String(prevSlide.displayNumber ?? prevSlide.id).padStart(2, '0')} ${prevSlide.shortTitle}`
+                          : '已是第一页'
+                      }
+                      className="w-10 h-10 rounded-full bg-white/95 border border-[#C9D8FC] text-[#1B2446] hover:bg-[#2B50D8] hover:border-[#2B50D8] hover:text-white shadow-md hover:shadow-lg hover:scale-105 active:scale-95 transition-all flex items-center justify-center cursor-pointer disabled:opacity-25 disabled:pointer-events-none"
+                    >
+                      <ChevronLeft className="w-5 h-5 stroke-[2.25]" />
+                    </button>
+                    {prevSlide && (
+                      <div className="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-150 absolute left-0 top-full mt-2 z-30 whitespace-nowrap rounded-md bg-[#1B254A] text-white px-2.5 py-1.5 text-[11px] shadow-lg">
+                        <span className="text-[#93B4FF] font-mono-num font-bold mr-1">
+                          P{String(prevSlide.displayNumber ?? prevSlide.id).padStart(2, '0')}
+                        </span>
+                        <span>{prevSlide.shortTitle}</span>
+                        <span className="ml-1.5 text-slate-300 text-[10px]">←</span>
+                      </div>
+                    )}
+                  </div>
+                )}
+
                 <div
+                  key={`${edition}-${currentSlide.id}`}
+                  className="animate-slide-reveal relative shrink-0 shadow-md border border-[var(--ed-border)] rounded-[4px] overflow-hidden bg-white"
                   style={{
-                    width: `${BASE_SLIDE_WIDTH}px`,
-                    height: `${BASE_SLIDE_HEIGHT}px`,
-                    transform: `scale(${stageScale})`,
-                    transformOrigin: 'top left',
+                    width: `${BASE_SLIDE_WIDTH * stageScale}px`,
+                    height: `${BASE_SLIDE_HEIGHT * stageScale}px`,
                   }}
                 >
-                  <SlideRenderer slide={currentSlide} totalSlides={totalSlides} />
+                  <div
+                    style={{
+                      width: `${BASE_SLIDE_WIDTH}px`,
+                      height: `${BASE_SLIDE_HEIGHT}px`,
+                      transform: `scale(${stageScale})`,
+                      transformOrigin: 'top left',
+                    }}
+                  >
+                    <SlideRenderer slide={currentSlide} totalSlides={totalSlides} />
+                  </div>
                 </div>
+
+                {/* Floating Right Next Slide Button (Workspace Mode) */}
+                {!isFullscreen && (
+                  <div className="relative group shrink-0">
+                    <button
+                      type="button"
+                      onClick={goNext}
+                      disabled={!nextSlide}
+                      aria-label="下一页"
+                      title={
+                        nextSlide
+                          ? `下一页 (→)：P${String(nextSlide.displayNumber ?? nextSlide.id).padStart(2, '0')} ${nextSlide.shortTitle}`
+                          : '已是最后一页'
+                      }
+                      className="w-10 h-10 rounded-full bg-white/95 border border-[#C9D8FC] text-[#1B2446] hover:bg-[#2B50D8] hover:border-[#2B50D8] hover:text-white shadow-md hover:shadow-lg hover:scale-105 active:scale-95 transition-all flex items-center justify-center cursor-pointer disabled:opacity-25 disabled:pointer-events-none"
+                    >
+                      <ChevronRight className="w-5 h-5 stroke-[2.25]" />
+                    </button>
+                    {nextSlide && (
+                      <div className="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-150 absolute right-0 top-full mt-2 z-30 whitespace-nowrap rounded-md bg-[#1B254A] text-white px-2.5 py-1.5 text-[11px] shadow-lg">
+                        <span className="text-[#FF9B6A] font-mono-num font-bold mr-1">
+                          P{String(nextSlide.displayNumber ?? nextSlide.id).padStart(2, '0')}
+                        </span>
+                        <span>{nextSlide.shortTitle}</span>
+                        <span className="ml-1.5 text-slate-300 text-[10px]">→</span>
+                      </div>
+                    )}
+                  </div>
+                )}
               </div>
+
+              {/* Floating Fullscreen Side Prev/Next Edge Buttons */}
+              {isFullscreen && (
+                <>
+                  <button
+                    type="button"
+                    onClick={goPrev}
+                    disabled={!prevSlide}
+                    aria-label="上一页"
+                    className="fixed left-4 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-full bg-[#1B254A]/80 hover:bg-[#2B50D8] text-white border border-white/20 shadow-xl flex items-center justify-center opacity-20 hover:opacity-100 transition-all cursor-pointer disabled:opacity-0 disabled:pointer-events-none"
+                  >
+                    <ChevronLeft className="w-6 h-6" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={goNext}
+                    disabled={!nextSlide}
+                    aria-label="下一页"
+                    className="fixed right-4 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-full bg-[#1B254A]/80 hover:bg-[#2B50D8] text-white border border-white/20 shadow-xl flex items-center justify-center opacity-20 hover:opacity-100 transition-all cursor-pointer disabled:opacity-0 disabled:pointer-events-none"
+                  >
+                    <ChevronRight className="w-6 h-6" />
+                  </button>
+                </>
+              )}
 
               {/* Floating Fullscreen Minimal Control Bar */}
               {isFullscreen && (
@@ -681,6 +821,22 @@ function AppWorkspace() {
                 </div>
               )}
             </div>
+
+            {/* Right Docked Non-Blocking Feedback Collector Panel (review while flipping slides) */}
+            {!isFullscreen && (
+              <RevisionGuideDrawer
+                open={revisionOpen && isAuthenticated}
+                onClose={() => setRevisionOpen(false)}
+                currentSlide={currentSlide}
+                slides={slides}
+                onPrevSlide={goPrev}
+                onNextSlide={goNext}
+                canGoPrev={safeIndex > 0}
+                canGoNext={safeIndex < totalSlides - 1}
+                onSelectSlideRef={jumpToSlideRef}
+                onOpenAdminFeedback={() => openAdminConsole('feedback', edition)}
+              />
+            )}
           </div>
 
           {/* Collapsible Speaker Notes Panel */}
@@ -800,10 +956,18 @@ function AppWorkspace() {
                 <button
                   type="button"
                   onClick={handleRequestFeedback}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-[#E66F33]/35 bg-[#FFF8F4] text-xs font-semibold text-[#C8531A] hover:bg-[#FFF0E6] cursor-pointer"
-                  title="登录后按编号快速提交本方案修改意见 (R)"
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border text-xs font-semibold cursor-pointer transition-colors ${
+                    revisionOpen && isAuthenticated
+                      ? 'bg-[#E66F33] text-white border-[#E66F33]'
+                      : 'border-[#E66F33]/35 bg-[#FFF8F4] text-[#C8531A] hover:bg-[#FFF0E6]'
+                  }`}
+                  title="打开/收起右侧边看边提修改意见栏 (R)"
                 >
-                  <ClipboardList className="w-3.5 h-3.5 text-[#E66F33]" />
+                  <ClipboardList
+                    className={`w-3.5 h-3.5 ${
+                      revisionOpen && isAuthenticated ? 'text-white' : 'text-[#E66F33]'
+                    }`}
+                  />
                   <span>修改指导 (R)</span>
                 </button>
 
@@ -842,14 +1006,7 @@ function AppWorkspace() {
             </footer>
           )}
 
-          {/* Desktop Drawers & Modals */}
-          <RevisionGuideDrawer
-            open={revisionOpen && isAuthenticated}
-            onClose={() => setRevisionOpen(false)}
-            currentSlide={currentSlide}
-            slides={slides}
-            onOpenAdminFeedback={() => openAdminConsole('feedback', edition)}
-          />
+          {/* Desktop Modals */}
 
           <OverviewGridModal
             open={overviewOpen}
