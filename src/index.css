@@ -3,29 +3,78 @@
 @layer base {
   :root {
     --font-display: 'Plus Jakarta Sans', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    --font-serif-editorial: 'Noto Serif SC', 'Songti SC', 'STSong', 'Source Han Serif SC', Georgia, serif;
     --font-body: 'Noto Sans SC', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-    /* Refined & Softened Digitwin Corporate Color System (Executive Light-Airy Calibration) */
-    --brand-blue: #3559E0;
+    /* Core Digitwin Corporate Identity (Shared across all 3 editions) */
+    --brand-blue: #2B50D8;
     --brand-orange: #E66F33;
-    --brand-dark: #323D7A;
-    --brand-purple: #7862E8;
-    --brand-gradient: linear-gradient(135deg, #3559E0 0%, #7862E8 52%, #E66F33 100%);
+    --brand-dark: #1E2854;
 
-    /* Airy Cool Indigo-Tinted Neutrals (<4% saturation) */
-    --surface-canvas: #F5F7FC;
-    --surface-slide: #FFFFFF;
-    --surface-subtle: #F7F9FE;
-    --surface-orange-tint: #FFF8F4;
-    --border-hairline: #E2E8F6;
-    --ink-primary: #22284E;
+    /* Default shadcn-calibrated neutral tokens (Xiong'an Blueprint · Slate base) */
+    --ed-workspace: #F4F6FA;
+    --ed-canvas: #FFFFFF;
+    --ed-surface: #FFFFFF;
+    --ed-subtle: #F7F9FC;
+    --ed-border: #DDE3EE;
+    --ed-ink: #1B2446;
+    --ed-muted: #5A647B;
+    --ed-primary: #2B50D8;
+    --ed-accent: #E66F33;
+    --ed-heading-font: var(--font-display);
+    --ed-radius: 6px;
+  }
+
+  /* Edition 1: 雄安标准版 — 国家示范 · 精密工程蓝图风 (shadcn slate base) */
+  [data-edition="xiongan"] {
+    --ed-workspace: #F4F6FA;
+    --ed-canvas: #FFFFFF;
+    --ed-surface: #FFFFFF;
+    --ed-subtle: #F6F8FC;
+    --ed-border: #D9E1EE;
+    --ed-ink: #1B2446;
+    --ed-muted: #58637C;
+    --ed-primary: #2B50D8;
+    --ed-accent: #E66F33;
+    --ed-heading-font: var(--font-display);
+    --ed-radius: 6px;
+  }
+
+  /* Edition 2: 重庆专版 — 智造产城 · 工业画册叙事风 (shadcn zinc base) */
+  [data-edition="chongqing"] {
+    --ed-workspace: #F3F4F6;
+    --ed-canvas: #FCFCFD;
+    --ed-surface: #FFFFFF;
+    --ed-subtle: #F4F5F7;
+    --ed-border: #DCDFE6;
+    --ed-ink: #161B2E;
+    --ed-muted: #555C6E;
+    --ed-primary: #2B4ED0;
+    --ed-accent: #E66F33;
+    --ed-heading-font: var(--font-display);
+    --ed-radius: 3px;
+  }
+
+  /* Edition 3: 雄安高校版 — 学术白皮书 · 典雅院系专刊风 (shadcn stone warm-paper base) */
+  [data-edition="university"] {
+    --ed-workspace: #F2EFE9;
+    --ed-canvas: #FCFBF7;
+    --ed-surface: #FFFFFF;
+    --ed-subtle: #F4F1E9;
+    --ed-border: #DFD9CD;
+    --ed-ink: #1A2342;
+    --ed-muted: #5C5952;
+    --ed-primary: #2547BD;
+    --ed-accent: #CC5B24;
+    --ed-heading-font: var(--font-serif-editorial);
+    --ed-radius: 4px;
   }
 
   body {
     font-family: var(--font-body);
-    color: var(--ink-primary);
-    background-color: var(--surface-canvas);
+    color: var(--ed-ink);
+    background-color: var(--ed-workspace);
   }
 
   h1, h2, h3, h4 {
@@ -39,23 +88,87 @@
   font-variant-numeric: tabular-nums;
 }
 
+.font-serif-editorial {
+  font-family: var(--font-serif-editorial);
+}
+
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
+/* Restraint-calibrated brand rule (replaces generic blue-purple-orange AI rainbow) */
 .bg-digitwin-gradient {
-  background: linear-gradient(90deg, #3559E0 0%, #7862E8 55%, #E66F33 100%);
+  background: linear-gradient(90deg, #1E2854 0%, #2B50D8 72%, #E66F33 100%);
 }
 
 .bg-digitwin-gradient-diag {
-  background: linear-gradient(135deg, #3559E0 0%, #7862E8 52%, #E66F33 100%);
+  background: linear-gradient(135deg, #1E2854 0%, #2B50D8 68%, #E66F33 100%);
+}
+
+/*
+ * Edition-wide subtle surface & typographic calibration inside 1280x720 slides:
+ * Preserves exact layout geometry while allowing every chapter slide to inherit
+ * each edition's distinctive paper tone, border warmth, and corner discipline.
+ */
+[data-edition="university"] .slide-stage-body h2,
+[data-edition="university"] .slide-editorial-heading {
+  font-family: var(--font-serif-editorial);
+  letter-spacing: -0.01em;
+}
+
+[data-edition="university"] .slide-stage-body [class*="bg-[#F7F9FE]"],
+[data-edition="university"] .slide-stage-body [class*="bg-[#F5F7FC]"],
+[data-edition="university"] .slide-stage-body [class*="bg-slate-50"] {
+  background-color: #F5F2EA;
+}
+
+[data-edition="university"] .slide-stage-body [class*="bg-[#EEF3FE]"] {
+  background-color: #EFECE3;
+}
+
+[data-edition="university"] .slide-stage-body [class*="border-[#E2E8F6]"],
+[data-edition="university"] .slide-stage-body [class*="border-[#DCE4F5]"],
+[data-edition="university"] .slide-stage-body [class*="border-[#D8E2F8]"],
+[data-edition="university"] .slide-stage-body [class*="border-slate-200"] {
+  border-color: #DFD9CD;
+}
+
+[data-edition="university"] .slide-stage-body [class*="bg-[#262E5C]"],
+[data-edition="university"] .slide-stage-body [class*="bg-[#323D7A]"] {
+  background-color: #1B254A;
+}
+
+/* Chongqing Industrial Zinc Calibration: crisper corners & graphite-zinc borders */
+[data-edition="chongqing"] .slide-stage-body [class*="rounded-lg"],
+[data-edition="chongqing"] .slide-stage-body [class*="rounded-md"] {
+  border-radius: 3px;
+}
+
+[data-edition="chongqing"] .slide-stage-body [class*="bg-[#F7F9FE]"],
+[data-edition="chongqing"] .slide-stage-body [class*="bg-[#F5F7FC]"] {
+  background-color: #F4F5F7;
+}
+
+[data-edition="chongqing"] .slide-stage-body [class*="border-[#E2E8F6]"],
+[data-edition="chongqing"] .slide-stage-body [class*="border-[#DCE4F5]"] {
+  border-color: #DCDFE6;
+}
+
+[data-edition="chongqing"] .slide-stage-body [class*="bg-[#262E5C]"],
+[data-edition="chongqing"] .slide-stage-body [class*="bg-[#323D7A]"] {
+  background-color: #161C33;
+}
+
+/* Xiong'an Standard Blueprint Calibration: sharp slate hairlines */
+[data-edition="xiongan"] .slide-stage-body [class*="border-[#E2E8F6]"] {
+  border-color: #D9E1EE;
 }
 
 /* Smooth slide entrance transition */
 @keyframes slideReveal {
   from {
     opacity: 0;
-    transform: translateY(5px);
+    transform: translateY(4px);
   }
   to {
     opacity: 1;
@@ -64,7 +177,7 @@
 }
 
 .animate-slide-reveal {
-  animation: slideReveal 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: slideReveal 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -84,12 +197,12 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #CFD8EE;
+  background: #CBD5E1;
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #9AAAD4;
+  background: #94A3B8;
 }
 
 /* Hide web-only interactive overlays during off-screen PDF / PPTX snapshot export */

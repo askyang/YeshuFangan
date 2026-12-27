@@ -1,7 +1,13 @@
 {
+  "regions": ["hkg1"],
+  "functions": {
+    "api/*.ts": {
+      "maxDuration": 15
+    }
+  },
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/((?!api/).*)",
       "destination": "/index.html"
     }
   ]

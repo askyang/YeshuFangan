@@ -939,7 +939,7 @@ export const Slide20ChongqingBlueprint: React.FC = () => {
 };
 
 export const Slide21Closing: React.FC<{ totalSlides?: number }> = ({ totalSlides = 20 }) => {
-  const { isXiongan, isUniversity } = useDeckEdition();
+  const { edition, isXiongan, isUniversity } = useDeckEdition();
 
   const actions = isUniversity
     ? [
@@ -1004,32 +1004,137 @@ export const Slide21Closing: React.FC<{ totalSlides?: number }> = ({ totalSlides
           },
         ];
 
+  /* ==========================================================================
+   * 1. UNIVERSITY EDITION — Light Archival Academic Monograph Closing
+   * ======================================================================== */
+  if (isUniversity) {
+    return (
+      <div
+        data-edition={edition}
+        className="relative w-full h-full flex flex-col justify-between p-10 xl:p-12 overflow-hidden bg-[#FAF8F2] text-[#1B254A]"
+      >
+        <div className="absolute top-0 inset-x-0 h-[3px] bg-[#1B254A]" />
+        <div className="absolute top-[5px] inset-x-0 h-px bg-[#CC5B24]/70" />
+
+        <DualCityBackdrop variant="closing" />
+
+        {/* Masthead */}
+        <div className="relative z-10 flex items-center justify-between border-b border-[#DCD5C7] pb-4">
+          <div className="flex items-center gap-2.5 text-xs tracking-[0.14em] text-[#4C4A44] font-semibold">
+            <Compass className="w-4 h-4 text-[#CC5B24]" />
+            <span>雄安高校合作推进倡议 · ACADEMIC COLLABORATION PLAN</span>
+          </div>
+          <div className="flex items-center gap-3.5 text-xs font-mono-num text-[#5C5952]">
+            <span>
+              P.{String(totalSlides).padStart(2, '0')} / {String(totalSlides).padStart(2, '0')}
+            </span>
+            <div className="pl-3.5 border-l border-[#DCD5C7] flex items-center">
+              <img
+                src="/assets/aistudio/__logo1_d5ea5564.png"
+                alt="Digitwin 孪数科技"
+                className="h-[32px] w-auto object-contain select-none"
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Center Editorial Statement + 3 Monograph Action Cards */}
+        <div className="relative z-10 my-auto">
+          <h2 className="font-serif-editorial text-3xl xl:text-[36px] font-bold text-[#1B254A] leading-tight">
+            携手雄安首批4所疏解高校，打通科研与产业最后一公里
+            <br />
+            <span className="text-[#2547BD]">共建“实践 · 联合研发 · 师资 · 就业”四维产教融合标杆</span>
+          </h2>
+          <div className="flex items-center gap-2 my-5">
+            <span className="w-12 h-[2px] bg-[#CC5B24]" />
+            <span className="w-24 h-px bg-[#1B254A]/35" />
+          </div>
+          <p className="text-sm xl:text-[15px] text-[#55524B] max-w-3xl leading-relaxed">
+            全面向四所高校开放已投运的设备、场景、存储、基地与培训五大共享资源，以央国企真实产业难题牵引高水平校企联合研发，让每一次真机实训与科研攻关都直通高质量育人与名企就业。
+          </p>
+
+          <div className="grid grid-cols-3 gap-5 mt-7">
+            {actions.map((act, idx) => {
+              const Icon = act.icon;
+              return (
+                <div
+                  key={act.num}
+                  className="bg-white border border-[#DFD9CD] rounded-[4px] p-5 flex flex-col justify-between relative overflow-hidden"
+                >
+                  <div
+                    className={`absolute top-0 inset-x-0 h-[2px] ${
+                      idx === 1 ? 'bg-[#CC5B24]' : 'bg-[#2547BD]'
+                    }`}
+                  />
+                  <div>
+                    <div className="flex items-center justify-between mb-3">
+                      <span
+                        className={`text-xs font-bold font-mono-num tracking-wider ${
+                          idx === 1 ? 'text-[#CC5B24]' : 'text-[#2547BD]'
+                        }`}
+                      >
+                        STEP {act.num}
+                      </span>
+                      <Icon className="w-4 h-4 text-[#1B254A]/65" />
+                    </div>
+                    <h3 className="font-serif-editorial text-[16px] font-bold text-[#1B254A] leading-snug">
+                      {act.title}
+                    </h3>
+                    <p className="text-xs text-[#5C5952] mt-2 leading-relaxed">{act.desc}</p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Bottom Signature */}
+        <div className="relative z-10 pt-4 border-t border-[#DCD5C7] flex items-center justify-between text-xs text-[#5C5952]">
+          <div className="font-semibold text-[#1B254A]">汇报完毕 · 敬请各位校领导与专家老师指导</div>
+          <div className="font-mono-num">
+            2026年12月 ｜ 具身智能训练场 · 雄安高校产教融合合作方案（V1.1）
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  /* ==========================================================================
+   * 2. XIONG'AN STANDARD & CHONGQING SPECIAL — Distinct Dark Closings
+   * ======================================================================== */
+  const isCQ = !isXiongan;
+
   return (
-    <div className="relative w-full h-full flex flex-col justify-between p-10 xl:p-12 overflow-hidden bg-[#323D7A]">
-      {/* Bespoke Digitwin luminous Dual-City Architectural Wireframe matching Cover */}
+    <div
+      data-edition={edition}
+      className={`relative w-full h-full flex flex-col justify-between p-10 xl:p-12 overflow-hidden text-white ${
+        isCQ ? 'bg-[#101526]' : 'bg-[#141D40]'
+      }`}
+    >
+      <div className="absolute top-0 inset-x-0 h-[3px] bg-[#2B50D8]" />
+      <div className={`absolute top-0 left-0 h-[3px] bg-[#E66F33] ${isCQ ? 'w-72' : 'w-36'}`} />
+
       <DualCityBackdrop variant="closing" />
 
       {/* Top Bar */}
       <div className="relative z-10 flex items-center justify-between border-b border-white/15 pb-4">
-        <div className="flex items-center gap-2.5 text-xs tracking-widest text-[#C7D4FF] font-medium">
+        <div className="flex items-center gap-2.5 text-xs tracking-[0.15em] text-[#C8D7FA] font-medium">
           <Compass className="w-4 h-4 text-[#E66F33]" />
           <span>
-            {isUniversity
-              ? "雄安高校合作推进倡议 · XIONG'AN UNIVERSITIES COLLABORATION PLAN"
-              : isXiongan
-                ? '合作倡议与近期推进建议 · REGIONAL REPLICATION PLAN'
-                : '合作倡议与近期推进建议 · ACTION PLAN FOR CHONGQING'}
+            {isXiongan
+              ? '合作倡议与近期推进建议 · REGIONAL REPLICATION PLAN'
+              : '合作倡议与近期推进建议 · ACTION PLAN FOR CHONGQING'}
           </span>
         </div>
-        <div className="flex items-center gap-3.5 text-xs font-mono-num text-[#C7D4FF]">
+        <div className="flex items-center gap-3.5 text-xs font-mono-num text-[#C8D7FA]">
           <span>
             {String(totalSlides).padStart(2, '0')} / {String(totalSlides).padStart(2, '0')}
           </span>
-          <div className="bg-white/95 rounded-md px-2.5 py-1 shadow-md border border-white/40 flex items-center justify-center">
+          <div className="bg-white rounded-[3px] px-2.5 py-1 flex items-center justify-center">
             <img
               src="/assets/aistudio/__logo1_d5ea5564.png"
               alt="Digitwin 孪数科技"
-              className="h-[34px] w-auto object-contain select-none"
+              className="h-[32px] w-auto object-contain select-none"
             />
           </div>
         </div>
@@ -1037,35 +1142,34 @@ export const Slide21Closing: React.FC<{ totalSlides?: number }> = ({ totalSlides
 
       {/* Center Message */}
       <div className="relative z-10 my-auto">
-        <h2 className="text-3xl xl:text-[38px] font-bold text-white leading-tight">
-          {isUniversity ? (
-            <>
-              携手雄安首批4所疏解高校，打通科研与产业最后一公里
-              <br />
-              <span className="text-[#B8CAFF]">共建“实践 · 联合研发 · 师资 · 就业”四维产教融合标杆</span>
-            </>
-          ) : isXiongan ? (
-            <>
-              以雄安已验证之标准，赋能全国重点产业区域
-              <br />
-              <span className="text-[#B8CAFF]">共建标准化、可复制的国家具身智能训练场</span>
-            </>
-          ) : (
-            <>
-              以雄安已验证之标准，赴重庆制造之沃土
-              <br />
-              <span className="text-[#B8CAFF]">共建国家具身智能训练场“雄安—重庆”南北双核</span>
-            </>
+        <div className={isCQ ? 'pl-5 border-l-[3px] border-[#E66F33]' : ''}>
+          <h2 className="text-3xl xl:text-[37px] font-bold text-white leading-tight">
+            {isXiongan ? (
+              <>
+                以雄安已验证之标准，赋能全国重点产业区域
+                <br />
+                <span className="text-[#B8CEFF]">共建标准化、可复制的国家具身智能训练场</span>
+              </>
+            ) : (
+              <>
+                以雄安已验证之标准，赴重庆制造之沃土
+                <br />
+                <span className="text-[#CBD8FF]">共建国家具身智能训练场“雄安—重庆”南北双核</span>
+              </>
+            )}
+          </h2>
+          {!isCQ && (
+            <div className="flex items-center gap-1.5 my-5">
+              <span className="w-10 h-[3px] bg-[#E66F33]" />
+              <span className="w-24 h-[3px] bg-[#2B50D8]" />
+            </div>
           )}
-        </h2>
-        <div className="w-24 h-1.5 bg-digitwin-gradient my-5 rounded-full" />
-        <p className="text-sm xl:text-base text-[#D5DDF8]/90 max-w-3xl">
-          {isUniversity
-            ? '全面向四所高校开放已投运的设备、场景、存储、基地与培训五大共享资源，以央国企真实产业难题牵引高水平校企联合研发，让每一次真机实训与科研攻关都直通高质量育人与名企就业。'
-            : isXiongan
+          <p className={`text-sm xl:text-base text-[#D3DCF6]/85 max-w-3xl ${isCQ ? 'mt-4' : ''}`}>
+            {isXiongan
               ? '一套经过雄安实景投运验证的标准化生产系统、一座安全可控的 OPC 具身数据可信底座、一条“育人—留人—服产—聚产”自造血闭环——助力区域抢占具身智能新质生产力战略制高点。'
               : '一套经过实景投运验证的标准化生产系统、一座安全可控的 OPC 具身数据可信底座、一条“育人—留人—服产—聚产”自造血闭环——助力重庆抢占全国具身智能新质生产力战略制高点。'}
-        </p>
+          </p>
+        </div>
 
         {/* Three Immediate Action Cards */}
         <div className="grid grid-cols-3 gap-5 mt-8">
@@ -1074,17 +1178,21 @@ export const Slide21Closing: React.FC<{ totalSlides?: number }> = ({ totalSlides
             return (
               <div
                 key={act.num}
-                className="bg-[#1F2760]/70 backdrop-blur-[3px] border border-white/20 rounded-md p-5 flex flex-col justify-between"
+                className={`p-5 flex flex-col justify-between ${
+                  isCQ
+                    ? 'bg-[#161D36]/95 border border-white/15 border-t-2 border-t-[#E66F33] rounded-[3px]'
+                    : 'bg-[#19244E]/90 border border-[#344A8F]/60 rounded-md'
+                }`}
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
-                    <span className="text-lg font-bold font-mono-num text-[#E66F33]">
+                    <span className="text-sm font-bold font-mono-num tracking-wider text-[#F4935E]">
                       STEP {act.num}
                     </span>
-                    <Icon className="w-5 h-5 text-[#9FB4FF]" />
+                    <Icon className="w-4 h-4 text-[#9BB7FA]" />
                   </div>
-                  <h3 className="text-base font-bold text-white">{act.title}</h3>
-                  <p className="text-xs text-[#D5DDF8]/85 mt-2 leading-relaxed">{act.desc}</p>
+                  <h3 className="text-[15.5px] font-bold text-white leading-snug">{act.title}</h3>
+                  <p className="text-xs text-[#D0DAF5]/82 mt-2 leading-relaxed">{act.desc}</p>
                 </div>
               </div>
             );
@@ -1093,14 +1201,12 @@ export const Slide21Closing: React.FC<{ totalSlides?: number }> = ({ totalSlides
       </div>
 
       {/* Bottom Closing Signature */}
-      <div className="relative z-10 pt-4 border-t border-white/15 flex items-center justify-between text-xs text-[#C7D4FF]">
-        <div className="font-semibold text-white">汇报完毕 · 敬请各位领导与老师指导</div>
-        <div className="font-mono-num text-[#B8CAFF]">
-          {isUniversity
-            ? '2026年12月 ｜ 具身智能训练场 · 雄安高校产教融合合作方案（V1.1）'
-            : isXiongan
-              ? '2026年12月 ｜ 具身智能训练场标准建设与运营方案（雄安示范 → 区域复制）'
-              : '2026年12月 ｜ 具身智能训练场产品与重庆落地汇报方案'}
+      <div className="relative z-10 pt-4 border-t border-white/15 flex items-center justify-between text-xs text-[#C8D7FA]">
+        <div className="font-semibold text-white">汇报完毕 · 敬请各位领导指导</div>
+        <div className="font-mono-num text-[#9BB7FA]">
+          {isXiongan
+            ? '2026年12月 ｜ 具身智能训练场标准建设与运营方案（雄安示范 → 区域复制）'
+            : '2026年12月 ｜ 具身智能训练场产品与重庆落地汇报方案'}
         </div>
       </div>
     </div>

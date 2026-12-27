@@ -4,143 +4,281 @@ import { DualCityBackdrop } from '../DualCityBackdrop';
 import { useDeckEdition } from '../../context/DeckEditionContext';
 
 export const Slide01Cover: React.FC = () => {
-  const { isXiongan, isUniversity } = useDeckEdition();
+  const { edition, isXiongan, isUniversity } = useDeckEdition();
 
+  /* ==========================================================================
+   * 1. UNIVERSITY EDITION — Light Archival Academic Monograph Cover
+   * ======================================================================== */
+  if (isUniversity) {
+    return (
+      <div
+        data-edition={edition}
+        className="relative w-full h-full flex flex-col justify-between p-10 xl:p-12 overflow-hidden bg-[#FAF8F2] text-[#1B254A]"
+      >
+        {/* Top Academic Double-Hairline Bar */}
+        <div className="absolute top-0 inset-x-0 h-[3px] bg-[#1B254A]" />
+        <div className="absolute top-[5px] inset-x-0 h-px bg-[#CC5B24]/70" />
+
+        <DualCityBackdrop variant="cover" />
+
+        {/* Masthead */}
+        <div className="relative z-10 flex items-center justify-between border-b border-[#DCD5C7] pb-4">
+          <div className="flex items-center gap-2.5 text-xs tracking-[0.14em] text-[#4C4A44] font-semibold">
+            <span className="inline-block w-2 h-2 bg-[#CC5B24]" />
+            <span>雄安新区首批疏解高校 · 具身智能产教融合合作方案</span>
+          </div>
+          <div className="flex items-center gap-4 text-xs font-mono-num text-[#5C5952] tracking-wider">
+            <span>2026.12 ｜ 雄安高校专版 V1.1</span>
+            <div className="pl-3.5 border-l border-[#DCD5C7] flex items-center">
+              <img
+                src="/assets/aistudio/__logo1_d5ea5564.png"
+                alt="Digitwin 孪数科技"
+                className="h-[34px] w-auto object-contain select-none"
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Left-Aligned Monumental Academic Serif Headline */}
+        <div className="relative z-10 my-auto max-w-[720px]">
+          <p className="text-[11px] font-semibold tracking-[0.22em] text-[#2547BD] mb-3.5 font-mono-num uppercase">
+            EMBODIED AI INDUSTRY-EDUCATION FUSION · ACADEMIC EDITION
+          </p>
+          <h1 className="font-serif-editorial text-[42px] xl:text-[48px] font-bold tracking-tight text-[#1B254A] leading-[1.18]">
+            具身智能训练场
+            <br />
+            <span className="text-[#2547BD]">雄安高校产教融合合作方案</span>
+          </h1>
+          <div className="flex items-center gap-2 my-6">
+            <span className="w-12 h-[2px] bg-[#CC5B24]" />
+            <span className="w-24 h-px bg-[#1B254A]/35" />
+          </div>
+          <p className="text-[17px] xl:text-[18px] text-[#1B254A] font-semibold leading-relaxed">
+            面向北京交通大学 · 北京科技大学 · 北京林业大学 · 中国地质大学（北京）雄安校区
+          </p>
+          <p className="mt-2.5 text-[13.5px] text-[#55524B] max-w-[660px] leading-relaxed">
+            以已投运的「设备 · 场景 · 存储 · 基地 · 培训」五大共享资源，精准对接高校实习实训、科研课题与算力需求，打通校企联合研发与央国企高质量就业出口
+          </p>
+        </div>
+
+        {/* Bottom 4-Column Academic Monograph Catalog Table */}
+        <div className="relative z-10 grid grid-cols-4 border-t border-b border-[#D5CEBF] bg-[#FAF8F2]/90 py-3.5">
+          <div className="pr-4 border-r border-[#DFD9CD]">
+            <div className="text-[10.5px] font-mono-num tracking-wider text-[#6E6A61] mb-1">
+              01 · 我方五大核心资源
+            </div>
+            <div className="text-[15px] font-bold text-[#1B254A]">设备·场景·存储·基地·培训</div>
+            <div className="text-[11px] text-[#5C5952] mt-0.5">7万㎡基地+1000㎡实景已投运</div>
+          </div>
+          <div className="px-4 border-r border-[#DFD9CD]">
+            <div className="text-[10.5px] font-mono-num tracking-wider text-[#6E6A61] mb-1">
+              02 · 高校四大刚需
+            </div>
+            <div className="text-[15px] font-bold text-[#1B254A]">实习·实训·课题·算力</div>
+            <div className="text-[11px] text-[#5C5952] mt-0.5">免重资产自建 · 数量质量并重</div>
+          </div>
+          <div className="px-4 border-r border-[#DFD9CD]">
+            <div className="text-[10.5px] font-mono-num tracking-wider text-[#6E6A61] mb-1">
+              03 · 三大校企合作模式
+            </div>
+            <div className="text-[15px] font-bold text-[#1B254A]">实践 · 研发 · 硕博讲师</div>
+            <div className="text-[11px] text-[#5C5952] mt-0.5">高阶实训 · 联合课题 · 双师共建</div>
+          </div>
+          <div className="pl-4">
+            <div className="text-[10.5px] font-mono-num tracking-wider text-[#6E6A61] mb-1">
+              04 · 高质量就业出口
+            </div>
+            <div className="text-[15px] font-bold text-[#CC5B24]">央国企 & 500强直通</div>
+            <div className="text-[11px] text-[#5C5952] mt-0.5">真实产线联合研发 · 定向实习录用</div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  /* ==========================================================================
+   * 2. XIONG'AN STANDARD EDITION — Matte Architectural Blueprint Cover
+   * ======================================================================== */
+  if (isXiongan) {
+    return (
+      <div
+        data-edition={edition}
+        className="relative w-full h-full flex flex-col justify-between p-10 xl:p-12 overflow-hidden bg-[#141D40] text-white"
+      >
+        <div className="absolute top-0 inset-x-0 h-[3px] bg-[#2B50D8]" />
+        <div className="absolute top-0 left-0 w-36 h-[3px] bg-[#E66F33]" />
+
+        <DualCityBackdrop variant="cover" />
+
+        {/* Top Institutional Blueprint Bar */}
+        <div className="relative z-10 flex items-center justify-between border-b border-white/15 pb-4">
+          <div className="flex items-center gap-3 text-xs tracking-[0.16em] text-[#C8D7FA] font-medium">
+            <span className="inline-block w-2 h-2 bg-[#E66F33]" />
+            <span>国家具身智能战略 · 雄安示范 → 区域复制</span>
+          </div>
+          <div className="flex items-center gap-4 text-xs font-mono-num text-[#C8D7FA] tracking-wider">
+            <span>2026年12月 ｜ 雄安示范标准建设版</span>
+            <div className="bg-white rounded px-2.5 py-1 border border-white/30 flex items-center justify-center">
+              <img
+                src="/assets/aistudio/__logo1_d5ea5564.png"
+                alt="Digitwin 孪数科技"
+                className="h-[32px] w-auto object-contain select-none"
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Main Hero Headline */}
+        <div className="relative z-10 my-auto max-w-[740px]">
+          <p className="text-[11px] font-semibold tracking-[0.22em] text-[#8EB0FF] mb-3 font-mono-num">
+            EMBODIED AI TRAINING FIELD · XIONG&apos;AN FLAGSHIP STANDARD
+          </p>
+          <h1 className="text-4xl xl:text-[46px] font-bold tracking-tight text-white leading-[1.16]">
+            具身智能训练场
+            <br />
+            <span className="text-[#B8CEFF]">雄安建设与运营标准方案</span>
+          </h1>
+          <div className="flex items-center gap-1.5 my-6">
+            <span className="w-10 h-[3px] bg-[#E66F33]" />
+            <span className="w-24 h-[3px] bg-[#2B50D8]" />
+          </div>
+          <p className="text-lg xl:text-[19px] text-white/95 font-medium leading-relaxed">
+            训人 · 训机器 · 训模型 —— 以可信高质量数据集为核心的训练场生产系统
+          </p>
+          <p className="mt-2.5 text-sm text-[#CDD9F7]/85 max-w-[680px] leading-relaxed">
+            基于雄安新区已投运旗舰范式，沉淀可模块化复制的实景载体、56门课程与可信数据底座，跑通“培训人 → 留下人 → 服务产业 → 聚集产业”高质量聚产闭环
+          </p>
+        </div>
+
+        {/* Bottom 4-Column Architectural Spec Strip */}
+        <div className="relative z-10 grid grid-cols-4 gap-6 pt-4 border-t border-white/20">
+          <div>
+            <div className="text-[10.5px] font-mono-num text-[#8EB0FF] mb-1">01 · 旗舰样板底座</div>
+            <div className="text-[15.5px] font-bold font-mono-num text-white">7万㎡ / 1000㎡核心</div>
+            <div className="text-[11px] text-[#C8D7FA]/80 mt-0.5">多形态异构本体 · 已实景投运</div>
+          </div>
+          <div className="border-l border-white/15 pl-5">
+            <div className="text-[10.5px] font-mono-num text-[#8EB0FF] mb-1">02 · 确权加密平台</div>
+            <div className="text-[15.5px] font-bold text-white">OPC数据可信空间</div>
+            <div className="text-[11px] text-[#C8D7FA]/80 mt-0.5">采集即加密 · 平台不见明文</div>
+          </div>
+          <div className="border-l border-white/15 pl-5">
+            <div className="text-[10.5px] font-mono-num text-[#8EB0FF] mb-1">03 · 实景生态共建</div>
+            <div className="text-[15.5px] font-bold font-mono-num text-white">7大行业已落位</div>
+            <div className="text-[11px] text-[#C8D7FA]/80 mt-0.5">央国企与世界500强联合实训</div>
+          </div>
+          <div className="border-l border-white/15 pl-5">
+            <div className="text-[10.5px] font-mono-num text-[#8EB0FF] mb-1">04 · 标准快建周期</div>
+            <div className="text-[15.5px] font-bold font-mono-num text-[#F4935E]">90天标准复刻</div>
+            <div className="text-[11px] text-[#C8D7FA]/80 mt-0.5">雄安示范引领 · 模块化区域复制</div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  /* ==========================================================================
+   * 3. CHONGQING SPECIAL EDITION — Obsidian-Zinc Industrial Editorial Cover
+   * ======================================================================== */
   return (
-    <div className="relative w-full h-full flex flex-col justify-between p-10 xl:p-12 overflow-hidden bg-[#263175]">
-      {/* Airier Digitwin luminous Architectural Wireframe */}
+    <div
+      data-edition={edition}
+      className="relative w-full h-full flex flex-col justify-between p-10 xl:p-12 overflow-hidden bg-[#101526] text-white"
+    >
+      {/* Crisp Dual-Tone Industrial Top Bar (Orange Dominant Lead) */}
+      <div className="absolute top-0 inset-x-0 h-[3px] bg-[#2B4ED0]" />
+      <div className="absolute top-0 left-0 w-72 h-[3px] bg-[#E66F33]" />
+
       <DualCityBackdrop variant="cover" />
 
-      {/* Top institutional & Digitwin brand bar */}
+      {/* Top Industrial Header */}
       <div className="relative z-10 flex items-center justify-between border-b border-white/15 pb-4">
-        <div className="flex items-center gap-3 text-xs tracking-widest text-[#DCE5FF] font-medium">
-          <span className="inline-block w-2.5 h-2.5 bg-[#E66F33]" />
-          <span>
-            {isUniversity
-              ? '雄安新区首批疏解高校 · 具身智能产教融合合作方案'
-              : isXiongan
-                ? '国家具身智能战略 · 雄安示范 → 区域复制'
-                : '国家具身智能战略 · 雄安示范 → 重庆复制'}
-          </span>
+        <div className="flex items-center gap-3 text-xs tracking-[0.16em] text-slate-200 font-semibold">
+          <span className="inline-block w-3 h-3 bg-[#E66F33]" />
+          <span>国家具身智能战略 · 雄安示范 → 重庆复制</span>
         </div>
-        <div className="flex items-center gap-4 text-xs font-mono-num text-[#DCE5FF] tracking-wider">
-          <span>
-            {isUniversity
-              ? '2026年12月 ｜ 雄安高校产教融合专版 V1.1'
-              : isXiongan
-                ? '2026年12月 ｜ 雄安示范标准建设版'
-                : '2026年12月 ｜ 重庆专项汇报版'}
-          </span>
-          <div className="bg-white/95 rounded-md px-2.5 py-1 shadow-md border border-white/40 flex items-center justify-center">
+        <div className="flex items-center gap-4 text-xs font-mono-num text-slate-300 tracking-wider">
+          <span>2026年12月 ｜ 重庆专项汇报版</span>
+          <div className="bg-white rounded-[3px] px-2.5 py-1 flex items-center justify-center">
             <img
               src="/assets/aistudio/__logo1_d5ea5564.png"
               alt="Digitwin 孪数科技"
-              className="h-[34px] w-auto object-contain select-none"
+              className="h-[32px] w-auto object-contain select-none"
             />
           </div>
         </div>
       </div>
 
-      {/* Main Hero Headline */}
-      <div className="relative z-10 my-auto max-w-4xl">
-        <p className="text-xs font-semibold tracking-[0.22em] text-[#B8CCFF] mb-3 font-mono-num">
-          {isUniversity
-            ? "EMBODIED AI INDUSTRY-EDUCATION FUSION · XIONG'AN UNIVERSITIES EDITION"
-            : isXiongan
-              ? "EMBODIED AI TRAINING FIELD · XIONG'AN FLAGSHIP STANDARD"
-              : 'EMBODIED AI TRAINING FIELD · NATIONAL DUAL-HUB ARCHITECTURE'}
+      {/* Main Industrial Editorial Headline with Bold Orange Structural Spine */}
+      <div className="relative z-10 my-auto max-w-[700px] pl-6 border-l-[3px] border-[#E66F33]">
+        <p className="text-[11px] font-semibold tracking-[0.22em] text-[#F4935E] mb-3 font-mono-num">
+          EMBODIED AI TRAINING FIELD · CHONGQING 33618 DUAL-HUB
         </p>
-        <h1 className="text-4xl xl:text-[46px] font-bold tracking-tight text-white leading-[1.16]">
-          {isUniversity ? (
-            <>
-              具身智能训练场
-              <br />
-              <span className="text-[#C7D8FF]">雄安高校产教融合合作方案</span>
-            </>
-          ) : isXiongan ? (
-            <>
-              具身智能训练场
-              <br />
-              <span className="text-[#C7D8FF]">雄安建设与运营标准方案</span>
-            </>
-          ) : (
-            <>
-              具身智能训练场产品与
-              <br />
-              <span className="text-[#C7D8FF]">重庆落地汇报方案</span>
-            </>
-          )}
+        <h1 className="text-4xl xl:text-[46px] font-bold tracking-tight text-white leading-[1.15]">
+          具身智能训练场产品与
+          <br />
+          <span className="text-[#CBD8FF]">重庆落地汇报方案</span>
         </h1>
-        <div className="w-24 h-1.5 bg-digitwin-gradient my-6 rounded-full" />
-        <p className="text-lg xl:text-xl text-white/95 font-medium leading-relaxed">
-          {isUniversity
-            ? '面向北京交通大学 · 北京科技大学 · 北京林业大学 · 中国地质大学（北京）雄安校区'
-            : '训人 · 训机器 · 训模型 —— 以可信高质量数据集为核心的训练场生产系统'}
+        <p className="mt-5 text-lg xl:text-[19px] text-white/95 font-medium leading-relaxed">
+          训人 · 训机器 · 训模型 —— 以可信高质量数据集为核心的训练场生产系统
         </p>
-        <p className="mt-2.5 text-sm text-[#E0E7FA]/90 max-w-3xl leading-relaxed">
-          {isUniversity
-            ? '以已投运的「设备 · 场景 · 存储 · 基地 · 培训」五大核心资源，精准对接高校实习实训、科研课题与算力需求，打通校企联合研发与央国企高质量就业出口'
-            : isXiongan
-              ? '基于雄安新区已投运旗舰范式，沉淀可模块化复制的实景载体、56门课程与可信数据底座，跑通“培训人 → 留下人 → 服务产业 → 聚集产业”高质量聚产闭环'
-              : '复制雄安新区已投运旗舰范式，锚定重庆“33618”现代制造业集群，跑通“培训人 → 留下人 → 服务产业 → 聚集产业”高质量聚产闭环'}
+        <p className="mt-2.5 text-sm text-slate-300/90 max-w-[640px] leading-relaxed">
+          复制雄安新区已投运旗舰范式，锚定重庆“33618”现代制造业集群，跑通“培训人 → 留下人 → 服务产业 → 聚集产业”高质量聚产闭环
         </p>
       </div>
 
-      {/* Bottom 4 Strategic Anchors */}
-      <div className="relative z-10 grid grid-cols-4 gap-5 pt-4 pb-2 px-5 -mx-4 rounded-md bg-[#1F2760]/55 backdrop-blur-[2px] border-t border-white/20">
-        {isUniversity ? (
-          <>
-            <div>
-              <div className="text-[11px] text-[#B8CCFF] mb-1">我方五大核心资源</div>
-              <div className="text-base font-bold text-white">设备·场景·存储·基地·培训</div>
-              <div className="text-[11px] text-[#DCE5FF]/85 mt-0.5">7万㎡基地+1000㎡实景已投运</div>
+      {/* Bottom Industrial Spec-Sheet 4-Column Bar */}
+      <div className="relative z-10 grid grid-cols-4 gap-4 pt-3">
+        {[
+          {
+            idx: 'SPEC / 01',
+            label: '旗舰样板底座',
+            val: '7万㎡ / 1000㎡核心',
+            sub: '多形态异构本体 · 已实景投运',
+            highlight: false,
+          },
+          {
+            idx: 'SPEC / 02',
+            label: '确权加密平台',
+            val: 'OPC数据可信空间',
+            sub: '采集即加密 · 平台不见明文',
+            highlight: false,
+          },
+          {
+            idx: 'SPEC / 03',
+            label: '实景生态共建',
+            val: '7大行业已落位',
+            sub: '央国企与世界500强联合实训',
+            highlight: false,
+          },
+          {
+            idx: 'SPEC / 04',
+            label: '重庆快建周期',
+            val: '90天标准复刻',
+            sub: '赋能“33618”集群与成渝双核',
+            highlight: true,
+          },
+        ].map((item) => (
+          <div
+            key={item.idx}
+            className={`border-t-2 pt-2.5 ${
+              item.highlight ? 'border-[#E66F33]' : 'border-white/25'
+            }`}
+          >
+            <div className="flex items-center justify-between text-[10px] font-mono-num text-slate-400 mb-1">
+              <span>{item.label}</span>
+              <span className={item.highlight ? 'text-[#F4935E]' : 'text-slate-500'}>{item.idx}</span>
             </div>
-            <div>
-              <div className="text-[11px] text-[#B8CCFF] mb-1">高校四大刚需</div>
-              <div className="text-base font-bold text-white">实习·实训·课题·算力</div>
-              <div className="text-[11px] text-[#DCE5FF]/85 mt-0.5">免重资产自建 · 数量质量并重</div>
+            <div
+              className={`text-[15.5px] font-bold font-mono-num ${
+                item.highlight ? 'text-[#F4935E]' : 'text-white'
+              }`}
+            >
+              {item.val}
             </div>
-            <div>
-              <div className="text-[11px] text-[#B8CCFF] mb-1">三大校企合作模式</div>
-              <div className="text-base font-bold text-white">实践 · 研发 · 硕博讲师</div>
-              <div className="text-[11px] text-[#DCE5FF]/85 mt-0.5">高阶实训 · 联合课题 · 双师共建</div>
-            </div>
-            <div>
-              <div className="text-[11px] text-[#B8CCFF] mb-1">高质量就业出口</div>
-              <div className="text-base font-bold font-mono-num text-[#FF9B6A]">央国企 & 500强直通</div>
-              <div className="text-[11px] text-[#DCE5FF]/85 mt-0.5">真实产线联合研发 · 定向实习录用</div>
-            </div>
-          </>
-        ) : (
-          <>
-            <div>
-              <div className="text-[11px] text-[#B8CCFF] mb-1">旗舰样板底座</div>
-              <div className="text-base font-bold font-mono-num text-white">
-                7万㎡ / 1000㎡核心
-              </div>
-              <div className="text-[11px] text-[#DCE5FF]/85 mt-0.5">多形态异构本体 · 已实景投运</div>
-            </div>
-            <div>
-              <div className="text-[11px] text-[#B8CCFF] mb-1">确权加密平台</div>
-              <div className="text-base font-bold text-white">OPC数据可信空间</div>
-              <div className="text-[11px] text-[#DCE5FF]/85 mt-0.5">采集即加密 · 平台不见明文</div>
-            </div>
-            <div>
-              <div className="text-[11px] text-[#B8CCFF] mb-1">实景生态共建</div>
-              <div className="text-base font-bold font-mono-num text-white">7大行业已落位</div>
-              <div className="text-[11px] text-[#DCE5FF]/85 mt-0.5">央国企与世界500强联合实训</div>
-            </div>
-            <div>
-              <div className="text-[11px] text-[#B8CCFF] mb-1">
-                {isXiongan ? '标准快建周期' : '重庆快建周期'}
-              </div>
-              <div className="text-base font-bold font-mono-num text-[#FF9B6A]">90天标准复刻</div>
-              <div className="text-[11px] text-[#DCE5FF]/85 mt-0.5">
-                {isXiongan ? '雄安示范引领 · 模块化区域复制' : '赋能“33618”集群与成渝双核'}
-              </div>
-            </div>
-          </>
-        )}
+            <div className="text-[11px] text-slate-300/80 mt-0.5">{item.sub}</div>
+          </div>
+        ))}
       </div>
     </div>
   );

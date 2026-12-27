@@ -8,6 +8,7 @@ import {
   FileSpreadsheet,
   KeyRound,
   Loader2,
+  Mail,
   Search,
   Shield,
   Trash2,
@@ -59,6 +60,7 @@ export const AdminAccountModal: React.FC<AdminAccountModalProps> = ({
     entries,
     projectRecordCount,
     unsyncedLocalCount,
+    sendTestNotificationEmail,
     updateFeedbackStatus,
     deleteFeedbackEntry,
     importFeedbackFile,
@@ -70,6 +72,7 @@ export const AdminAccountModal: React.FC<AdminAccountModalProps> = ({
   const [activeTab, setActiveTab] = useState<AdminTab>(initialTab);
   const [users, setUsers] = useState<AuthUser[]>([]);
   const [loading, setLoading] = useState(false);
+  const [testingEmail, setTestingEmail] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
 
@@ -556,6 +559,39 @@ export const AdminAccountModal: React.FC<AdminAccountModalProps> = ({
                       onChange={handleImportCsvFile}
                       className="hidden"
                     />
+
+                    <button
+                      type="button"
+                      disabled={testingEmail}
+                      onClick={async () => {
+                        setTestingEmail(true);
+                        setErrorMsg(null);
+                        setSuccessMsg(null);
+                        const targetEd: DeckEdition =
+                          editionFilter === 'all' ? 'xiongan' : editionFilter;
+                        const res = await sendTestNotificationEmail(targetEd);
+                        setTestingEmail(false);
+                        if (res.sent) {
+                          setSuccessMsg(
+                            res.message || '测试提醒邮件已成功发送，请前往 QQ / 谷歌邮箱查收。'
+                          );
+                        } else {
+                          setErrorMsg(
+                            res.message ||
+                              '邮件测试未发送，请确认已部署至 Vercel 并配置 163 SMTP 环境变量。'
+                          );
+                        }
+                      }}
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-semibold cursor-pointer disabled:opacity-50"
+                      title="通过 Vercel 服务端 163 SMTP 向您配置的 QQ / 谷歌邮箱发送一封测试邮件"
+                    >
+                      {testingEmail ? (
+                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                      ) : (
+                        <Mail className="w-3.5 h-3.5" />
+                      )}
+                      <span>测试邮件提醒</span>
+                    </button>
                   </div>
 
                   <div className="text-[11px] text-slate-500 tabular-nums">

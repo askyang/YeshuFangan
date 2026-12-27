@@ -389,63 +389,87 @@ function AppWorkspace() {
           onOpenAdmin={(tab, edFilter) => openAdminConsole(tab ?? 'feedback', edFilter ?? 'all')}
         />
       ) : (
-        <div className="no-print h-screen w-screen overflow-hidden flex flex-col bg-[#F5F7FC] text-[#22284E]">
-          {/* Soft Top Digitwin Brand Accent Line */}
-          {!isFullscreen && <div className="shrink-0 h-0.5 w-full bg-digitwin-gradient opacity-90" />}
-
-          {/* Strict 3-Zone Top Header Bar */}
+        <div
+          data-edition={edition}
+          className="no-print h-screen w-screen overflow-hidden flex flex-col bg-[var(--ed-workspace)] text-[var(--ed-ink)] transition-colors duration-200"
+        >
+          {/* Edition-Matched Crisp 2px Architectural Accent Rule (zero purple gradient) */}
           {!isFullscreen && (
-            <header className="shrink-0 h-14 bg-white border-b border-[#E2E8F6] px-5 flex items-center justify-between gap-5">
-              {/* Zone 1: Brand Wordmark + Edition Switcher */}
+            <div
+              className={`shrink-0 h-[2px] w-full relative ${
+                edition === 'university'
+                  ? 'bg-[#1B254A]'
+                  : edition === 'chongqing'
+                    ? 'bg-[#161C33]'
+                    : 'bg-[#2B50D8]'
+              }`}
+            >
+              <div
+                className={`h-full bg-[#E66F33] ${
+                  edition === 'chongqing' ? 'w-48' : edition === 'university' ? 'w-28' : 'w-20'
+                }`}
+              />
+            </div>
+          )}
+
+          {/* Strict 3-Zone Top Header Bar (shadcn clean hairline aesthetic) */}
+          {!isFullscreen && (
+            <header className="shrink-0 h-14 bg-white border-b border-[var(--ed-border)] px-5 flex items-center justify-between gap-5">
+              {/* Zone 1: Brand Wordmark + Minimalist shadcn Segmented Edition Switcher */}
               <div className="flex items-center gap-3 shrink-0 whitespace-nowrap">
                 <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 bg-[#E66F33] inline-block shrink-0" />
-                  <span className="text-sm font-bold tracking-tight text-[#262E5C]">
+                  <span
+                    className={`w-2 h-2 inline-block shrink-0 ${
+                      edition === 'university' ? 'bg-[#1B254A]' : 'bg-[#E66F33]'
+                    }`}
+                  />
+                  <span className="text-sm font-bold tracking-tight text-[#1B2446]">
                     {editionMeta.headerTitle}
                   </span>
                 </div>
 
                 <div
-                  className="inline-flex items-center bg-[#F3F6FD] border border-[#D8E2F8] rounded-md p-0.5"
+                  className="inline-flex items-center bg-slate-100/90 border border-slate-200/90 rounded-md p-0.5 gap-0.5"
                   role="group"
                   aria-label="汇报版本切换"
                 >
                   <button
                     type="button"
                     onClick={() => setEdition('xiongan')}
-                    className={`px-2.5 py-1 rounded text-[11px] font-bold transition-colors cursor-pointer ${
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[5px] text-[11px] font-semibold transition-all cursor-pointer ${
                       edition === 'xiongan'
-                        ? 'bg-[#3559E0] text-white shadow-2xs'
-                        : 'text-slate-600 hover:text-[#262E5C]'
+                        ? 'bg-white text-[#1B2446] shadow-2xs ring-1 ring-slate-200/90'
+                        : 'text-slate-500 hover:text-[#1B2446]'
                     }`}
-                    title="雄安标准版 V3.2：聚焦雄安标准建设方案，右下角显示「雄安示范 → 区域复制」"
+                    title="雄安标准版 V3.2：精密工程蓝图风，面向各省市政府与产业园区汇报"
                   >
-                    雄安标准版 V3.2
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#2B50D8]" />
+                    <span>雄安标准版 V3.2</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => setEdition('chongqing')}
-                    className={`inline-flex items-center gap-1 px-2.5 py-1 rounded text-[11px] font-bold transition-colors cursor-pointer ${
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[5px] text-[11px] font-semibold transition-all cursor-pointer ${
                       edition === 'chongqing'
-                        ? 'bg-[#E66F33] text-white shadow-2xs'
-                        : 'text-slate-600 hover:text-[#C8531A]'
+                        ? 'bg-white text-[#161B2E] shadow-2xs ring-1 ring-slate-200/90'
+                        : 'text-slate-500 hover:text-[#161B2E]'
                     }`}
-                    title="重庆专版 V3.2：可随时切换审阅或单独导出 PPT / PDF"
+                    title="重庆专版 V3.2：工业画册叙事风，聚焦重庆“33618”制造集群"
                   >
-                    <Archive className="w-3 h-3" />
+                    <Archive className="w-3 h-3 text-[#E66F33]" />
                     <span>重庆专版 V3.2</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => setEdition('university')}
-                    className={`inline-flex items-center gap-1 px-2.5 py-1 rounded text-[11px] font-bold transition-colors cursor-pointer ${
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[5px] text-[11px] font-semibold transition-all cursor-pointer ${
                       edition === 'university'
-                        ? 'bg-[#6D5CE7] text-white shadow-2xs'
-                        : 'text-slate-600 hover:text-[#5B48D9]'
+                        ? 'bg-[#FAF8F2] text-[#1B254A] shadow-2xs ring-1 ring-[#D5CEBF]'
+                        : 'text-slate-500 hover:text-[#1B254A]'
                     }`}
-                    title="雄安高校版 V1.1：面向首批4所疏解高校雄安校区（北交大/北科大/北林大/中国地大）产教融合合作方案"
+                    title="雄安高校版 V1.1：学术白皮书暖纸专刊风，面向首批4所疏解高校校领导"
                   >
-                    <GraduationCap className="w-3.5 h-3.5" />
+                    <GraduationCap className="w-3.5 h-3.5 text-[#2547BD]" />
                     <span>雄安高校版 V1.1</span>
                   </button>
                 </div>
@@ -465,8 +489,12 @@ function AppWorkspace() {
                       onClick={() => jumpToSlideId(ch.startSlide)}
                       className={`whitespace-nowrap shrink-0 text-xs font-semibold py-1 border-b-2 transition-colors cursor-pointer ${
                         isActive
-                          ? 'text-[#3559E0] border-[#3559E0]'
-                          : 'text-slate-500 border-transparent hover:text-[#262E5C]'
+                          ? edition === 'chongqing'
+                            ? 'text-[#C8531A] border-[#E66F33]'
+                            : edition === 'university'
+                              ? 'text-[#1B254A] border-[#1B254A]'
+                              : 'text-[#2B50D8] border-[#2B50D8]'
+                          : 'text-slate-500 border-transparent hover:text-[#1B2446]'
                       }`}
                     >
                       {ch.label}
@@ -529,15 +557,15 @@ function AppWorkspace() {
           <div className="flex-1 min-h-0 flex overflow-hidden">
             {/* Collapsible Left Slide Outline Rail */}
             {!isFullscreen && sidebarOpen && (
-              <aside className="w-60 shrink-0 bg-white border-r border-[#E2E8F6] flex flex-col overflow-hidden">
-                <div className="px-4 py-2.5 border-b border-[#E2E8F6] flex items-center justify-between bg-[#F7F9FE]">
-                  <span className="text-[11px] font-bold text-[#262E5C] tracking-wider">
+              <aside className="w-60 shrink-0 bg-white border-r border-[var(--ed-border)] flex flex-col overflow-hidden">
+                <div className="px-4 py-2.5 border-b border-[var(--ed-border)] flex items-center justify-between bg-[var(--ed-subtle)]">
+                  <span className="text-[11px] font-bold text-[var(--ed-ink)] tracking-wider">
                     汇报目录（共 {totalSlides} 页）
                   </span>
                   <button
                     type="button"
                     onClick={() => setSidebarOpen(false)}
-                    className="p-1 text-slate-400 hover:text-[#3559E0] cursor-pointer"
+                    className="p-1 text-slate-400 hover:text-[#2B50D8] cursor-pointer"
                     title="收起左侧目录"
                   >
                     <PanelLeftClose className="w-4 h-4" />
@@ -551,15 +579,19 @@ function AppWorkspace() {
                         key={s.id}
                         type="button"
                         onClick={() => setCurrentIndex(idx)}
-                        className={`w-full text-left px-2.5 py-2 rounded transition-colors cursor-pointer flex items-start gap-2.5 ${
+                        className={`w-full text-left px-2.5 py-2 rounded-[5px] transition-colors cursor-pointer flex items-start gap-2.5 ${
                           active
-                            ? 'bg-[#EEF3FE] text-[#262E5C] border border-[#C9D8FC] shadow-2xs'
-                            : 'text-[#22284E] border border-transparent hover:bg-[#F7F9FE]'
+                            ? edition === 'university'
+                              ? 'bg-[#F4F1E9] text-[#1B254A] border border-[#DFD9CD]'
+                              : edition === 'chongqing'
+                                ? 'bg-[#F4F5F7] text-[#161B2E] border border-[#DCDFE6] border-l-2 border-l-[#E66F33]'
+                                : 'bg-[#EEF3FE] text-[#1B2446] border border-[#C9D8FC]'
+                            : 'text-[var(--ed-ink)] border border-transparent hover:bg-[var(--ed-subtle)]'
                         }`}
                       >
                         <span
                           className={`text-[11px] font-mono-num font-bold shrink-0 mt-0.5 ${
-                            active ? 'text-[#E66F33]' : 'text-[#3559E0]/75'
+                            active ? 'text-[#E66F33]' : 'text-[#2B50D8]/75'
                           }`}
                         >
                           {String(s.displayNumber ?? s.id).padStart(2, '0')}
@@ -568,7 +600,11 @@ function AppWorkspace() {
                           <div className="text-xs font-semibold truncate">{s.shortTitle}</div>
                           <div
                             className={`text-[10px] truncate mt-0.5 ${
-                              active ? 'text-[#3559E0]' : 'text-slate-400'
+                              active
+                                ? edition === 'university'
+                                  ? 'text-[#6B665D]'
+                                  : 'text-[#2B50D8]'
+                                : 'text-slate-400'
                             }`}
                           >
                             {s.chapterLabel}
@@ -585,12 +621,12 @@ function AppWorkspace() {
             <div
               ref={stageRef}
               className={`flex-1 min-w-0 flex flex-col items-center justify-center relative overflow-hidden ${
-                isFullscreen ? 'bg-[#1D234A] p-3' : 'p-4'
+                isFullscreen ? 'bg-[#101526] p-3' : 'p-4'
               }`}
             >
               <div
                 key={`${edition}-${currentSlide.id}`}
-                className="animate-slide-reveal relative shrink-0 shadow-lg border border-[#DCE4F5] rounded overflow-hidden bg-white"
+                className="animate-slide-reveal relative shrink-0 shadow-md border border-[var(--ed-border)] rounded-[4px] overflow-hidden bg-white"
                 style={{
                   width: `${BASE_SLIDE_WIDTH * stageScale}px`,
                   height: `${BASE_SLIDE_HEIGHT * stageScale}px`,

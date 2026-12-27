@@ -30,6 +30,18 @@ export interface FeedbackDraftItem {
   content: string;
 }
 
+export interface EmailNotifyResult {
+  sent: boolean;
+  code?: string;
+  recipientCount?: number;
+  message?: string;
+}
+
+export interface SubmitFeedbackResult {
+  entries: FeedbackEntry[];
+  emailNotify: EmailNotifyResult;
+}
+
 interface AddFeedbackBatchItem {
   slideRef: string;
   slideTitle: string;
@@ -53,7 +65,8 @@ interface FeedbackContextValue {
     edition: DeckEdition;
     items: AddFeedbackBatchItem[];
     deviceType: FeedbackDeviceType;
-  }) => Promise<FeedbackEntry[]>;
+  }) => Promise<SubmitFeedbackResult>;
+  sendTestNotificationEmail: (edition?: DeckEdition) => Promise<EmailNotifyResult>;
   updateFeedbackStatus: (id: string, status: FeedbackStatus) => Promise<void>;
   updateFeedbackContent: (
     id: string,
@@ -77,6 +90,7 @@ const LOCAL_FEEDBACK_KEY = 'embodied_ppt_feedback_book_v2';
 const LOCAL_DELETED_IDS_KEY = 'embodied_ppt_feedback_deleted_ids_v2';
 const LOCAL_DRAFTS_KEY = 'embodied_ppt_feedback_drafts_v1';
 const PROJECT_CSV_URL = '/data/feedback-book.csv';
+const NOTIFY_EMAIL_API_URL = '/api/notify-feedback';
 const USERNAME_PATTERN = /^[a-zA-Z0-9_.\-]+$/;
 
 const FeedbackContext = createContext<FeedbackContextValue | null>(null);
@@ -493,6 +507,72 @@ export const FeedbackProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     [setEditionDrafts]
   );
 
+  const dispatchEmailNotification = useCallback(
+    async (payload: {
+      edition: DeckEdition;
+      editionName: string;
+      authorName: string;
+      authorUsername: string;
+      deviceType: FeedbackDeviceType;
+      items: Array<{
+        id: string;
+        slideRef: string;
+        slideTitle: string;
+        content: string;
+        createdAt: string;
+      }>;
+      isTest?: boolean;
+    }): Promise<EmailNotifyResult> => {
+      try {
+        const res = await fetch(NOTIFY_EMAIL_API_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Requested-With': 'fetch',
+          },
+          body: JSON.stringify(payload),
+        });
+
+        const contentType = res.headers.get('content-type') || '';
+        if (!contentType.includes('application/json')) {
+          return {
+            sent: false,
+            code: 'PREVIEW_NO_API',
+            message: '当前为纯前端预览环境，部署到 Vercel 并配置 163 邮箱环境变量后将自动发送邮件提醒。',
+          };
+        }
+
+        const data = (await res.json()) as {
+          ok?: boolean;
+          code?: string;
+          recipientCount?: number;
+          message?: string;
+        };
+
+        if (res.ok && data.ok) {
+          return {
+            sent: true,
+            recipientCount: data.recipientCount,
+            message: data.message,
+          };
+        }
+
+        return {
+          sent: false,
+          code: data.code || `HTTP_${res.status}`,
+          message: data.message || '邮件通知未触发',
+        };
+      } catch {
+        return {
+          sent: false,
+          code: 'NETWORK_ERROR',
+          message: '网络异常，暂未发送邮件提醒（意见已保存在本机）。',
+        };
+      }
+    },
+    []
+  );
+
   const submitFeedbackBatch = useCallback(
     async ({
       edition,
@@ -502,7 +582,7 @@ export const FeedbackProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       edition: DeckEdition;
       items: AddFeedbackBatchItem[];
       deviceType: FeedbackDeviceType;
-    }): Promise<FeedbackEntry[]> => {
+    }): Promise<SubmitFeedbackResult> => {
       if (!user) {
         throw new Error('请先登录后再提交修改意见。');
       }
@@ -542,9 +622,44 @@ export const FeedbackProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       }));
 
       commitLocalEntries((prev) => [...created, ...prev]);
-      return created;
+
+      // Trigger Vercel 163 SMTP email alert in-flight (gracefully degrades if not configured)
+      const emailNotify = await dispatchEmailNotification({
+        edition,
+        editionName,
+        authorName: safeAuthorName,
+        authorUsername: safeUsername,
+        deviceType,
+        items: created.map((c) => ({
+          id: c.id,
+          slideRef: c.slideRef,
+          slideTitle: c.slideTitle,
+          content: c.content,
+          createdAt: c.createdAt,
+        })),
+      });
+
+      return { entries: created, emailNotify };
     },
-    [commitLocalEntries, user]
+    [commitLocalEntries, dispatchEmailNotification, user]
+  );
+
+  const sendTestNotificationEmail = useCallback(
+    async (edition: DeckEdition = 'xiongan'): Promise<EmailNotifyResult> => {
+      const safeAuthorName = user?.name?.trim().slice(0, 40) || '管理员';
+      const safeUsername =
+        user?.username && USERNAME_PATTERN.test(user.username) ? user.username.slice(0, 40) : 'admin';
+      return dispatchEmailNotification({
+        edition,
+        editionName: EDITION_META[edition].shortBadge,
+        authorName: safeAuthorName,
+        authorUsername: safeUsername,
+        deviceType: 'desktop',
+        items: [],
+        isTest: true,
+      });
+    },
+    [dispatchEmailNotification, user]
   );
 
   const updateFeedbackStatus = useCallback(
@@ -765,6 +880,7 @@ export const FeedbackProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       addDraftItem,
       clearEditionDrafts,
       submitFeedbackBatch,
+      sendTestNotificationEmail,
       updateFeedbackStatus,
       updateFeedbackContent,
       deleteFeedbackEntry,
@@ -786,6 +902,7 @@ export const FeedbackProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       addDraftItem,
       clearEditionDrafts,
       submitFeedbackBatch,
+      sendTestNotificationEmail,
       updateFeedbackStatus,
       updateFeedbackContent,
       deleteFeedbackEntry,

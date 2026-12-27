@@ -153,14 +153,18 @@ export const MobileQuickFeedbackSheet: React.FC<MobileQuickFeedbackSheetProps> =
 
     setSubmitting(true);
     try {
-      const created = await submitFeedbackBatch({
+      const { entries: created, emailNotify } = await submitFeedbackBatch({
         edition,
         items: combined,
         deviceType: 'mobile',
       });
       clearEditionDrafts(edition);
       setInputText('');
-      setNotice(`已提交 ${created.length} 条意见至「${EDITION_META[edition].shortBadge}」意见簿。`);
+      setNotice(
+        emailNotify.sent
+          ? `已提交 ${created.length} 条意见并同步邮件提醒负责人（含 CSV 附件）。`
+          : `已保存 ${created.length} 条意见至「${EDITION_META[edition].shortBadge}」本机意见簿。`
+      );
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : '提交失败，请重试。');
     } finally {

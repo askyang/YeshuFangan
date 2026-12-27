@@ -247,7 +247,7 @@ export const RevisionGuideDrawer: React.FC<RevisionGuideDrawerProps> = ({
     setErrorMsg(null);
     setFeedbackNotice(null);
     try {
-      const created = await submitFeedbackBatch({
+      const { entries: created, emailNotify } = await submitFeedbackBatch({
         edition,
         items: validItems,
         deviceType: 'desktop',
@@ -259,7 +259,9 @@ export const RevisionGuideDrawer: React.FC<RevisionGuideDrawerProps> = ({
         makeEmptyRow(currentSlideRef, currentSlide.shortTitle),
       ]);
       setFeedbackNotice(
-        `已成功提交 ${created.length} 条修改意见至「${EDITION_META[edition].shortBadge}」意见簿。`
+        emailNotify.sent
+          ? `已成功提交 ${created.length} 条修改意见至「${EDITION_META[edition].shortBadge}」意见簿，并已同步邮件提醒负责人（含 CSV 附件）。`
+          : `已保存 ${created.length} 条修改意见至「${EDITION_META[edition].shortBadge}」本机意见簿（部署至 Vercel 并配置邮箱环境变量后将自动发邮件提醒）。`
       );
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : '提交意见失败，请稍后重试。');

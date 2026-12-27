@@ -41,30 +41,38 @@ interface MobileDeckShellProps {
 const EDITION_CARDS: Array<{
   key: DeckEdition;
   title: string;
+  styleTag: string;
   pages: number;
   subtitle: string;
   accent: string;
+  cardClass: string;
 }> = [
   {
     key: 'xiongan',
     title: '雄安标准版 V3.2',
+    styleTag: '精密工程蓝图风',
     pages: 20,
     subtitle: '雄安旗舰示范基地与区域标准化复制建设方案，面向各省市政府与产业园区汇报。',
-    accent: '#3559E0',
+    accent: '#2B50D8',
+    cardClass: 'bg-white border-[#D9E1EE]',
   },
   {
     key: 'chongqing',
     title: '重庆专版 V3.2',
+    styleTag: '工业画册叙事风',
     pages: 20,
     subtitle: '结合重庆“33618”制造业集群与成渝场景定制的落地汇报方案。',
     accent: '#E66F33',
+    cardClass: 'bg-[#FCFCFD] border-[#DCDFE6]',
   },
   {
     key: 'university',
     title: '雄安高校版 V1.1',
+    styleTag: '学术白皮书暖纸风',
     pages: 19,
     subtitle: '面向首批 4 所疏解高校校领导的产教融合、27 台算力节点与校企联合研发专版。',
-    accent: '#6D5CE7',
+    accent: '#1B254A',
+    cardClass: 'bg-[#FCFBF7] border-[#DFD9CD]',
   },
 ];
 
@@ -211,14 +219,16 @@ export const MobileDeckShell: React.FC<MobileDeckShellProps> = ({
   /* ============================ VIEW 1: MOBILE EDITION PICKER ============================ */
   if (view === 'picker') {
     return (
-      <div className="min-h-[100dvh] w-full bg-[#F5F7FC] text-[#22284E] flex flex-col">
-        <div className="h-1 w-full bg-digitwin-gradient shrink-0" />
+      <div className="min-h-[100dvh] w-full bg-[#F4F6FA] text-[#1B2446] flex flex-col">
+        <div className="h-[3px] w-full bg-[#2B50D8] shrink-0 relative">
+          <div className="h-full w-24 bg-[#E66F33]" />
+        </div>
 
         {/* Mobile Top App Bar (54px) */}
-        <header className="sticky top-0 z-30 h-14 bg-white/95 backdrop-blur-md border-b border-[#E2E8F6] px-4 flex items-center justify-between gap-3">
+        <header className="sticky top-0 z-30 h-14 bg-white/95 backdrop-blur-md border-b border-[#D9E1EE] px-4 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2 min-w-0">
-            <span className="w-2.5 h-2.5 bg-[#E66F33] shrink-0" />
-            <span className="text-sm font-bold text-[#262E5C] truncate">具身智能训练场</span>
+            <span className="w-2 h-2 bg-[#E66F33] shrink-0" />
+            <span className="text-sm font-bold text-[#1B2446] truncate">具身智能训练场</span>
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
@@ -226,7 +236,7 @@ export const MobileDeckShell: React.FC<MobileDeckShellProps> = ({
               <button
                 type="button"
                 onClick={() => onOpenAdmin('feedback', 'all')}
-                className="min-h-[36px] px-2.5 rounded-lg bg-[#EEF3FE] border border-[#C9D8FC] text-[11px] font-bold text-[#3559E0] inline-flex items-center gap-1 cursor-pointer"
+                className="min-h-[36px] px-2.5 rounded-lg bg-[#EEF3FE] border border-[#C9D8FC] text-[11px] font-bold text-[#2B50D8] inline-flex items-center gap-1 cursor-pointer"
               >
                 <Shield className="w-3.5 h-3.5" />
                 <span>意见簿</span>
@@ -237,7 +247,7 @@ export const MobileDeckShell: React.FC<MobileDeckShellProps> = ({
               <button
                 type="button"
                 onClick={logout}
-                className="min-h-[36px] px-2.5 rounded-lg border border-[#E2E8F6] bg-white text-[11px] font-semibold text-slate-700 inline-flex items-center gap-1 cursor-pointer"
+                className="min-h-[36px] px-2.5 rounded-lg border border-[#D9E1EE] bg-white text-[11px] font-semibold text-slate-700 inline-flex items-center gap-1 cursor-pointer"
               >
                 <span>{user.name}</span>
                 <LogOut className="w-3 h-3 text-slate-400" />
@@ -246,7 +256,7 @@ export const MobileDeckShell: React.FC<MobileDeckShellProps> = ({
               <button
                 type="button"
                 onClick={() => onRequestAuth('login', () => {})}
-                className="min-h-[36px] px-3 rounded-lg bg-[#262E5C] text-white text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
+                className="min-h-[36px] px-3 rounded-lg bg-[#1B2446] text-white text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
               >
                 <LogIn className="w-3.5 h-3.5" />
                 <span>登录</span>
@@ -258,9 +268,9 @@ export const MobileDeckShell: React.FC<MobileDeckShellProps> = ({
         {/* Main Picker Content */}
         <main className="flex-1 px-4 py-5 space-y-4 max-w-lg mx-auto w-full">
           <div className="space-y-1">
-            <h1 className="text-lg font-bold text-[#262E5C]">选择汇报方案 · 手机横屏快览</h1>
+            <h1 className="text-lg font-bold text-[#1B2446]">选择汇报方案 · 手机横屏快览</h1>
             <p className="text-xs text-slate-500 leading-relaxed">
-              点击任意方案立即进入横屏铺满播放，支持左右划屏与按键切页，随时一键记录修改意见。
+              三套方案保持孪数企业主色调并采用差异化视觉风格，点击立即横屏播放，支持划屏与按键切页。
             </p>
           </div>
 
@@ -271,18 +281,30 @@ export const MobileDeckShell: React.FC<MobileDeckShellProps> = ({
               return (
                 <div
                   key={card.key}
-                  className="bg-white rounded-2xl border border-[#DCE4F5] p-4 shadow-2xs space-y-3"
+                  className={`${card.cardClass} rounded-xl border p-4 shadow-2xs space-y-3 relative overflow-hidden`}
                 >
+                  <div
+                    className="absolute top-0 inset-x-0 h-[2.5px]"
+                    style={{ backgroundColor: card.accent }}
+                  />
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
                         {card.key === 'chongqing' && <Archive className="w-4 h-4 text-[#E66F33] shrink-0" />}
                         {card.key === 'university' && (
-                          <GraduationCap className="w-4 h-4 text-[#6D5CE7] shrink-0" />
+                          <GraduationCap className="w-4 h-4 text-[#2547BD] shrink-0" />
                         )}
-                        <h2 className="text-[15px] font-bold text-[#262E5C]">{card.title}</h2>
+                        <h2
+                          className={`text-[15px] font-bold text-[#1B2446] ${
+                            card.key === 'university' ? 'font-serif-editorial' : ''
+                          }`}
+                        >
+                          {card.title}
+                        </h2>
                       </div>
-                      <div className="mt-1 flex items-center gap-2 text-[11px] text-slate-500 tabular-nums">
+                      <div className="mt-1 flex items-center flex-wrap gap-x-2 gap-y-0.5 text-[11px] text-slate-500 tabular-nums">
+                        <span className="font-medium text-slate-600">{card.styleTag}</span>
+                        <span aria-hidden="true">·</span>
                         <span>共 {cardSlides.length} 页 16:9</span>
                         <span aria-hidden="true">·</span>
                         <span>已收意见 {feedbackCountByEdition[card.key]} 条</span>
