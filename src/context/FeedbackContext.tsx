@@ -199,6 +199,7 @@ function saveDeletedIds(ids: string[]): void {
 function loadLocalDrafts(): Record<DeckEdition, FeedbackDraftItem[]> {
   const empty: Record<DeckEdition, FeedbackDraftItem[]> = {
     xiongan: [],
+    'xiongan-exec': [],
     chongqing: [],
     university: [],
   };
@@ -209,6 +210,7 @@ function loadLocalDrafts(): Record<DeckEdition, FeedbackDraftItem[]> {
     if (!parsed || typeof parsed !== 'object') return empty;
     return {
       xiongan: Array.isArray(parsed.xiongan) ? parsed.xiongan : [],
+      'xiongan-exec': Array.isArray(parsed['xiongan-exec']) ? parsed['xiongan-exec'] : [],
       chongqing: Array.isArray(parsed.chongqing) ? parsed.chongqing : [],
       university: Array.isArray(parsed.university) ? parsed.university : [],
     };
@@ -309,13 +311,18 @@ function parseEntriesFromCsvText(
 
     const id = (rawId || '').trim().replace(/[^a-zA-Z0-9_\-]/g, '') || generateEntryId();
     const edition: DeckEdition =
-      rawEdition === 'xiongan' || rawEdition === 'chongqing' || rawEdition === 'university'
+      rawEdition === 'xiongan' ||
+      rawEdition === 'xiongan-exec' ||
+      rawEdition === 'chongqing' ||
+      rawEdition === 'university'
         ? rawEdition
         : rawEditionName?.includes('重庆')
           ? 'chongqing'
           : rawEditionName?.includes('高校')
             ? 'university'
-            : 'xiongan';
+            : rawEditionName?.includes('精简')
+              ? 'xiongan-exec'
+              : 'xiongan';
 
     const status: FeedbackStatus =
       rawStatus === 'adopted' || rawStatus === '已采纳'
@@ -362,7 +369,10 @@ function parseEntriesFromJsonText(
     if (!content) continue;
 
     const edition: DeckEdition =
-      item.edition === 'xiongan' || item.edition === 'chongqing' || item.edition === 'university'
+      item.edition === 'xiongan' ||
+      item.edition === 'xiongan-exec' ||
+      item.edition === 'chongqing' ||
+      item.edition === 'university'
         ? item.edition
         : 'xiongan';
 

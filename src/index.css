@@ -26,8 +26,9 @@
     --ed-radius: 6px;
   }
 
-  /* Edition 1: 雄安标准版 — 国家示范 · 精密工程蓝图风 (shadcn slate base) */
-  [data-edition="xiongan"] {
+  /* Edition 1 & 1B: 雄安标准版 / 雄安精简版 — 国家示范 · 精密工程蓝图风 (shadcn slate base) */
+  [data-edition="xiongan"],
+  [data-edition="xiongan-exec"] {
     --ed-workspace: #F4F6FA;
     --ed-canvas: #FFFFFF;
     --ed-surface: #FFFFFF;
@@ -160,7 +161,8 @@
 }
 
 /* Xiong'an Standard Blueprint Calibration: sharp slate hairlines */
-[data-edition="xiongan"] .slide-stage-body [class*="border-[#E2E8F6]"] {
+[data-edition="xiongan"] .slide-stage-body [class*="border-[#E2E8F6]"],
+[data-edition="xiongan-exec"] .slide-stage-body [class*="border-[#E2E8F6]"] {
   border-color: #D9E1EE;
 }
 

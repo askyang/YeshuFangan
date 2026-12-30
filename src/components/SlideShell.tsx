@@ -16,7 +16,7 @@ export const SlideShell: React.FC<SlideShellProps> = ({
   children,
   variant = 'light',
 }) => {
-  const { edition, isUniversity, isChongqing } = useDeckEdition();
+  const { edition, isUniversity, isChongqing, isXionganExec } = useDeckEdition();
   const watermark = EDITION_META[edition].footerWatermark;
   const pageNum = String(slide.displayNumber ?? slide.id).padStart(2, '0');
   const totalNum = String(totalSlides).padStart(2, '0');
@@ -54,7 +54,9 @@ export const SlideShell: React.FC<SlideShellProps> = ({
   return (
     <div
       data-edition={edition}
-      className={`relative w-full h-full ${canvasClass} overflow-hidden flex flex-col px-8 pt-5 pb-3.5`}
+      className={`relative w-full h-full ${canvasClass} overflow-hidden flex flex-col px-8 ${
+        isXionganExec ? 'pt-4 pb-3' : 'pt-5 pb-3.5'
+      }`}
     >
       {/* Edition-Specific Top Structural Rule */}
       {isUniversity ? (
@@ -69,8 +71,8 @@ export const SlideShell: React.FC<SlideShellProps> = ({
         </>
       ) : (
         <>
-          <div className="absolute top-0 inset-x-0 h-[2.5px] bg-[#2B50D8]" />
-          <div className="absolute top-0 left-0 w-16 h-[2.5px] bg-[#E66F33]" />
+          <div className="absolute top-0 inset-x-0 h-[3px] bg-[#2B50D8]" />
+          <div className="absolute top-0 left-0 w-20 h-[3px] bg-[#E66F33]" />
         </>
       )}
 
@@ -79,7 +81,11 @@ export const SlideShell: React.FC<SlideShellProps> = ({
         className={`shrink-0 flex items-start justify-between gap-6 pb-2.5 border-b ${headerBorderClass}`}
       >
         <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-2 text-[11px] font-medium tracking-wider mb-0.5">
+          <div
+            className={`flex items-center gap-2 font-medium tracking-wider mb-0.5 ${
+              isXionganExec ? 'text-[12.5px]' : 'text-[11px]'
+            }`}
+          >
             {isChongqing && (
               <span className="inline-block w-1.5 h-1.5 bg-[#E66F33] shrink-0" aria-hidden="true" />
             )}
@@ -102,12 +108,14 @@ export const SlideShell: React.FC<SlideShellProps> = ({
             </span>
           </div>
           <h2
-            className={`text-[20px] font-bold tracking-tight leading-snug ${
+            className={`font-bold tracking-tight ${
               isUniversity
-                ? 'font-serif-editorial text-[#1B254A]'
+                ? 'text-[20px] leading-snug font-serif-editorial text-[#1B254A]'
                 : isChongqing
-                  ? 'text-[#161B2E]'
-                  : 'text-[#1B2446]'
+                  ? 'text-[20px] leading-snug text-[#161B2E]'
+                  : isXionganExec
+                    ? 'text-[24px] leading-tight text-[#141D40]'
+                    : 'text-[20px] leading-snug text-[#1B2446]'
             }`}
           >
             {slide.title}
@@ -129,7 +137,11 @@ export const SlideShell: React.FC<SlideShellProps> = ({
               <span className="text-[#8A8478]">{totalNum}</span>
             </div>
           ) : (
-            <div className="flex items-center gap-1 text-xs font-mono-num pr-3.5 border-r border-[#D9E1EE]">
+            <div
+              className={`flex items-center gap-1 font-mono-num pr-3.5 border-r border-[#D9E1EE] ${
+                isXionganExec ? 'text-[14px]' : 'text-xs'
+              }`}
+            >
               <span className="text-[#2B50D8] font-bold">{pageNum}</span>
               <span className="text-slate-300">/</span>
               <span className="text-slate-400">{totalNum}</span>
@@ -171,21 +183,35 @@ export const SlideShell: React.FC<SlideShellProps> = ({
               {watermark}
             </span>
           </div>
-        ) : (
-          <div className="flex items-center justify-between gap-4 bg-[#F6F8FC] border border-[#D9E1EE] px-3.5 py-1.5 rounded-[4px]">
-            <p className="text-[11.5px] font-semibold text-[#1B2446] leading-snug truncate">
-              <span className="text-[#E66F33] font-bold mr-1">核心结论：</span>
+        ) : isXionganExec ? (
+          <div className="flex items-center justify-between gap-4 bg-[#F2F6FF] border border-[#CFE0FF] border-l-[4px] border-l-[#E66F33] px-4 py-2 rounded-[4px]">
+            <p className="text-[14px] font-bold text-[#141D40] leading-snug truncate">
+              <span className="text-[#E66F33] font-extrabold mr-1.5">核心结论：</span>
               {slide.takeaway}
             </p>
-            <span className="shrink-0 text-[10px] font-semibold text-[#58637C] whitespace-nowrap">
+            <span className="shrink-0 text-[11px] font-semibold text-[#475569] whitespace-nowrap">
+              {watermark}
+            </span>
+          </div>
+        ) : (
+          <div className="flex items-center justify-between gap-4 bg-[#F4F7FC] border border-[#DCE4F4] border-l-[3px] border-l-[#2B50D8] px-3.5 py-1.5 rounded-[3px]">
+            <p className="text-[11.5px] font-semibold text-[#1B2446] leading-snug truncate">
+              <span className="text-[#2B50D8] font-bold mr-1">核心结论：</span>
+              {slide.takeaway}
+            </p>
+            <span className="shrink-0 text-[10px] font-medium text-[#58637C] whitespace-nowrap">
               {watermark}
             </span>
           </div>
         )}
 
         <p
-          className={`text-[9.5px] leading-tight truncate ${
-            isUniversity ? 'text-[#8A8478]' : 'text-slate-400'
+          className={`leading-tight truncate ${
+            isUniversity
+              ? 'text-[9.5px] text-[#8A8478]'
+              : isXionganExec
+                ? 'text-[10.5px] text-slate-400'
+                : 'text-[9.5px] text-slate-400'
           }`}
           title={slide.sources}
         >

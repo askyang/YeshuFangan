@@ -19,15 +19,15 @@ import {
 import { useDeckEdition } from '../../context/DeckEditionContext';
 
 export const Slide07TalentSystem: React.FC = () => {
-  const { isUniversity } = useDeckEdition();
+  const { isXionganExec, isUniversity } = useDeckEdition();
   const stems = [
     {
       code: 'A',
       title: '算法与仿真',
       sub: 'VLA / 2Sim',
-      core: 'ACT / Diffusion / VLA 微调与 2Sim 虚实迁移',
+      core: isXionganExec ? 'VLA 微调 · 2Sim 虚实迁移' : 'ACT / Diffusion / VLA 微调与 2Sim 虚实迁移',
       role: '算法 / 仿真工程师',
-      accent: '#3559E0',
+      accent: '#2B50D8',
     },
     {
       code: 'B',
@@ -35,15 +35,17 @@ export const Slide07TalentSystem: React.FC = () => {
       sub: '数采 / 质控',
       core: isUniversity
         ? '遥操/UMI 规范采集、标准化封装与四编号清洗质控'
-        : '遥操/UMI 规范采集、OPC 加密与四编号清洗质控',
-      role: '数采 / AI数据训练师',
+        : isXionganExec
+          ? '遥操/UMI 采集 · OPC 质控'
+          : '遥操/UMI 规范采集、OPC 加密与四编号清洗质控',
+      role: '数采 / 数据训练师',
       accent: '#E66F33',
     },
     {
       code: 'C',
       title: '部署与运维',
       sub: '真机 / FAE',
-      core: '异构本体运控联调、ROS 排障与产线 FAE 运维',
+      core: isXionganExec ? '异构联调 · ROS 排障运维' : '异构本体运控联调、ROS 排障与产线 FAE 运维',
       role: '部署 / 产线 FAE',
       accent: '#7862E8',
     },
@@ -54,10 +56,12 @@ export const Slide07TalentSystem: React.FC = () => {
       {/* Left 6 cols: Architectural T-Shaped Competency Model + All 3 Stems Statically Visible */}
       <div className="col-span-6 bg-[#F7F9FE] border border-[#E2E8F6] rounded p-3 flex flex-col justify-between gap-2 min-h-0">
         <div className="shrink-0 flex items-center justify-between">
-          <span className="text-[13px] font-bold text-[#262E5C]">
-            T 型复合型具身智能人才能力模型
+          <span className={`${isXionganExec ? 'text-[15.5px]' : 'text-[13px]'} font-bold text-[#141D40]`}>
+            T 型复合型具身智能人才模型
           </span>
-          <span className="text-[11px] font-semibold text-[#3559E0]">宽底盘 × 三大专精纵柱</span>
+          <span className={`${isXionganExec ? 'text-[13px]' : 'text-[11px]'} font-bold text-[#2B50D8]`}>
+            宽底盘 × 三大专精纵柱
+          </span>
         </div>
 
         {/* Full-Height Iconic T-Shape SVG */}
@@ -174,19 +178,21 @@ export const Slide07TalentSystem: React.FC = () => {
           </svg>
         </div>
 
-        {/* All 3 Vertical Stems Shown Simultaneously (Static PPT Readability) */}
+        {/* All 3 Vertical Stems Shown Simultaneously */}
         <div className="shrink-0 grid grid-cols-3 gap-2">
           {stems.map((st) => (
             <div key={st.code} className="bg-white border border-[#E2E8F6] rounded px-2.5 py-2">
               <div className="flex items-center justify-between gap-1">
-                <span className="text-[11px] font-bold" style={{ color: st.accent }}>
+                <span className={`${isXionganExec ? 'text-[13.5px]' : 'text-[11px]'} font-extrabold`} style={{ color: st.accent }}>
                   {st.code}·{st.title}
                 </span>
-                <span className="text-[9.5px] font-mono-num text-slate-400">{st.sub}</span>
+                {!isXionganExec && <span className="text-[9.5px] font-mono-num text-slate-400">{st.sub}</span>}
               </div>
-              <p className="text-[10px] text-slate-600 mt-1 leading-snug">{st.core}</p>
-              <div className="text-[9.5px] font-semibold text-[#262E5C] mt-1 pt-1 border-t border-[#E6ECFA]">
-                出口：{st.role}
+              <p className={`${isXionganExec ? 'text-[12px] font-medium' : 'text-[10px]'} text-slate-600 mt-1 leading-snug`}>
+                {st.core}
+              </p>
+              <div className={`${isXionganExec ? 'text-[12px]' : 'text-[9.5px]'} font-bold text-[#141D40] mt-1.5 pt-1 border-t border-[#E6ECFA] truncate`}>
+                {isXionganExec ? st.role : `出口：${st.role}`}
               </div>
             </div>
           ))}
@@ -196,10 +202,10 @@ export const Slide07TalentSystem: React.FC = () => {
       {/* Right 6 cols: Geometric 3-Tier Triangular Pyramid + Full Static 3-Tier Breakdown */}
       <div className="col-span-6 bg-white border border-[#E2E8F6] rounded p-3 flex flex-col justify-between gap-2 min-h-0">
         <div className="shrink-0 flex items-center justify-between gap-2">
-          <span className="text-[13px] font-bold text-[#262E5C]">
+          <span className={`${isXionganExec ? 'text-[15.5px]' : 'text-[13px]'} font-bold text-[#141D40]`}>
             三层金字塔课程体系 · 56 门课
           </span>
-          <span className="text-[11px] font-semibold text-[#E66F33] shrink-0">
+          <span className={`${isXionganExec ? 'text-[13px]' : 'text-[11px]'} font-bold text-[#E66F33] shrink-0`}>
             8篇36章 ＋ 18门场景
           </span>
         </div>
@@ -278,25 +284,27 @@ export const Slide07TalentSystem: React.FC = () => {
           </svg>
         </div>
 
-        {/* All 3 Tiers + Spatial Progression Summary (Static PPT Readability) */}
-        <div className="shrink-0 bg-[#323D7A] text-white rounded px-3.5 py-2 grid grid-cols-12 gap-2 items-center">
-          <div className="col-span-9 grid grid-cols-3 gap-2 text-[10px]">
+        {/* All 3 Tiers + Spatial Progression Summary */}
+        <div className={`shrink-0 bg-[#263166] text-white rounded px-3.5 ${isXionganExec ? 'py-2.5' : 'py-2'} grid grid-cols-12 gap-2 items-center`}>
+          <div className={`col-span-8 grid grid-cols-3 gap-2 ${isXionganExec ? 'text-[12px]' : 'text-[10px]'}`}>
             <div className="bg-white/10 rounded px-2 py-1">
               <div className="font-bold text-[#B8CAFF]">01 通识 · 14门</div>
-              <div className="text-white/85 truncate">楼上25间实训室筑基</div>
+              <div className="text-white/90 truncate">{isXionganExec ? '楼上25室筑基' : '楼上25间实训室筑基'}</div>
             </div>
             <div className="bg-white/10 rounded px-2 py-1">
-              <div className="font-bold text-[#7EA2FF]">02 专业 · 24门</div>
-              <div className="text-white/85 truncate">数采/仿真/训练/ROS</div>
+              <div className="font-bold text-[#8EB0FF]">02 专业 · 24门</div>
+              <div className="text-white/90 truncate">数采/仿真/ROS</div>
             </div>
             <div className="bg-white/10 rounded px-2 py-1">
-              <div className="font-bold text-[#E66F33]">03 实战 · 18门</div>
-              <div className="text-white/85 truncate">11综合+7通用场景课</div>
+              <div className="font-bold text-[#F4935E]">03 实战 · 18门</div>
+              <div className="text-white/90 truncate">{isXionganExec ? '11真景+7通用' : '11综合+7通用场景课'}</div>
             </div>
           </div>
-          <div className="col-span-3 pl-2.5 border-l border-white/15 text-right">
-            <div className="text-[9.5px] text-[#B8CAFF]">空间递进教学</div>
-            <div className="text-[11.5px] font-bold text-white whitespace-nowrap">楼上桌面 → 楼下实景</div>
+          <div className="col-span-4 pl-2.5 border-l border-white/15 text-right">
+            <div className={`${isXionganExec ? 'text-[11px]' : 'text-[9.5px]'} text-[#B8CAFF]`}>空间递进教学</div>
+            <div className={`${isXionganExec ? 'text-[13.5px]' : 'text-[11.5px]'} font-extrabold text-white whitespace-nowrap`}>
+              楼上桌面 → 楼下实景
+            </div>
           </div>
         </div>
       </div>
@@ -305,7 +313,7 @@ export const Slide07TalentSystem: React.FC = () => {
 };
 
 export const Slide08WorkstationCert: React.FC = () => {
-  const { isXiongan, isUniversity } = useDeckEdition();
+  const { isXiongan, isXionganExec, isUniversity } = useDeckEdition();
   const [inspectCert, setInspectCert] = useState<{
     issuer: string;
     title: string;
@@ -340,38 +348,38 @@ export const Slide08WorkstationCert: React.FC = () => {
     {
       num: '01',
       name: '数据采集',
-      desc: '遥操/UMI/Ego 多模态采集与零信任加密上传',
-      evidence: '有效时长 + 合格率≥95%',
+      desc: isXionganExec ? '遥操/UMI 采集 · 加密上传' : '遥操/UMI/Ego 多模态采集与零信任加密上传',
+      evidence: '时长 + 合格率≥95%',
     },
     {
       num: '02',
-      name: '模型推理训练',
-      desc: 'ACT / Diffusion / VLA 策略训练与版本绑定',
-      evidence: '训练日志 + 检查点对比',
+      name: '模型训练',
+      desc: isXionganExec ? 'ACT / Diffusion / VLA 训练' : 'ACT / Diffusion / VLA 策略训练与版本绑定',
+      evidence: '训练日志 + 版本对比',
     },
     {
       num: '03',
       name: '仿真搭建',
-      desc: '数字孪生场景构建与 2Sim 前置碰撞评估',
+      desc: isXionganExec ? '孪生场景 · 2Sim 前置评估' : '数字孪生场景构建与 2Sim 前置碰撞评估',
       evidence: '仿真工程 + 评估报告',
     },
     {
       num: '04',
       name: '真机部署',
-      desc: '9工位模型烧写、ROS联调与急停安全联锁',
-      evidence: '真机通过率 + 安全签字',
+      desc: isXionganExec ? '9工位烧写 · ROS 联调急停' : '9工位模型烧写、ROS联调与急停安全联锁',
+      evidence: '通过率 + 安全签字',
     },
     {
       num: '05',
       name: '机械运维',
-      desc: '关节/传感器标定、故障排查与虚拟拆装',
+      desc: isXionganExec ? '关节标定 · 排障与虚拟拆装' : '关节/传感器标定、故障排查与虚拟拆装',
       evidence: '排障评分 + 运维工单',
     },
     {
       num: '06',
-      name: '场景综合实战',
-      desc: '7大央国企实景工位端到端生产作业验收',
-      evidence: '企业导师评定 + 视频档',
+      name: '场景实战',
+      desc: isXionganExec ? '7大真景端到端生产验收' : '7大央国企实景工位端到端生产作业验收',
+      evidence: '导师评定 + 视频归档',
     },
   ];
 
@@ -380,25 +388,41 @@ export const Slide08WorkstationCert: React.FC = () => {
       {/* Top 4-in-1 Loop Strip: 岗-课-赛-证 */}
       <div className="grid grid-cols-4 gap-3">
         {[
-          { k: '岗 · 岗位标准牵引', v: '对接人社部新职业与央国企产线真实 JD，反向定义能力项', icon: Wrench },
-          { k: '课 · 56门课进工位', v: '50人标准班分组轮转，先理论→后实训→再验收', icon: BookOpen },
           {
-            k: '赛 · 以赛促学选才',
+            k: '岗 · 岗位标准',
+            v: isXionganExec ? '对接人社新职业与产线真实 JD' : '对接人社部新职业与央国企产线真实 JD，反向定义能力项',
+            icon: Wrench,
+          },
+          {
+            k: '课 · 56门课进工位',
+            v: isXionganExec ? '50人分组轮转，先理论后真机' : '50人标准班分组轮转，先理论→后实训→再验收',
+            icon: BookOpen,
+          },
+          {
+            k: '赛 · 以赛促学',
             v: isUniversity
               ? '赛课同构，嵌入具身智能创新挑战赛与睿抗等白名单赛事选拔拔尖团队'
-              : '赛课同构，嵌入具身智能创新挑战赛与睿抗等白名单赛事选拔 OPC',
+              : isXionganExec
+                ? '白名单赛事选才，直通 OPC 孵化'
+                : '赛课同构，嵌入具身智能创新挑战赛与睿抗等白名单赛事选拔 OPC',
             icon: Cpu,
           },
-          { k: '证 · 双部委权威认证', v: '工信部＋人社部“具身智能技术员”双国证 ＋ 央国企联合证', icon: Award },
+          {
+            k: '证 · 双部委认证',
+            v: isXionganExec ? '工信部+人社部双国证 + 企证' : '工信部＋人社部“具身智能技术员”双国证 ＋ 央国企联合证',
+            icon: Award,
+          },
         ].map((item) => {
           const Icon = item.icon;
           return (
             <div key={item.k} className="bg-[#F7F9FE] border border-[#E2E8F6] rounded px-3.5 py-2">
-              <div className="flex items-center gap-1.5 text-xs font-bold text-[#262E5C]">
-                <Icon className="w-3.5 h-3.5 text-[#E66F33]" />
+              <div className={`flex items-center gap-1.5 ${isXionganExec ? 'text-[14.5px]' : 'text-xs'} font-bold text-[#141D40]`}>
+                <Icon className={`${isXionganExec ? 'w-4 h-4' : 'w-3.5 h-3.5'} text-[#E66F33] shrink-0`} />
                 <span>{item.k}</span>
               </div>
-              <p className="text-[11px] text-slate-600 mt-1 leading-snug">{item.v}</p>
+              <p className={`${isXionganExec ? 'text-[12.5px] font-medium' : 'text-[11px]'} text-slate-600 mt-1 leading-snug`}>
+                {item.v}
+              </p>
             </div>
           );
         })}
@@ -409,45 +433,45 @@ export const Slide08WorkstationCert: React.FC = () => {
         {/* Left 7 cols */}
         <div className="col-span-7 flex flex-col justify-between gap-2.5">
           <div className="bg-white border border-[#E2E8F6] rounded p-3 flex-1 flex flex-col justify-between">
-            <div className="flex items-center justify-between mb-1.5">
-              <span className="text-xs font-bold text-[#262E5C]">
-                机器人创训中心 · 六类核心工位矩阵轮转与考核证据
+            <div className="flex items-center justify-between mb-2">
+              <span className={`${isXionganExec ? 'text-[15px]' : 'text-xs'} font-bold text-[#141D40]`}>
+                六类核心工位轮转矩阵与考核证据
               </span>
-              <span className="text-[11px] font-bold text-[#E66F33] flex items-center gap-1">
-                <ShieldAlert className="w-3.5 h-3.5" /> 安全项一票否决
+              <span className={`${isXionganExec ? 'text-[13px]' : 'text-[11px]'} font-extrabold text-[#E66F33] flex items-center gap-1`}>
+                <ShieldAlert className="w-4 h-4" /> 安全项一票否决
               </span>
             </div>
 
-            {/* All 6 Workstations Display Description + Assessment Evidence Statically */}
-            <div className="grid grid-cols-3 grid-rows-2 gap-2 flex-1">
+            <div className="grid grid-cols-3 grid-rows-2 gap-2.5 flex-1">
               {stations.map((st) => (
                 <div
                   key={st.num}
-                  className="bg-[#F7F9FE] border border-[#E2E8F6] rounded p-2.5 flex flex-col justify-between"
+                  className="bg-[#F7F9FE] border border-[#E2E8F6] rounded p-3 flex flex-col justify-between"
                 >
                   <div>
-                    <div className="flex items-center justify-between">
-                      <span className="text-[11.5px] font-bold text-[#262E5C]">
-                        <span className="font-mono-num text-[#3559E0] mr-1">{st.num}</span>
-                        {st.name}
-                      </span>
+                    <div className={`${isXionganExec ? 'text-[15px]' : 'text-[11.5px]'} font-bold text-[#141D40]`}>
+                      <span className="font-mono-num text-[#2B50D8] mr-1">{st.num}</span>
+                      {st.name}
                     </div>
-                    <p className="text-[10.5px] text-slate-600 mt-1 leading-snug">{st.desc}</p>
+                    <p className={`${isXionganExec ? 'text-[12.5px] font-medium mt-1.5' : 'text-[10.5px] mt-1'} text-slate-600 leading-snug`}>
+                      {st.desc}
+                    </p>
                   </div>
-                  <div className="mt-1.5 pt-1.5 border-t border-[#E2E8F6] text-[10px] font-semibold text-[#E66F33]">
-                    证据：{st.evidence}
+                  <div className={`mt-1.5 pt-1.5 border-t border-[#E2E8F6] ${isXionganExec ? 'text-[12px]' : 'text-[10px]'} font-bold text-[#E66F33]`}>
+                    {isXionganExec ? st.evidence : `证据：${st.evidence}`}
                   </div>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Autonomous Course Lab Strategy */}
           <div className="bg-[#F7F9FE] border border-[#E2E8F6] rounded px-3.5 py-2 flex items-center gap-2.5">
-            <CheckSquare className="w-4 h-4 text-[#3559E0] shrink-0" />
-            <div className="text-[11px] text-slate-700 leading-snug">
-              <strong className="text-[#262E5C]">自主可控课程实验建设策略：</strong>
-              软硬实操与真机实验全部自主研发，坚持“先立标准化可用基线、随实景任务敏捷迭代”，确保快速交付落地。
+            <CheckSquare className="w-4 h-4 text-[#2B50D8] shrink-0" />
+            <div className={`${isXionganExec ? 'text-[13px]' : 'text-[11px]'} text-slate-700 leading-snug`}>
+              <strong className="text-[#141D40]">自主可控实验底座：</strong>
+              {isXionganExec
+                ? '全栈软硬实验自主研发，先立标准基线、随实景敏捷迭代'
+                : '软硬实操与真机实验全部自主研发，坚持“先立标准化可用基线、随实景任务敏捷迭代”，确保快速交付落地。'}
             </div>
           </div>
         </div>
@@ -455,17 +479,15 @@ export const Slide08WorkstationCert: React.FC = () => {
         {/* Right 5 cols: Dual-Ministry National Certificates + L1-L6 x P1-P4 Table + Dual Mentors */}
         <div className="col-span-5 flex flex-col justify-between gap-2.5">
           <div className="bg-white border border-[#E2E8F6] rounded p-2.5 flex-1 flex flex-col justify-between gap-2">
-            {/* Header */}
             <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-bold text-[#262E5C]">
-                L1–L6 能力坐标 × P1–P4 岗位与双部委认证
+              <span className={`${isXionganExec ? 'text-[14px]' : 'text-xs'} font-bold text-[#141D40]`}>
+                岗位薪资 × 双部委权威认证
               </span>
-              <span className="text-[10px] font-semibold text-[#E66F33] bg-[#FFF8F4] border border-[#F5D8C8] px-2 py-0.5 rounded shrink-0">
+              <span className={`${isXionganExec ? 'text-[11.5px]' : 'text-[10px]'} font-bold text-[#E66F33] bg-[#FFF8F4] border border-[#F5D8C8] px-2 py-0.5 rounded shrink-0`}>
                 双国证 ＋ 企证/赛证
               </span>
             </div>
 
-            {/* Real Dual-Ministry National Certificate Covers Showcase (Crisp Front-Cover Framing) */}
             <div className="grid grid-cols-2 gap-2">
               {nationalCerts.map((cert) => (
                 <button
@@ -482,7 +504,7 @@ export const Slide08WorkstationCert: React.FC = () => {
                   className={`group rounded border p-1.5 flex items-center gap-2 text-left transition-all cursor-pointer hover:border-[#3559E0] ${cert.bgTint}`}
                   title={`点击查看大图：${cert.issuer} · ${cert.title}`}
                 >
-                  <div className="w-[54px] h-[74px] shrink-0 rounded-[3px] overflow-hidden shadow-xs border border-black/10 bg-[#1B2542]">
+                  <div className="w-[50px] h-[68px] shrink-0 rounded-[3px] overflow-hidden shadow-xs border border-black/10 bg-[#1B2542]">
                     <img
                       src={cert.img}
                       alt={`${cert.issuer} ${cert.certType}`}
@@ -490,17 +512,17 @@ export const Slide08WorkstationCert: React.FC = () => {
                       className="w-full h-full object-cover object-right transition-transform duration-200 group-hover:scale-105"
                     />
                   </div>
-                  <div className="min-w-0 flex-1 flex flex-col justify-between gap-1">
-                    <div className="text-[9.5px] font-bold leading-tight text-[#262E5C]">
-                      {cert.shortIssuer}
+                  <div className="min-w-0 flex-1 flex flex-col justify-between gap-0.5">
+                    <div className={`${isXionganExec ? 'text-[11px]' : 'text-[9.5px]'} font-bold leading-tight text-[#141D40]`}>
+                      {isXionganExec ? cert.shortIssuer.replace(/ \([^)]+\)/, '') : cert.shortIssuer}
                     </div>
-                    <div className="text-[11px] font-bold leading-tight" style={{ color: cert.accent }}>
+                    <div className={`${isXionganExec ? 'text-[12.5px]' : 'text-[11px]'} font-extrabold leading-tight`} style={{ color: cert.accent }}>
                       {cert.title}
                     </div>
-                    <div className="text-[9px] text-slate-600 leading-tight">
-                      {cert.certType}
-                    </div>
-                    <span className="inline-block self-start px-1.5 py-0.5 rounded bg-white/90 border border-black/10 text-[8.5px] font-mono-num font-bold text-[#262E5C]">
+                    {!isXionganExec && (
+                      <div className="text-[9px] text-slate-600 leading-tight">{cert.certType}</div>
+                    )}
+                    <span className={`inline-block self-start px-1.5 py-0.5 rounded bg-white/90 border border-black/10 ${isXionganExec ? 'text-[10.5px]' : 'text-[8.5px]'} font-mono-num font-bold text-[#141D40]`}>
                       {cert.levels}
                     </span>
                   </div>
@@ -508,60 +530,62 @@ export const Slide08WorkstationCert: React.FC = () => {
               ))}
             </div>
 
-            {/* Core L1-L6 x P1-P4 Mapping Table */}
-            <table className="w-full text-[10.5px] border-collapse">
+            <table className={`w-full ${isXionganExec ? 'text-[12.5px]' : 'text-[10.5px]'} border-collapse`}>
               <thead>
-                <tr className="bg-[#323D7A] text-white">
+                <tr className="bg-[#263166] text-white">
                   <th className="text-left py-1.5 px-2 font-semibold">能力/岗位</th>
-                  <th className="text-left py-1.5 px-2 font-semibold">核心出口（参考月薪）</th>
+                  <th className="text-left py-1.5 px-2 font-semibold">出口（月薪）</th>
                   <th className="text-right py-1.5 px-2 font-semibold">对标认证</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E6ECFA]">
                 <tr>
-                  <td className="py-1.5 px-2 font-mono-num font-bold text-[#3559E0]">L1–L3 · P1</td>
-                  <td className="py-1.5 px-2 text-slate-700">数采/遥操/标注质检（5–9K）</td>
-                  <td className="py-1.5 px-2 text-right text-slate-600">工信/人社初级证</td>
+                  <td className="py-1.5 px-2 font-mono-num font-bold text-[#2B50D8]">L1–L3 · P1</td>
+                  <td className="py-1.5 px-2 text-slate-700 font-medium">{isXionganExec ? '数采/质检 (5–9K)' : '数采/遥操/标注质检（5–9K）'}</td>
+                  <td className="py-1.5 px-2 text-right text-slate-600 font-medium">{isXionganExec ? '双部委初级' : '工信/人社初级证'}</td>
                 </tr>
                 <tr>
-                  <td className="py-1.5 px-2 font-mono-num font-bold text-[#3559E0]">L3–L5 · P2</td>
-                  <td className="py-1.5 px-2 text-slate-700">运维交付/ROS部署/FAE（8–20K）</td>
-                  <td className="py-1.5 px-2 text-right text-slate-600">工信/人社中级证</td>
+                  <td className="py-1.5 px-2 font-mono-num font-bold text-[#2B50D8]">L3–L5 · P2</td>
+                  <td className="py-1.5 px-2 text-slate-700 font-medium">{isXionganExec ? '运维/FAE (8–20K)' : '运维交付/ROS部署/FAE（8–20K）'}</td>
+                  <td className="py-1.5 px-2 text-right text-slate-600 font-medium">{isXionganExec ? '双部委中级' : '工信/人社中级证'}</td>
                 </tr>
                 <tr>
                   <td className="py-1.5 px-2 font-mono-num font-bold text-[#7862E8]">L4–L6 · P3</td>
-                  <td className="py-1.5 px-2 text-slate-700">应用开发/SLAM/2Sim（12–25K）</td>
-                  <td className="py-1.5 px-2 text-right text-[#7862E8] font-semibold">双部委＋央国企证</td>
+                  <td className="py-1.5 px-2 text-slate-700 font-medium">{isXionganExec ? '开发/2Sim (12–25K)' : '应用开发/SLAM/2Sim（12–25K）'}</td>
+                  <td className="py-1.5 px-2 text-right text-[#7862E8] font-bold">{isXionganExec ? '双国证+企证' : '双部委＋央国企证'}</td>
                 </tr>
                 <tr>
                   <td className="py-1.5 px-2 font-mono-num font-bold text-[#E66F33]">L6+ · P4</td>
-                  <td className="py-1.5 px-2 text-slate-700">
-                    {isUniversity ? 'IL/RL/VLA算法/科研攻关（20–40K）' : 'IL/RL/VLA算法/OPC（20–40K）'}
+                  <td className="py-1.5 px-2 text-slate-700 font-medium">
+                    {isUniversity ? 'IL/RL/VLA算法/科研攻关（20–40K）' : isXionganExec ? 'VLA算法/OPC (20–40K)' : 'IL/RL/VLA算法/OPC（20–40K）'}
                   </td>
-                  <td className="py-1.5 px-2 text-right text-[#E66F33] font-semibold">双部委高级＋赛证</td>
+                  <td className="py-1.5 px-2 text-right text-[#E66F33] font-bold">{isXionganExec ? '高级证+赛证' : '双部委高级＋赛证'}</td>
                 </tr>
               </tbody>
             </table>
 
-            {/* Bottom Official Assessment Weight Progression Strip */}
-            <div className="bg-[#F7F9FE] border border-[#E2E8F6] rounded px-2.5 py-1 flex items-center justify-between gap-2 text-[9.5px] text-slate-600">
-              <span className="font-bold text-[#262E5C] shrink-0">考评权重递进：</span>
-              <span className="truncate font-mono-num">
-                初级<strong className="text-[#3559E0]">(调40/操30)</strong> → 中级
-                <strong className="text-[#7862E8]">(四项各25%)</strong> → 高级
-                <strong className="text-[#E66F33]">(部35/数30)</strong>
-              </span>
-            </div>
+            {!isXionganExec && (
+              <div className="bg-[#F7F9FE] border border-[#E2E8F6] rounded px-2.5 py-1 flex items-center justify-between gap-2 text-[9.5px] text-slate-600">
+                <span className="font-bold text-[#262E5C] shrink-0">考评权重递进：</span>
+                <span className="truncate font-mono-num">
+                  初级<strong className="text-[#3559E0]">(调40/操30)</strong> → 中级
+                  <strong className="text-[#7862E8]">(四项各25%)</strong> → 高级
+                  <strong className="text-[#E66F33]">(部35/数30)</strong>
+                </span>
+              </div>
+            )}
           </div>
 
-          <div className="bg-[#323D7A] text-white rounded p-3 flex items-center gap-3">
-            <GraduationCap className="w-6 h-6 text-[#E66F33] shrink-0" />
-            <div className="text-[11px] leading-snug">
-              <div className="font-bold text-white">校企“双导师制”与高校师资赋能</div>
-              <div className="text-[#D5DDF8]/85 mt-0.5">
-                {isXiongan
-                  ? '企业一线 FAE 讲实景实操 + 高校教授讲底层理论，同步开展“双师型”师资研修营反哺合作院校。'
-                  : '企业一线 FAE 讲实景实操 + 高校教授讲底层理论，同步开展“双师型”师资研修营反哺重庆本地院校。'}
+          <div className="bg-[#263166] text-white rounded p-3 flex items-center gap-3">
+            <GraduationCap className="w-6 h-6 text-[#F4935E] shrink-0" />
+            <div className={`${isXionganExec ? 'text-[13px]' : 'text-[11px]'} leading-snug`}>
+              <div className="font-bold text-white">校企“双导师制”与师资赋能</div>
+              <div className="text-[#D5DDF8] mt-0.5">
+                {isXionganExec
+                  ? '企业 FAE 讲真机实操 + 高校教授讲理论，反哺合作院校师资'
+                  : isXiongan
+                    ? '企业一线 FAE 讲实景实操 + 高校教授讲底层理论，同步开展“双师型”师资研修营反哺区域合作院校。'
+                    : '企业一线 FAE 讲实景实操 + 高校教授讲底层理论，同步开展“双师型”师资研修营反哺重庆本地院校。'}
               </div>
             </div>
           </div>
@@ -615,150 +639,180 @@ export const Slide08WorkstationCert: React.FC = () => {
 };
 
 export const Slide09TalentMethod1Plus1: React.FC = () => {
-  const { isXiongan, isUniversity } = useDeckEdition();
-  const levelColors = ['#323D7A', '#3559E0', '#3559E0', '#7862E8', '#7862E8', '#E66F33'];
+  const { isXiongan, isXionganExec, isUniversity } = useDeckEdition();
+  const levelColors = ['#263166', '#2B50D8', '#2B50D8', '#7862E8', '#7862E8', '#E66F33'];
   const levelTrackTags = ['基础班', '基础班', '基础/精英', '精英班', '精英/定制', '定制班'];
 
   const trainingTracks = [
     {
       code: '01 · 基础班',
-      subtitle: '通用上岗与数采作业体系',
-      levelTag: 'L1 → L3（触达 L4）',
-      audience: '高职/应用型本科生 · 转型人员 · 数采作业新人',
-      accent: '#3559E0',
+      subtitle: '通用上岗与数采作业',
+      levelTag: 'L1 → L3',
+      audience: '高职/应用本科 · 数采新人',
+      accent: '#2B50D8',
       highlightBg: false,
-      points: [
-        '安全准入（一票否决）与 Python / Linux / ROS 2 工具链筑基',
-        '视觉感知、建图导航、机械臂与遥操数采/质检标准实操',
-        '高密度仿真跑通功能闭环，关键节点集中上真机验证',
-      ],
-      outcome: '出口：P1 数采/遥操/质检岗 · 对标工信部初级认证',
+      points: isXionganExec
+        ? ['安全准入与 Python / ROS 2 筑基', '视觉导航、遥操数采与质检实操']
+        : [
+            '安全准入（一票否决）与 Python / Linux / ROS 2 工具链筑基',
+            '视觉感知、建图导航、机械臂与遥操数采/质检标准实操',
+            '高密度仿真跑通功能闭环，关键节点集中上真机验证',
+          ],
+      outcome: isXionganExec ? 'P1 数采/质检岗 · 双部委初级证' : '出口：P1 数采/遥操/质检岗 · 对标工信部初级认证',
     },
     {
       code: '02 · 精英班',
-      subtitle: '系统开发与现场交付体系',
+      subtitle: '系统开发与现场交付',
       levelTag: 'L3 → L5',
-      audience: '本科/硕士工科生 · 机器人工程骨干 · 现场 FAE',
+      audience: '本科/硕士工科 · 现场 FAE',
       accent: '#7862E8',
       highlightBg: false,
-      points: [
-        '多形态本体（四足/轮臂/人形）运控联调与大小脑协同部署',
-        '2Sim 虚实迁移、IL/RL 策略训练基础、标定排障与运维监控',
-        '非脚本化异常处理、系统联调测试与标准工程交付文档',
-      ],
-      outcome: '出口：P2/P3 部署运维/ROS开发岗 · 工信部中级认证',
+      points: isXionganExec
+        ? ['多形态本体运控与大小脑协同部署', '2Sim 虚实迁移、排障标定与工程交付']
+        : [
+            '多形态本体（四足/轮臂/人形）运控联调与大小脑协同部署',
+            '2Sim 虚实迁移、IL/RL 策略训练基础、标定排障与运维监控',
+            '非脚本化异常处理、系统联调测试与标准工程交付文档',
+          ],
+      outcome: isXionganExec ? 'P2/P3 部署运维/ROS岗 · 中级证' : '出口：P2/P3 部署运维/ROS开发岗 · 工信部中级认证',
     },
     {
       code: '03 · 定制班',
-      subtitle: '央国企产线实战与前沿算法体系',
+      subtitle: '央国企产线实战与算法',
       levelTag: 'L4 → L6+',
       audience: isUniversity
         ? '四校AI学院硕博团队 · 助教/博后兼职讲师 · 央企订单班'
-        : isXiongan
-          ? '央国企/行业链主骨干 · 高校科研团队 · OPC 创业者'
-          : '在渝央国企/链主骨干 · 高校科研团队 · OPC 创业者',
+        : isXionganExec
+          ? '央国企骨干 · 科研团队 · OPC'
+          : isXiongan
+            ? '行业央国企/链主骨干 · 高校科研团队 · OPC 创业者'
+            : '在渝央国企/链主骨干 · 高校科研团队 · OPC 创业者',
       accent: '#E66F33',
       highlightBg: true,
-      points: [
-        isUniversity
-          ? '对接四校优势学科与央国企真景任务书，联合申报科研课题'
-          : isXiongan
-            ? '锚定行业链主真实产线任务书，定向攻关工位工艺'
-            : '锚定重庆“33618”真实产线任务书，定向攻关行业工位工艺',
-        'ACT / Diffusion / VLA 大模型微调与人在环（HIL）优化',
-        isUniversity
-          ? '定向招募合作高校团队助教/博士/博后任讲师，双师共赢不臃肿'
-          : '企业一线 FAE + 高校教授双导师带队，交付可上线方案',
-      ],
-      outcome: '出口：P3/P4 算法/集成骨干 · 央国企联合证 + 高级/赛证',
+      points: isXionganExec
+        ? ['锚定行业链主真产线任务书定向攻关', 'ACT / Diffusion / VLA 微调与双导师交付']
+        : [
+            isUniversity
+              ? '对接四校优势学科与央国企真景任务书，联合申报科研课题'
+              : isXiongan
+                ? '锚定行业链主真实产线任务书，定向攻关行业工位工艺'
+                : '锚定重庆“33618”真实产线任务书，定向攻关行业工位工艺',
+            'ACT / Diffusion / VLA 大模型微调与人在环（HIL）优化',
+            isUniversity
+              ? '定向招募合作高校团队助教/博士/博后任讲师，双师共赢不臃肿'
+              : '企业一线 FAE + 高校教授双导师带队，交付可上线方案',
+          ],
+      outcome: isXionganExec ? 'P3/P4 算法骨干 · 企证 + 高级/赛证' : '出口：P3/P4 算法/集成骨干 · 央国企联合证 + 高级/赛证',
     },
+  ];
+
+  const conciseOnePlusOne = [
+    { step: '01 院校属地筑基', level: 'L1–L2', owner: '合作院校', content: '校内低成本完成理论与基础仿真' },
+    { step: '02 旗舰中心实景集训', level: 'L3–L4', owner: '区域旗舰中心', content: '集中真机实操、实景作业与双国证考评' },
+    { step: '03 产业就业与 OPC', level: 'L5–L6+', owner: '链主企业 / OPC', content: '直通央国企产线岗位与 OPC 创业孵化' },
   ];
 
   return (
     <div className="h-full flex flex-col justify-between gap-2.5">
-      {/* Band 1: L1-L6 Six-Level Progression + 4 OEM Partner Curriculum Integration */}
-      <div className="bg-[#F7F9FE] border border-[#E2E8F6] rounded p-2.5">
-        <div className="flex items-center justify-between mb-1.5">
-          <div className="flex items-center gap-1.5 text-xs font-bold text-[#262E5C]">
-            <Layers className="w-3.5 h-3.5 text-[#3559E0]" />
-            <span>L1–L6 六级能力坐标 × 8篇36章全主线（横向整合4家主流本体厂商课程）</span>
+      {/* Band 1: L1-L6 Six-Level Progression */}
+      <div className="bg-[#F7F9FE] border border-[#E2E8F6] rounded p-3">
+        <div className="flex items-center justify-between mb-2">
+          <div className={`flex items-center gap-1.5 ${isXionganExec ? 'text-[14.5px]' : 'text-xs'} font-bold text-[#141D40]`}>
+            <Layers className="w-4 h-4 text-[#2B50D8]" />
+            <span>
+              {isXionganExec
+                ? 'L1–L6 六级能力坐标 × 8篇36章全主线'
+                : 'L1–L6 六级能力坐标 × 8篇36章全主线（横向整合4家主流本体厂商课程）'}
+            </span>
           </div>
-          <div className="flex items-center gap-2 text-[10px]">
+          <div className={`flex items-center gap-2 ${isXionganExec ? 'text-[12px]' : 'text-[10px]'}`}>
             {FOUR_PARTNERS_INTEGRATION.map((p) => (
               <span
                 key={p.partner}
-                className="px-1.5 py-0.5 rounded bg-white border border-[#E2E8F6] text-[#262E5C] font-semibold"
+                className="px-2 py-0.5 rounded bg-white border border-[#E2E8F6] text-[#141D40] font-bold"
               >
                 {p.partner}
-                <span className="text-slate-400 font-normal ml-1">{p.focus.split(' · ')[0]}</span>
+                {!isXionganExec && (
+                  <span className="text-slate-400 font-normal ml-1">{p.focus.split(' · ')[0]}</span>
+                )}
               </span>
             ))}
           </div>
         </div>
 
-        <div className="grid grid-cols-6 gap-2">
+        <div className="grid grid-cols-6 gap-2.5">
           {CAPABILITY_LEVELS.map((lv, idx) => (
             <div
               key={lv.code}
-              className="bg-white border border-[#E2E8F6] rounded p-2 flex flex-col justify-between"
+              className="bg-white border border-[#E2E8F6] rounded p-2.5 flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between">
                   <span
-                    className="text-xs font-mono-num font-bold text-white px-1.5 py-0.5 rounded"
+                    className={`${isXionganExec ? 'text-[13px]' : 'text-xs'} font-mono-num font-bold text-white px-2 py-0.5 rounded`}
                     style={{ backgroundColor: levelColors[idx] }}
                   >
                     {lv.code}
                   </span>
-                  <span className="text-[10px] font-mono-num text-slate-500">{lv.chapters}</span>
+                  <span className={`${isXionganExec ? 'text-[11.5px] font-semibold' : 'text-[10px]'} font-mono-num text-slate-500`}>
+                    {lv.chapters}
+                  </span>
                 </div>
-                <div className="text-[11px] font-bold text-[#262E5C] mt-1 leading-tight">
+                <div className={`${isXionganExec ? 'text-[14px] mt-1.5' : 'text-[11px] mt-1'} font-bold text-[#141D40] leading-tight`}>
                   {lv.name}
                 </div>
-                <p className="text-[9.5px] text-slate-600 mt-0.5 leading-snug line-clamp-2">
-                  {lv.proposition}
-                </p>
+                {!isXionganExec && (
+                  <p className="text-[9.5px] text-slate-600 mt-0.5 leading-snug line-clamp-2">
+                    {lv.proposition}
+                  </p>
+                )}
               </div>
-              <div className="mt-1.5 pt-1 border-t border-[#E6ECFA] flex items-center justify-between text-[9.5px]">
-                <span className="text-[#3559E0] font-semibold">{lv.certTier}</span>
-                <span className="text-slate-500 font-medium">{levelTrackTags[idx]}</span>
+              <div className={`mt-2 pt-1.5 border-t border-[#E6ECFA] flex items-center justify-between ${isXionganExec ? 'text-[11.5px]' : 'text-[9.5px]'}`}>
+                <span className="text-[#2B50D8] font-bold">{lv.certTier}</span>
+                <span className="text-slate-500 font-semibold">{levelTrackTags[idx]}</span>
               </div>
             </div>
           ))}
         </div>
       </div>
 
-      {/* Band 2: Flexible-Cycle 80%/20% Method + Three Cultivating Systems (基础班 / 精英班 / 定制班) */}
+      {/* Band 2: 80%/20% Method + Three Training Tracks */}
       <div className="flex-1 min-h-0 grid grid-cols-12 gap-3">
-        {/* Left 3 cols: Core Teaching Principle Block */}
-        <div className="col-span-3 bg-[#323D7A] text-white rounded p-3 flex flex-col justify-between">
+        <div className="col-span-3 bg-[#263166] text-white rounded p-3.5 flex flex-col justify-between">
           <div>
-            <div className="text-[10.5px] font-mono-num font-bold text-[#E66F33]">
+            <div className={`${isXionganExec ? 'text-[12px]' : 'text-[10.5px]'} font-mono-num font-bold text-[#F4935E]`}>
               弹性周期 · 虚实融合教学法
             </div>
-            <div className="text-sm font-bold mt-0.5">80% 仿真 × 20% 真机</div>
-            <p className="text-[10.5px] text-[#D5DDF8]/85 mt-1 leading-snug">
-              学制按学员基础与企业需求灵活排课；高频排错前置到 GPU 仿真与离线样包，关键节点集中上真机验证，压降设备损耗与安全风险。
+            <div className={`${isXionganExec ? 'text-[20px] font-extrabold' : 'text-sm font-bold'} mt-1 leading-tight`}>
+              80% 仿真 × 20% 真机
+            </div>
+            <p className={`${isXionganExec ? 'text-[13px] text-[#E0E8FF] mt-2 leading-relaxed' : 'text-[10.5px] text-[#D5DDF8]/85 mt-1 leading-snug'}`}>
+              {isXionganExec
+                ? '高频排错前置到 GPU 仿真，关键节点集中上真机，大幅降低损耗与风险'
+                : '学制按学员基础与企业需求灵活排课；高频排错前置到 GPU 仿真与离线样包，关键节点集中上真机验证，压降设备损耗与安全风险。'}
             </p>
           </div>
-          <div className="grid grid-cols-2 gap-1.5 pt-2 border-t border-white/15 text-center">
+          <div className="grid grid-cols-2 gap-2 pt-2.5 border-t border-white/15 text-center">
             <div className="bg-white/10 rounded py-1.5">
-              <div className="text-sm font-bold font-mono-num text-[#E66F33]">三类班型</div>
-              <div className="text-[9.5px] text-[#C7D4FF]">周期按需弹性排课</div>
+              <div className={`${isXionganExec ? 'text-[16px]' : 'text-sm'} font-extrabold font-mono-num text-[#F4935E]`}>
+                三类班型
+              </div>
+              <div className={`${isXionganExec ? 'text-[11px]' : 'text-[9.5px]'} text-[#C7D4FF]`}>弹性排课</div>
             </div>
             <div className="bg-white/10 rounded py-1.5">
-              <div className="text-sm font-bold font-mono-num text-white">双闭环</div>
-              <div className="text-[9.5px] text-[#C7D4FF]">仿真＋真机实证</div>
+              <div className={`${isXionganExec ? 'text-[16px]' : 'text-sm'} font-extrabold font-mono-num text-white`}>
+                双闭环
+              </div>
+              <div className={`${isXionganExec ? 'text-[11px]' : 'text-[9.5px]'} text-[#C7D4FF]`}>仿真+真机</div>
             </div>
           </div>
         </div>
 
-        {/* Right 9 cols: Three Training Systems (基础班 / 精英班 / 定制班) */}
-        <div className="col-span-9 grid grid-cols-3 gap-2.5">
+        <div className="col-span-9 grid grid-cols-3 gap-3">
           {trainingTracks.map((tr) => (
             <div
               key={tr.code}
-              className={`rounded border p-2.5 flex flex-col justify-between ${
+              className={`rounded border ${isXionganExec ? 'p-3.5' : 'p-2.5'} flex flex-col justify-between ${
                 tr.highlightBg
                   ? 'bg-[#FFF8F4] border-[#F5D8C8]'
                   : 'bg-white border-[#E2E8F6]'
@@ -767,22 +821,28 @@ export const Slide09TalentMethod1Plus1: React.FC = () => {
               <div>
                 <div className="flex items-center justify-between gap-1">
                   <span
-                    className="text-[12px] font-bold"
+                    className={`${isXionganExec ? 'text-[15.5px] font-extrabold' : 'text-[12px] font-bold'}`}
                     style={{ color: tr.accent }}
                   >
                     {tr.code}
                   </span>
-                  <span className="text-[9.5px] font-mono-num font-semibold px-1.5 py-0.5 rounded bg-[#F7F9FE] text-[#262E5C] border border-[#E2E8F6]">
+                  <span
+                    className={`${
+                      isXionganExec ? 'text-[12px]' : 'text-[9.5px]'
+                    } font-mono-num font-bold px-2 py-0.5 rounded bg-[#F7F9FE] text-[#141D40] border border-[#E2E8F6]`}
+                  >
                     {tr.levelTag}
                   </span>
                 </div>
-                <div className="text-[11.5px] font-bold text-[#262E5C] mt-1">{tr.subtitle}</div>
-                <div className="text-[9.5px] text-slate-500 mt-0.5 truncate">
-                  面向：{tr.audience}
+                <div className={`${isXionganExec ? 'text-[14.5px] mt-1.5' : 'text-[11.5px] mt-1'} font-bold text-[#141D40]`}>
+                  {tr.subtitle}
                 </div>
-                <ul className="mt-1.5 space-y-1 text-[10px] text-slate-600 leading-snug">
+                <div className={`${isXionganExec ? 'text-[12px] mt-0.5' : 'text-[9.5px] mt-0.5'} text-slate-500 truncate`}>
+                  {tr.audience}
+                </div>
+                <ul className={`${isXionganExec ? 'mt-2 space-y-1.5 text-[13px] font-medium' : 'mt-1.5 space-y-1 text-[10px]'} text-slate-700 leading-snug`}>
                   {tr.points.map((pt) => (
-                    <li key={pt} className="flex items-start gap-1">
+                    <li key={pt} className="flex items-start gap-1.5">
                       <span className="font-bold shrink-0" style={{ color: tr.accent }}>
                         ·
                       </span>
@@ -791,7 +851,7 @@ export const Slide09TalentMethod1Plus1: React.FC = () => {
                   ))}
                 </ul>
               </div>
-              <div className="mt-1.5 pt-1.5 border-t border-[#E2E8F6] text-[10px] font-semibold text-[#262E5C] leading-snug">
+              <div className={`mt-2 pt-2 border-t border-[#E2E8F6] ${isXionganExec ? 'text-[12.5px]' : 'text-[10px]'} font-bold text-[#141D40] leading-snug`}>
                 {tr.outcome}
               </div>
             </div>
@@ -800,60 +860,62 @@ export const Slide09TalentMethod1Plus1: React.FC = () => {
       </div>
 
       {/* Band 3: "1+1" Asset-Light Regional Replication Model */}
-      <div className="bg-white border border-[#E2E8F6] rounded p-2.5">
-        <div className="flex items-center justify-between mb-1.5">
-          <span className="text-xs font-bold text-[#262E5C]">
+      <div className="bg-white border border-[#E2E8F6] rounded p-3">
+        <div className="flex items-center justify-between mb-2">
+          <span className={`${isXionganExec ? 'text-[14.5px]' : 'text-xs'} font-bold text-[#141D40]`}>
             {isUniversity
               ? '“1+1”雄安校企轻资产协同 · 四校院内学原理 + 基地做真机 + 硕博师资共建'
-              : isXiongan
-                ? '“1+1”属地轻资产复制模式 · 赋能区域合作院校与多点规模招生'
-                : '“1+1”属地轻资产复制模式 · 赋能重庆区县院校与成渝双核规模招生'}
+              : isXionganExec
+                ? '“1+1”属地轻资产复制 · 联动区域院校多点招生'
+                : isXiongan
+                  ? '“1+1”属地轻资产复制模式 · 赋能区域院校与多点规模招生'
+                  : '“1+1”属地轻资产复制模式 · 赋能重庆区县院校与成渝双核规模招生'}
           </span>
-          <span className="text-[10.5px] font-semibold text-[#E66F33]">
+          <span className={`${isXionganExec ? 'text-[12.5px]' : 'text-[10.5px]'} font-bold text-[#E66F33]`}>
             {isUniversity
               ? '高校免重资产重复采购 · 博士/博后任兼职讲师双赢'
               : '一次重资产投入 → 辐射全城多点生源'}
           </span>
         </div>
 
-        <div className="flex items-stretch gap-2">
-          {ONE_PLUS_ONE_STEPS.map((st, idx) => (
+        <div className="flex items-stretch gap-2.5">
+          {(isXionganExec ? conciseOnePlusOne : ONE_PLUS_ONE_STEPS).map((st, idx) => (
             <React.Fragment key={st.step}>
               <div
-                className={`flex-1 rounded px-3 py-2 border ${
+                className={`flex-1 rounded px-3.5 py-2.5 border ${
                   idx === 1
-                    ? 'bg-[#323D7A] text-white border-[#323D7A]'
-                    : 'bg-[#F7F9FE] text-[#22284E] border-[#E2E8F6]'
+                    ? 'bg-[#263166] text-white border-[#263166]'
+                    : 'bg-[#F7F9FE] text-[#141D40] border-[#E2E8F6]'
                 }`}
               >
                 <div className="flex items-center justify-between">
                   <span
-                    className={`text-[11.5px] font-bold ${
-                      idx === 1 ? 'text-white' : 'text-[#262E5C]'
+                    className={`${isXionganExec ? 'text-[14.5px]' : 'text-[11.5px]'} font-bold ${
+                      idx === 1 ? 'text-white' : 'text-[#141D40]'
                     }`}
                   >
                     {st.step}
                   </span>
                   <span
-                    className={`text-[10px] font-mono-num font-bold px-1.5 py-0.5 rounded ${
+                    className={`${isXionganExec ? 'text-[12px]' : 'text-[10px]'} font-mono-num font-bold px-2 py-0.5 rounded ${
                       idx === 1
                         ? 'bg-[#E66F33] text-white'
-                        : 'bg-white text-[#3559E0] border border-[#C9D6FF]'
+                        : 'bg-white text-[#2B50D8] border border-[#C9D6FF]'
                     }`}
                   >
                     {st.level}
                   </span>
                 </div>
                 <div
-                  className={`text-[10px] font-semibold mt-0.5 ${
-                    idx === 1 ? 'text-[#B8CAFF]' : 'text-[#3559E0]'
+                  className={`${isXionganExec ? 'text-[12px]' : 'text-[10px]'} font-semibold mt-1 ${
+                    idx === 1 ? 'text-[#B8CAFF]' : 'text-[#2B50D8]'
                   }`}
                 >
-                  承接主体：{st.owner}
+                  {isXionganExec ? st.owner : `承接主体：${st.owner}`}
                 </div>
                 <p
-                  className={`text-[10px] mt-1 leading-snug ${
-                    idx === 1 ? 'text-[#D5DDF8]' : 'text-slate-600'
+                  className={`${isXionganExec ? 'text-[12.5px]' : 'text-[10px]'} mt-1 leading-snug ${
+                    idx === 1 ? 'text-[#E0E8FF]' : 'text-slate-600'
                   }`}
                 >
                   {st.content}
@@ -861,7 +923,7 @@ export const Slide09TalentMethod1Plus1: React.FC = () => {
               </div>
               {idx < ONE_PLUS_ONE_STEPS.length - 1 && (
                 <div className="flex items-center shrink-0">
-                  <ArrowRight className="w-4 h-4 text-[#3559E0]" />
+                  <ArrowRight className="w-4 h-4 text-[#2B50D8]" />
                 </div>
               )}
             </React.Fragment>

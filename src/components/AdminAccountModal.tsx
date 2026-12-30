@@ -37,7 +37,7 @@ interface AdminAccountModalProps {
   initialEditionFilter?: DeckEdition | 'all';
 }
 
-const EDITION_ORDER: DeckEdition[] = ['xiongan', 'chongqing', 'university'];
+const EDITION_ORDER: DeckEdition[] = ['xiongan', 'xiongan-exec', 'chongqing', 'university'];
 
 export const AdminAccountModal: React.FC<AdminAccountModalProps> = ({
   open,
@@ -133,6 +133,7 @@ export const AdminAccountModal: React.FC<AdminAccountModalProps> = ({
     const counts: Record<DeckEdition | 'all', number> = {
       all: entries.length,
       xiongan: 0,
+      'xiongan-exec': 0,
       chongqing: 0,
       university: 0,
     };
@@ -146,6 +147,7 @@ export const AdminAccountModal: React.FC<AdminAccountModalProps> = ({
     const counts: Record<DeckEdition | 'all', number> = {
       all: 0,
       xiongan: 0,
+      'xiongan-exec': 0,
       chongqing: 0,
       university: 0,
     };
@@ -403,7 +405,7 @@ export const AdminAccountModal: React.FC<AdminAccountModalProps> = ({
             /* ==================== TAB 1: MULTI-EDITION FEEDBACK BOOK ==================== */
             <div className="space-y-4">
               {/* Edition Selector Strip (Clear Per-Deck Overview) */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
                 {(['all', ...EDITION_ORDER] as Array<DeckEdition | 'all'>).map((edKey) => {
                   const active = editionFilter === edKey;
                   const title =

@@ -71,7 +71,14 @@ function AppWorkspace() {
   const [edition, setEditionState] = useState<DeckEdition>(() => {
     try {
       const saved = localStorage.getItem(EDITION_STORAGE_KEY);
-      if (saved === 'xiongan' || saved === 'chongqing' || saved === 'university') return saved;
+      if (
+        saved === 'xiongan' ||
+        saved === 'xiongan-exec' ||
+        saved === 'chongqing' ||
+        saved === 'university'
+      ) {
+        return saved;
+      }
     } catch {
       // Ignore storage errors
     }
@@ -165,6 +172,7 @@ function AppWorkspace() {
     };
     return {
       xiongan: readMap(`${NOTES_STORAGE_KEY}_xiongan`),
+      'xiongan-exec': readMap(`${NOTES_STORAGE_KEY}_xiongan-exec`),
       chongqing: readMap(NOTES_STORAGE_KEY),
       university: readMap(`${NOTES_STORAGE_KEY}_university`),
     };
@@ -428,7 +436,11 @@ function AppWorkspace() {
             >
               <div
                 className={`h-full bg-[#E66F33] ${
-                  edition === 'chongqing' ? 'w-48' : edition === 'university' ? 'w-28' : 'w-20'
+                  edition === 'chongqing'
+                    ? 'w-48'
+                    : edition === 'university' || edition === 'xiongan-exec'
+                      ? 'w-28'
+                      : 'w-20'
                 }`}
               />
             </div>
@@ -436,7 +448,7 @@ function AppWorkspace() {
 
           {/* Strict 3-Zone Top Header Bar (shadcn clean hairline aesthetic) */}
           {!isFullscreen && (
-            <header className="shrink-0 h-14 bg-white border-b border-[var(--ed-border)] px-5 flex items-center justify-between gap-5">
+            <header className="shrink-0 h-14 bg-white border-b border-[var(--ed-border)] px-5 flex items-center justify-between gap-4">
               {/* Zone 1: Brand Wordmark + Minimalist shadcn Segmented Edition Switcher */}
               <div className="flex items-center gap-3 shrink-0 whitespace-nowrap">
                 <div className="flex items-center gap-2">
@@ -458,20 +470,33 @@ function AppWorkspace() {
                   <button
                     type="button"
                     onClick={() => setEdition('xiongan')}
-                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[5px] text-[11px] font-semibold transition-all cursor-pointer ${
+                    className={`inline-flex items-center gap-1.5 px-2 py-1 rounded-[5px] text-[11px] font-semibold transition-all cursor-pointer ${
                       edition === 'xiongan'
                         ? 'bg-white text-[#1B2446] shadow-2xs ring-1 ring-slate-200/90'
                         : 'text-slate-500 hover:text-[#1B2446]'
                     }`}
-                    title="雄安标准版 V3.2：精密工程蓝图风，面向各省市政府与产业园区汇报"
+                    title="雄安标准版 V3.2：精密工程蓝图风（完整详尽版），面向各省市政府与产业园区汇报"
                   >
                     <span className="w-1.5 h-1.5 rounded-full bg-[#2B50D8]" />
                     <span>雄安标准版 V3.2</span>
                   </button>
                   <button
                     type="button"
+                    onClick={() => setEdition('xiongan-exec')}
+                    className={`inline-flex items-center gap-1.5 px-2 py-1 rounded-[5px] text-[11px] font-semibold transition-all cursor-pointer ${
+                      edition === 'xiongan-exec'
+                        ? 'bg-white text-[#1B2446] shadow-2xs ring-1 ring-[#F2CEB8]'
+                        : 'text-slate-500 hover:text-[#1B2446]'
+                    }`}
+                    title="雄安精简版 V3.3：大字速览高管汇报版，专为大会场后排清晰阅读与 10 秒看懂提炼"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#E66F33]" />
+                    <span>雄安精简版 V3.3</span>
+                  </button>
+                  <button
+                    type="button"
                     onClick={() => setEdition('chongqing')}
-                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[5px] text-[11px] font-semibold transition-all cursor-pointer ${
+                    className={`inline-flex items-center gap-1.5 px-2 py-1 rounded-[5px] text-[11px] font-semibold transition-all cursor-pointer ${
                       edition === 'chongqing'
                         ? 'bg-white text-[#161B2E] shadow-2xs ring-1 ring-slate-200/90'
                         : 'text-slate-500 hover:text-[#161B2E]'
@@ -484,7 +509,7 @@ function AppWorkspace() {
                   <button
                     type="button"
                     onClick={() => setEdition('university')}
-                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[5px] text-[11px] font-semibold transition-all cursor-pointer ${
+                    className={`inline-flex items-center gap-1.5 px-2 py-1 rounded-[5px] text-[11px] font-semibold transition-all cursor-pointer ${
                       edition === 'university'
                         ? 'bg-[#FAF8F2] text-[#1B254A] shadow-2xs ring-1 ring-[#D5CEBF]'
                         : 'text-slate-500 hover:text-[#1B254A]'

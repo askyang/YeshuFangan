@@ -47,7 +47,7 @@ const COURSE_TEXTBOOKS: CourseTextbookItem[] = [
     title: '数据采集与示范实践',
     track: 'core',
     trackLabel: '通用步骤',
-    coverImg: '/assets/aistudio/cover-01_3cbdaa81.jpg',
+    coverImg: '/assets/aistudio/01-________________-B5-350DPI_d79dfd67.png',
     scenarioPool: '7门通用步骤 · 全场景共用',
     subScenarios: 'VR/主从遥操、UMI/Ego 第一视角采集、25% 抽检质控与三源成集规范',
     twinModules: 'Robot-Data 数采平台 + OPC 近源加密网关',
@@ -62,7 +62,7 @@ const COURSE_TEXTBOOKS: CourseTextbookItem[] = [
     title: '应用开发与系统部署',
     track: 'core',
     trackLabel: '通用步骤',
-    coverImg: '/assets/aistudio/cover-02_2796f36e.jpg',
+    coverImg: '/assets/aistudio/02-____________-B5-350DPI_abdce22d.png',
     scenarioPool: '7门通用步骤 · 全场景共用',
     subScenarios: '推理模型训练、SimME 仿真搭建、轮式/足式运控与真机部署联调',
     twinModules: 'Robot ME + TrainMgm + SimME2.0',
@@ -77,7 +77,7 @@ const COURSE_TEXTBOOKS: CourseTextbookItem[] = [
     title: '装配标定与维护维修',
     track: 'core',
     trackLabel: '通用步骤',
-    coverImg: '/assets/aistudio/cover-03_e0162912.jpg',
+    coverImg: '/assets/aistudio/03-____________-B5-350DPI_dd428681.png',
     scenarioPool: '7门通用步骤 · 全场景共用',
     subScenarios: '本体机械拆装、关节/视觉传感器标定、故障诊断排障与安全急停考核',
     twinModules: 'DTStudio 设备运维 SOP（三维虚拟拆装）',
@@ -92,7 +92,7 @@ const COURSE_TEXTBOOKS: CourseTextbookItem[] = [
     title: '城市服务机器人应用',
     track: 'scenario',
     trackLabel: '城市服务',
-    coverImg: '/assets/aistudio/cover-04_d9cfbae8.jpg',
+    coverImg: '/assets/aistudio/04-_____________-B5-350DPI_0dd310fa.png',
     scenarioPool: '城市服务大类 · 3个子场景',
     subScenarios: '02 地下管廊巡检 · 03 火灾/事故侦检救援 · 04 林业巡检与配送',
     twinModules: 'Robot ME + 四足/轮足多地形导航栈',
@@ -107,7 +107,7 @@ const COURSE_TEXTBOOKS: CourseTextbookItem[] = [
     title: '能源电力巡检机器人',
     track: 'scenario',
     trackLabel: '能源电力',
-    coverImg: '/assets/aistudio/cover-05_9e34bd34.jpg',
+    coverImg: '/assets/aistudio/05-_________-B5-350DPI_0d0547fb.png',
     scenarioPool: '能源电力大类 · 1个子场景',
     subScenarios: '06 电力巡检运维（配/输/变电站开关柜识别、红外测温与倒闸辅助）',
     twinModules: 'Robot-Data + SimME2.0 变电实景仿真',
@@ -122,7 +122,7 @@ const COURSE_TEXTBOOKS: CourseTextbookItem[] = [
     title: '物流分拣机器人操作',
     track: 'scenario',
     trackLabel: '物流分拣',
-    coverImg: '/assets/aistudio/cover-06_364899d6.jpg',
+    coverImg: '/assets/aistudio/06-_________-B5-350DPI_77200219.png',
     scenarioPool: '物流分拣大类 · 1个子场景',
     subScenarios: '05 仓储分拣与园区物流搬运（异形包裹识别、柔顺抓取与无人转运）',
     twinModules: 'TrainMgm (VLA分拣策略) + 轮式双臂本体',
@@ -137,7 +137,7 @@ const COURSE_TEXTBOOKS: CourseTextbookItem[] = [
     title: '石油石化作业机器人',
     track: 'scenario',
     trackLabel: '石油石化',
-    coverImg: '/assets/aistudio/cover-07_12d23bf0.jpg',
+    coverImg: '/assets/aistudio/07-_________-B5-350DPI_d257605c.png',
     scenarioPool: '石油石化大类 · 1个子场景',
     subScenarios: '07 炼化装置区巡检与高危阀门操作（仪表读数、旋钮开合与防爆规程）',
     twinModules: 'Robot-Data + 工业级防护四足/操作臂',
@@ -152,7 +152,7 @@ const COURSE_TEXTBOOKS: CourseTextbookItem[] = [
     title: '特种作业机器人集成',
     track: 'scenario',
     trackLabel: '有限空间',
-    coverImg: '/assets/aistudio/cover-08_5e54c8c2.jpg',
+    coverImg: '/assets/aistudio/08-_________-B5-350DPI_f41b517b.png',
     scenarioPool: '有限空间作业 · 1个子场景',
     subScenarios: '08 船舶分段/舱室受限空间焊接与特种多机协同加工',
     twinModules: 'SimME2.0 受限空间碰撞仿真 + 多轴控制',
@@ -167,7 +167,7 @@ const COURSE_TEXTBOOKS: CourseTextbookItem[] = [
     title: '智能制造机器人工位',
     track: 'scenario',
     trackLabel: '智能制造',
-    coverImg: '/assets/aistudio/cover-09_15015b3b.jpg',
+    coverImg: '/assets/aistudio/09-_________-B5-350DPI_eb2766bf.png',
     scenarioPool: '制造大类 · 3个子场景',
     subScenarios: '09 产线上下料 · 10 电气件精密装配与2C测试 · 11 料箱拆码垛',
     twinModules: '全栈六大子系统 · 产线级双足/轮式集群',
@@ -182,7 +182,7 @@ const COURSE_TEXTBOOKS: CourseTextbookItem[] = [
     title: '迎宾导览机器人交互',
     track: 'scenario',
     trackLabel: '迎宾导览',
-    coverImg: '/assets/aistudio/cover-10_7b49dcee.jpg',
+    coverImg: '/assets/aistudio/10-_____________-B5-350DPI_4d0ce828.png',
     scenarioPool: '迎宾导览大类 · 1个子场景',
     subScenarios: '01 展厅迎宾讲解与宾客导览（多模态语音交互、动态避障引领）',
     twinModules: 'ClassMgm + 多模态大模型交互引擎',
@@ -357,7 +357,7 @@ const ROBOT_FLEET_MODELS: RobotHardwareItem[] = [
  * P10 — Complete Static 7-Category · 11-Sub-Scenario Master Matrix (Zero Repeats)
  * ========================================================================== */
 export const Slide10ConfirmedScenarios: React.FC = () => {
-  const { isXiongan, isUniversity } = useDeckEdition();
+  const { isXiongan, isXionganExec, isUniversity } = useDeckEdition();
   const [showModulesModal, setShowModulesModal] = useState(false);
 
   const enterprisePillars = isUniversity
@@ -381,26 +381,47 @@ export const Slide10ConfirmedScenarios: React.FC = () => {
           border: 'border-[#F5D8C8]',
         },
       ]
-    : [
-        {
-          badge: '01 场景共建 · 筑牢真景基座',
-          desc: '央国企与龙头导入真实工艺、工装与验收口径，确保场景真实有效',
-          accent: 'text-[#3559E0]',
-          border: 'border-[#C9D6FF]',
-        },
-        {
-          badge: '02 业务定训 · 锚定双维能力',
-          desc: '企业最懂一线业务，直定具身模型能力指标与岗位人员能力标准',
-          accent: 'text-[#7862E8]',
-          border: 'border-[#D8CCFF]',
-        },
-        {
-          badge: '03 就业托底 · 贯通产教出口',
-          desc: '订单班考核直认与产线定向吸纳，构建高确定性产业就业保障',
-          accent: 'text-[#E66F33]',
-          border: 'border-[#F5D8C8]',
-        },
-      ];
+    : isXionganExec
+      ? [
+          {
+            badge: '01 场景共建',
+            desc: '导入真工艺与工装标准',
+            accent: 'text-[#2B50D8]',
+            border: 'border-[#C9D6FF]',
+          },
+          {
+            badge: '02 业务定训',
+            desc: '锚定模型与岗位双标准',
+            accent: 'text-[#7862E8]',
+            border: 'border-[#D8CCFF]',
+          },
+          {
+            badge: '03 就业托底',
+            desc: '订单班直通产线就业',
+            accent: 'text-[#E66F33]',
+            border: 'border-[#F5D8C8]',
+          },
+        ]
+      : [
+          {
+            badge: '01 场景共建 · 筑牢真景基座',
+            desc: '央国企与龙头导入真实工艺、工装与验收口径，确保场景真实有效',
+            accent: 'text-[#3559E0]',
+            border: 'border-[#C9D6FF]',
+          },
+          {
+            badge: '02 业务定训 · 锚定双维能力',
+            desc: '企业最懂一线业务，直定具身模型能力指标与岗位人员能力标准',
+            accent: 'text-[#7862E8]',
+            border: 'border-[#D8CCFF]',
+          },
+          {
+            badge: '03 就业托底 · 贯通产教出口',
+            desc: '订单班考核直认与产线定向吸纳，构建高确定性产业就业保障',
+            accent: 'text-[#E66F33]',
+            border: 'border-[#F5D8C8]',
+          },
+        ];
 
   const fiveElements = isUniversity
     ? [
@@ -421,39 +442,47 @@ export const Slide10ConfirmedScenarios: React.FC = () => {
   return (
     <div className="h-full flex flex-col justify-between gap-2 relative">
       {/* Top Executive Strip */}
-      <div className="shrink-0 bg-[#F7F9FE] border border-[#C9D6FF] rounded px-3 py-1.5 flex items-center gap-3">
+      <div className="shrink-0 bg-[#F7F9FE] border border-[#C9D6FF] rounded px-3.5 py-2 flex items-center gap-3">
         <div className="shrink-0 pr-3 border-r border-[#D6E0FA]">
-          <div className="text-[11px] font-bold text-[#262E5C] leading-tight">
+          <div className={`${isXionganExec ? 'text-[14.5px]' : 'text-[11px]'} font-bold text-[#141D40] leading-tight`}>
             {isUniversity ? '校企联合研发机制' : '龙头企业「三维赋能」'}
           </div>
-          <div className="text-[9px] font-bold text-[#E66F33] mt-0.5">
+          <div className={`${isXionganExec ? 'text-[11.5px]' : 'text-[9px]'} font-bold text-[#E66F33] mt-0.5`}>
             {isUniversity ? '企出题 · 校攻关 · 场赋能' : '景 · 训 · 岗 协同闭环'}
           </div>
         </div>
-        <div className="flex-1 grid grid-cols-3 gap-2">
+        <div className="flex-1 grid grid-cols-3 gap-2.5">
           {enterprisePillars.map((p) => (
             <div
               key={p.badge}
-              className={`bg-white rounded border ${p.border} px-2.5 py-1 flex flex-col justify-center`}
+              className={`bg-white rounded border ${p.border} px-3 py-1.5 flex ${
+                isXionganExec ? 'items-center justify-between gap-2' : 'flex-col justify-center'
+              }`}
             >
-              <div className={`text-[10px] font-bold ${p.accent} leading-tight`}>{p.badge}</div>
-              <div className="text-[9px] text-slate-600 mt-0.5 truncate">{p.desc}</div>
+              <div className={`${isXionganExec ? 'text-[13.5px]' : 'text-[10px]'} font-extrabold ${p.accent} leading-tight shrink-0`}>
+                {p.badge}
+              </div>
+              <div className={`${isXionganExec ? 'text-[12px] font-medium' : 'text-[9px] mt-0.5'} text-slate-600 truncate`}>
+                {p.desc}
+              </div>
             </div>
           ))}
         </div>
         <button
           type="button"
           onClick={() => setShowModulesModal(true)}
-          className="no-print shrink-0 inline-flex items-center gap-1 px-2 py-1.5 rounded bg-white border border-[#C9D6FF] hover:border-[#3559E0] text-[9.5px] font-bold text-[#3559E0] transition-colors cursor-pointer"
+          className={`no-print shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded bg-white border border-[#C9D6FF] hover:border-[#2B50D8] ${
+            isXionganExec ? 'text-[11.5px]' : 'text-[9.5px]'
+          } font-bold text-[#2B50D8] transition-colors cursor-pointer`}
           title="查看实景落地测试模块与合作伙伴清单原图"
         >
-          <Eye className="w-3 h-3" />
+          <Eye className="w-3.5 h-3.5" />
           <span>实景模块图</span>
         </button>
       </div>
 
       {/* 7 Categories × 11 Sub-Scenarios (4x2 Grid; #01 Smart Manufacturing spans 2 cols) */}
-      <div className="flex-1 min-h-0 grid grid-cols-4 grid-rows-2 gap-2">
+      <div className="flex-1 min-h-0 grid grid-cols-4 grid-rows-2 gap-2.5">
         {CONFIRMED_SCENARIOS.map((sc, idx) => {
           const isManufacturing = idx === 0;
           const isMultiSub = sc.subScenarios.length > 1;
@@ -461,9 +490,9 @@ export const Slide10ConfirmedScenarios: React.FC = () => {
           return (
             <div
               key={sc.id}
-              className={`rounded border p-2 flex flex-col justify-between min-h-0 ${
+              className={`rounded border ${isXionganExec ? 'p-2.5' : 'p-2'} flex flex-col justify-between min-h-0 ${
                 isManufacturing
-                  ? 'col-span-2 bg-[#F7F9FE] border-[#3559E0]'
+                  ? 'col-span-2 bg-[#F7F9FE] border-[#2B50D8]'
                   : 'bg-white border-[#E2E8F6]'
               }`}
             >
@@ -472,18 +501,24 @@ export const Slide10ConfirmedScenarios: React.FC = () => {
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0 flex-1">
                     <div className="flex items-baseline gap-1.5">
-                      <span className="text-[10.5px] font-mono-num font-bold text-[#E66F33]">
+                      <span className={`${isXionganExec ? 'text-[13.5px]' : 'text-[10.5px]'} font-mono-num font-extrabold text-[#E66F33]`}>
                         {sc.code}
                       </span>
-                      <h3 className="text-[12px] font-bold text-[#262E5C] truncate">
+                      <h3 className={`${isXionganExec ? 'text-[15.5px]' : 'text-[12px]'} font-extrabold text-[#141D40] truncate`}>
                         {sc.category}
                       </h3>
                     </div>
-                    <div className="text-[8.8px] font-medium text-[#3559E0] mt-0.5 truncate">
-                      {sc.subCountLabel}
-                    </div>
-                    <div className="mt-1 inline-flex items-center max-w-full bg-[#EEF3FE] border border-[#D4E0FA] rounded px-1.5 py-0.5 text-[8.8px] font-bold text-[#262E5C] truncate">
-                      <span className="text-[#3559E0] shrink-0 mr-1">
+                    {!isXionganExec && (
+                      <div className="text-[8.8px] font-medium text-[#3559E0] mt-0.5 truncate">
+                        {sc.subCountLabel}
+                      </div>
+                    )}
+                    <div
+                      className={`mt-1 inline-flex items-center max-w-full bg-[#EEF3FE] border border-[#D4E0FA] rounded px-2 py-0.5 ${
+                        isXionganExec ? 'text-[11.5px]' : 'text-[8.8px]'
+                      } font-bold text-[#141D40] truncate`}
+                    >
+                      <span className="text-[#2B50D8] shrink-0 mr-1">
                         {isUniversity ? '出题企业：' : '伙伴：'}
                       </span>
                       <span className="truncate">{sc.benchmark}</span>
@@ -493,7 +528,7 @@ export const Slide10ConfirmedScenarios: React.FC = () => {
                   {/* Cropped Upper Engineering Scene Art */}
                   <div
                     className={`shrink-0 rounded border border-[#E2E8F6] bg-[#F2F5FC] overflow-hidden ${
-                      isManufacturing ? 'w-[128px] h-[68px]' : 'w-[92px] h-[52px]'
+                      isManufacturing ? 'w-[128px] h-[68px]' : 'w-[88px] h-[54px]'
                     }`}
                   >
                     <img
@@ -505,107 +540,130 @@ export const Slide10ConfirmedScenarios: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Sub-Scenarios & Hard Engineering Capabilities */}
+                {/* Sub-Scenarios */}
                 {isManufacturing ? (
-                  <div className="mt-1.5 grid grid-cols-3 gap-1.5">
+                  <div className="mt-2 grid grid-cols-3 gap-2">
                     {sc.subScenarios.map((sub) => (
                       <div
                         key={sub.title}
-                        className="bg-white border border-[#DCE5FA] rounded px-2 py-1"
+                        className="bg-white border border-[#DCE5FA] rounded px-2.5 py-1.5"
                       >
-                        <div className="text-[9.5px] font-bold text-[#262E5C] truncate">
+                        <div className={`${isXionganExec ? 'text-[13px]' : 'text-[9.5px]'} font-bold text-[#141D40] truncate`}>
                           {sub.title}
                         </div>
-                        <div className="text-[8.5px] text-slate-600 leading-snug mt-0.5 line-clamp-2">
+                        <div className={`${isXionganExec ? 'text-[11.5px] line-clamp-1' : 'text-[8.5px] line-clamp-2'} text-slate-600 leading-snug mt-0.5`}>
                           {sub.spec}
                         </div>
                       </div>
                     ))}
                   </div>
                 ) : isMultiSub ? (
-                  <div className="mt-1 space-y-0.5">
+                  <div className={`mt-1.5 ${isXionganExec ? 'space-y-1' : 'space-y-0.5'}`}>
                     {sc.subScenarios.map((sub) => (
-                      <div key={sub.title} className="text-[9px] text-slate-700 leading-tight truncate">
-                        <span className="font-bold text-[#262E5C]">{sub.title}：</span>
-                        <span className="text-slate-600">{sub.spec}</span>
+                      <div
+                        key={sub.title}
+                        className={`${isXionganExec ? 'text-[12px]' : 'text-[9px]'} text-slate-700 leading-tight truncate`}
+                      >
+                        <span className="font-bold text-[#141D40]">{sub.title}</span>
+                        {!isXionganExec && <span className="text-slate-600">：{sub.spec}</span>}
                       </div>
                     ))}
                   </div>
                 ) : (
-                  <div className="mt-1">
-                    <div className="text-[9.5px] font-bold text-[#262E5C] truncate">
+                  <div className="mt-1.5">
+                    <div className={`${isXionganExec ? 'text-[13px]' : 'text-[9.5px]'} font-bold text-[#141D40] truncate`}>
                       {sc.subScenarios[0].title}
                     </div>
-                    <div className="text-[9px] text-slate-600 leading-snug mt-0.5 line-clamp-2">
+                    <div
+                      className={`${
+                        isXionganExec ? 'text-[11.5px] line-clamp-1 mt-1' : 'text-[9px] line-clamp-2 mt-0.5'
+                      } text-slate-600 leading-snug`}
+                    >
                       {sc.subScenarios[0].spec}
                     </div>
                   </div>
                 )}
               </div>
 
-              {/* Hardware · Target Roles · Co-Build / Mapping Footer */}
-              <div className="mt-1 pt-1 border-t border-[#E6ECFA] space-y-0.5">
-                <div className="text-[8.5px] text-slate-600 truncate">
-                  <strong className="text-[#323D7A]">本体：</strong>
-                  {sc.hardware}
-                </div>
-                <div className="text-[8.5px] text-slate-600 truncate">
-                  <strong className="text-[#3559E0]">岗位：</strong>
-                  {sc.roles}
-                </div>
-                <div className="flex items-center justify-between gap-2 text-[8.5px] text-slate-600">
-                  <span className="truncate">
-                    <strong className="text-[#E66F33]">
-                      {isUniversity ? '联合研发：' : isXiongan ? '企景共建：' : '重庆：'}
-                    </strong>
-                    {isUniversity
-                      ? sc.universityMapping
-                      : isXiongan
-                        ? sc.enterpriseCoBuild
-                        : sc.chongqingMapping}
+              {/* Footer: Simplified single crisp row for Xiong'an Executive vs full 3-line footer for other editions */}
+              {isXionganExec ? (
+                <div className="mt-1.5 pt-1.5 border-t border-[#E6ECFA] flex items-center justify-between gap-2 text-[11.5px] text-slate-700">
+                  <span className="truncate font-medium">
+                    <strong className="text-[#263166]">本体：</strong>
+                    {sc.hardware}
                   </span>
                   {isManufacturing && (
-                    <span className="shrink-0 font-bold text-[#3559E0] font-mono-num">
-                      {isUniversity ? '详见下页联合研发样板 →' : '详见下页 P11 产线解剖 →'}
+                    <span className="shrink-0 font-bold text-[#2B50D8] font-mono-num">
+                      详见 P11 产线解剖 →
                     </span>
                   )}
                 </div>
-              </div>
+              ) : (
+                <div className="mt-1 pt-1 border-t border-[#E6ECFA] space-y-0.5">
+                  <div className="text-[8.5px] text-slate-600 truncate">
+                    <strong className="text-[#323D7A]">本体：</strong>
+                    {sc.hardware}
+                  </div>
+                  <div className="text-[8.5px] text-slate-600 truncate">
+                    <strong className="text-[#3559E0]">岗位：</strong>
+                    {sc.roles}
+                  </div>
+                  <div className="flex items-center justify-between gap-2 text-[8.5px] text-slate-600">
+                    <span className="truncate">
+                      <strong className="text-[#E66F33]">
+                        {isUniversity ? '联合研发：' : isXiongan ? '三维赋能：' : '重庆：'}
+                      </strong>
+                      {isUniversity ? sc.universityMapping : isXiongan ? sc.enterpriseCoBuild : sc.chongqingMapping}
+                    </span>
+                    {isManufacturing && (
+                      <span className="shrink-0 font-bold text-[#3559E0] font-mono-num">
+                        {isUniversity ? '详见下页联合研发样板 →' : '详见下页 P11 产线解剖 →'}
+                      </span>
+                    )}
+                  </div>
+                </div>
+              )}
             </div>
           );
         })}
       </div>
 
       {/* Bottom Task Book Five Elements + Pilot Rule */}
-      <div className="shrink-0 bg-[#323D7A] text-white rounded px-3.5 py-1.5 flex items-center justify-between gap-3.5">
+      <div className="shrink-0 bg-[#263166] text-white rounded px-4 py-2 flex items-center justify-between gap-3.5">
         <div className="shrink-0 pr-3 border-r border-white/15">
-          <div className="text-[11.5px] font-bold text-[#E66F33]">
+          <div className={`${isXionganExec ? 'text-[14px]' : 'text-[11.5px]'} font-bold text-[#F4935E]`}>
             {isUniversity ? '联合研发真题五要素' : '任务书五要素'}
           </div>
-          <div className="text-[9.5px] text-[#C7D4FF] mt-0.5">
-            {isUniversity ? '打通企业难题与高校科研' : '7大类11子场景标准固化'}
-          </div>
+          {!isXionganExec && (
+            <div className="text-[9.5px] text-[#C7D4FF] mt-0.5">
+              {isUniversity ? '打通企业难题与高校科研' : '7大类11子场景标准固化'}
+            </div>
+          )}
         </div>
 
         <div className="flex-1 grid grid-cols-5 gap-2">
           {fiveElements.map((el) => (
-            <div key={el.idx} className="bg-white/10 rounded px-2 py-1">
-              <div className="text-[10.5px] font-bold text-white">
-                <span className="text-[#7EA2FF] font-mono-num mr-1">{el.idx}</span>
+            <div key={el.idx} className={`bg-white/10 rounded px-2.5 ${isXionganExec ? 'py-1.5 text-center' : 'py-1'}`}>
+              <div className={`${isXionganExec ? 'text-[13px]' : 'text-[10.5px]'} font-bold text-white`}>
+                <span className="text-[#8EB0FF] font-mono-num mr-1">{el.idx}</span>
                 {el.name}
               </div>
-              <div className="text-[9px] text-[#D5DDF8]/85 mt-0.5 truncate">{el.desc}</div>
+              {!isXionganExec && (
+                <div className="text-[9px] text-[#D5DDF8]/85 mt-0.5 truncate">{el.desc}</div>
+              )}
             </div>
           ))}
         </div>
 
         <div className="shrink-0 pl-3 border-l border-white/15 text-right">
-          <div className="text-[10.5px] font-bold text-[#E66F33]">
+          <div className={`${isXionganExec ? 'text-[13px]' : 'text-[10.5px]'} font-bold text-[#F4935E]`}>
             {isUniversity ? '小步快跑先验证' : '试采先跑 3–5 条'}
           </div>
-          <div className="text-[9.5px] text-[#C7D4FF]">
-            {isUniversity ? '跑通基线即立横向课题' : '跑不通先改步骤再放量'}
-          </div>
+          {!isXionganExec && (
+            <div className="text-[9.5px] text-[#C7D4FF]">
+              {isUniversity ? '跑通基线即立横向课题' : '跑不通先改步骤再放量'}
+            </div>
+          )}
         </div>
       </div>
 
@@ -651,59 +709,71 @@ export const Slide10ConfirmedScenarios: React.FC = () => {
  * P11 — Manufacturing Task Book Deep-Dive: Schneider Low-Voltage Discrete Line
  * ========================================================================== */
 export const Slide11SchneiderProductionLine: React.FC = () => {
-  const { isXiongan, isUniversity } = useDeckEdition();
+  const { isXiongan, isXionganExec, isUniversity } = useDeckEdition();
   const [zoomPhoto, setZoomPhoto] = useState(false);
 
   const tasks = [
     {
       no: '任务一',
       title: '产线双路精准上料',
-      mapId: '对应总表 09 · 产线上下料',
-      accentBg: 'bg-[#3559E0]',
-      accentText: 'text-[#3559E0]',
+      mapId: isXionganExec ? '09 · 上下料' : '对应总表 09 · 产线上下料',
+      accentBg: 'bg-[#2B50D8]',
+      accentText: 'text-[#2B50D8]',
       accentBorder: 'border-[#C9D6FF]',
-      steps: [
-        '从原材料货架的零件料盒拿取零件包，精准投送至产线上的红蓝小料盒；',
-        '从货架拿取空包装盒，规范放置到产线后端黄色轨道，完成双路协同上料。',
-      ],
+      steps: isXionganExec
+        ? ['货架抓取零件包 → 投送红蓝小料盒', '抓取空包装盒 → 规范放至黄色轨道']
+        : [
+            '从原材料货架的零件料盒拿取零件包，精准投送至产线上的红蓝小料盒；',
+            '从货架拿取空包装盒，规范放置到产线后端黄色轨道，完成双路协同上料。',
+          ],
       equipment: '原材料货架 · 零件料盒 · 工艺工站A · 零件包/零件A · 空包装箱 · 黄色轨道',
-      criteria: '物料错位自主纠偏 ≤±20mm · 作业高度 0–1.8m 全覆盖 · 适配 Cruzr Y1 / KUAVO 5-W',
+      criteria: isXionganExec
+        ? '视觉自主纠偏 ≤±20mm · 适配轮式双臂'
+        : '物料错位自主纠偏 ≤±20mm · 作业高度 0–1.8m 全覆盖 · 适配 Cruzr Y1 / KUAVO 5-W',
       universityRND: '非结构化货架 ±20mm 视觉自主纠偏与全身协同抓取（适配北交大/北科大视觉与控制课题组）',
     },
     {
       no: '任务二',
       title: '工站 A 精密组装与传送',
-      mapId: '对应总表 10 · 精密装配与测试',
+      mapId: isXionganExec ? '10 · 精密装配' : '对应总表 10 · 精密装配与测试',
       accentBg: 'bg-[#7862E8]',
       accentText: 'text-[#7862E8]',
       accentBorder: 'border-[#D8CCFF]',
-      steps: [
-        '从工艺工站 A 的二层料盒（红色、蓝色小料盒）分别精准拿取零件 A 与零件 B；',
-        '在工作台面完成电气组件装配，组装完成后平稳放置于训练场传送带，输送至工艺工站 B。',
-      ],
+      steps: isXionganExec
+        ? ['从红蓝小料盒分别精准抓取零件 A 与 B', '台面力控精密组装 → 放上传送带送往 B 站']
+        : [
+            '从工艺工站 A 的二层料盒（红色、蓝色小料盒）分别精准拿取零件 A 与零件 B；',
+            '在工作台面完成电气组件装配，组装完成后平稳放置于训练场传送带，输送至工艺工站 B。',
+          ],
       equipment: '工艺工站A · 工艺工站B · 二层红蓝小料盒 · 零件包/零件A/零件B · 产线传送带',
-      criteria: '六维力控超限急停 · 双目视觉定位微小零件 · 装配到位检测回传 MES · 适配 Walker S2 / 精灵G1',
+      criteria: isXionganExec
+        ? '六维力控柔顺插接 · 结果实时回传 MES'
+        : '六维力控超限急停 · 双目视觉定位微小零件 · 装配到位检测回传 MES · 适配 Walker S2 / 精灵G1',
       universityRND: '微小零件双目位姿估计 + 六维力控柔顺插接（直撑 ICRA/IROS 顶会论文与企业横向项目）',
     },
     {
       no: '任务三',
       title: '包装箱搬运与 4×5 码垛',
-      mapId: '对应总表 11 · 料箱拆垛与码垛',
+      mapId: isXionganExec ? '11 · 拆码垛' : '对应总表 11 · 料箱拆垛与码垛',
       accentBg: 'bg-[#E66F33]',
       accentText: 'text-[#E66F33]',
       accentBorder: 'border-[#F5D8C8]',
-      steps: [
-        '从包装箱摆放台识别并双手稳定抓取已完成封装的成品低压电气包装箱；',
-        '自主搬运至栈板钢架区，按 4×5 标准垛型规则整齐码垛，保证垛体稳固不超界。',
-      ],
+      steps: isXionganExec
+        ? ['视觉识别并双手稳定抓取成品电气包装箱', '搬运至栈板钢架区按 4×5 垛型稳态码垛']
+        : [
+            '从包装箱摆放台识别并双手稳定抓取已完成封装的成品低压电气包装箱；',
+            '自主搬运至栈板钢架区，按 4×5 标准垛型规则整齐码垛，保证垛体稳固不超界。',
+          ],
       equipment: '包装箱摆放台 · 成品包装箱 · 标准栈板 · 栈板钢架',
-      criteria: '栈板偏移与料箱歪斜纠偏 · 4×5 层间错缝稳态码垛 · 直连 WMS 回写库存 · 适配 KUAVO 5 / 精灵G1',
+      criteria: isXionganExec
+        ? '4×5 错缝稳态码垛 · 直连 WMS 回写库存'
+        : '栈板偏移与料箱歪斜纠偏 · 4×5 层间错缝稳态码垛 · 直连 WMS 回写库存 · 适配 KUAVO 5 / 精灵G1',
       universityRND: '双臂重载稳态运动规划与错缝码垛策略优化（通过产线 WMS 验收，参研硕博优先录用）',
     },
   ];
 
   return (
-    <div className="h-full flex flex-col justify-between gap-2 relative">
+    <div className="h-full flex flex-col justify-between gap-2.5 relative">
       {/* Top Tier: Real Lighthouse Factory Photo (5 cols) + Discrete Line Process Schematic (7 cols) */}
       <div className="h-[204px] shrink-0 grid grid-cols-12 gap-3">
         {/* Left: Real Industrial Photo */}
@@ -714,34 +784,34 @@ export const Slide11SchneiderProductionLine: React.FC = () => {
             referrerPolicy="no-referrer"
             className="w-full h-full object-cover object-center"
           />
-          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#192040]/92 via-[#192040]/55 to-transparent px-3 pt-6 pb-2">
-            <div className="text-[11px] font-bold text-white leading-tight">
-              世界 500 强断路器灯塔工厂真实产线实拍
+          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#141D40]/95 via-[#141D40]/60 to-transparent px-3.5 pt-6 pb-2.5">
+            <div className={`${isXionganExec ? 'text-[14px]' : 'text-[11px]'} font-bold text-white leading-tight`}>
+              世界 500 强断路器灯塔工厂实拍
             </div>
-            <div className="text-[9.5px] text-[#D5DDF8] mt-0.5 leading-snug">
-              具身轮式双臂执行成品包装箱抓取与码垛 · 原型复刻至训练场 A 区实景工位
+            <div className={`${isXionganExec ? 'text-[11.5px]' : 'text-[9.5px]'} text-[#D5DDF8] mt-0.5 leading-snug`}>
+              {isXionganExec ? '轮式双臂执行码垛 · 1:1 复刻至训练场 A 区' : '具身轮式双臂执行成品包装箱抓取与码垛 · 原型复刻至训练场 A 区实景工位'}
             </div>
           </div>
           <button
             type="button"
             onClick={() => setZoomPhoto(true)}
-            className="no-print absolute top-2 right-2 px-2 py-1 rounded bg-[#192040]/75 hover:bg-[#3559E0] text-white text-[9.5px] font-semibold flex items-center gap-1 transition-colors cursor-pointer"
+            className="no-print absolute top-2 right-2 px-2 py-1 rounded bg-[#192040]/75 hover:bg-[#2B50D8] text-white text-[10px] font-semibold flex items-center gap-1 transition-colors cursor-pointer"
           >
             <Eye className="w-3 h-3" />
             <span>大图</span>
           </button>
         </div>
 
-        {/* Right: Clean Vector Schematic of the Schneider Low-Voltage Discrete Assembly Line */}
+        {/* Right: Clean Vector Schematic */}
         <div className="col-span-7 bg-white border border-[#E2E8F6] rounded px-3 py-2 flex flex-col justify-between overflow-hidden">
           <div className="flex items-center justify-between gap-2 pb-1 border-b border-[#EEF2FA]">
-            <div className="text-[11.5px] font-bold text-[#262E5C]">
-              一条低压电气开关离散装配厂线 · 物理工位与三任务流转示意
+            <div className={`${isXionganExec ? 'text-[14px]' : 'text-[11.5px]'} font-bold text-[#141D40]`}>
+              低压电气离散装配厂线 · 三工站流转示意
             </div>
-            <div className="flex items-center gap-3 text-[9.5px] font-semibold shrink-0">
-              <span className="text-[#3559E0]">━ 任务一 上料</span>
-              <span className="text-[#7862E8]">━ 任务二 组装传送</span>
-              <span className="text-[#E66F33]">━ 任务三 4×5码垛</span>
+            <div className={`flex items-center gap-3 ${isXionganExec ? 'text-[11.5px]' : 'text-[9.5px]'} font-bold shrink-0`}>
+              <span className="text-[#2B50D8]">━ ①上料</span>
+              <span className="text-[#7862E8]">━ ②组装</span>
+              <span className="text-[#E66F33]">━ ③码垛</span>
             </div>
           </div>
 
@@ -963,22 +1033,25 @@ export const Slide11SchneiderProductionLine: React.FC = () => {
             className={`bg-white rounded border ${task.accentBorder} overflow-hidden flex flex-col justify-between min-h-0`}
           >
             <div>
-              {/* Header */}
-              <div className={`${task.accentBg} text-white px-3 py-1.5 flex items-center justify-between gap-2`}>
-                <div className="text-[12px] font-bold truncate">
+              <div className={`${task.accentBg} text-white px-3.5 py-2 flex items-center justify-between gap-2`}>
+                <div className={`${isXionganExec ? 'text-[15px]' : 'text-[12px]'} font-extrabold truncate`}>
                   {task.no} · {task.title}
                 </div>
-                <span className="text-[9px] text-white/90 font-mono-num shrink-0">
+                <span className={`${isXionganExec ? 'text-[11.5px]' : 'text-[9px]'} text-white/90 font-mono-num shrink-0`}>
                   {task.mapId}
                 </span>
               </div>
 
-              {/* Steps */}
-              <div className="p-2 space-y-1">
-                <div className="text-[10px] font-bold text-[#262E5C]">标准实训作业动作</div>
+              <div className={`${isXionganExec ? 'p-3.5 space-y-2' : 'p-2 space-y-1'}`}>
+                {!isXionganExec && <div className="text-[10px] font-bold text-[#262E5C]">标准实训作业动作</div>}
                 {task.steps.map((s, i) => (
-                  <div key={s} className="text-[9.5px] text-slate-700 leading-snug flex items-start gap-1.5">
-                    <span className={`font-mono-num font-bold ${task.accentText} shrink-0`}>
+                  <div
+                    key={s}
+                    className={`${
+                      isXionganExec ? 'text-[13.5px] font-medium text-slate-800' : 'text-[9.5px] text-slate-700'
+                    } leading-snug flex items-start gap-2`}
+                  >
+                    <span className={`font-mono-num font-extrabold ${task.accentText} shrink-0`}>
                       0{i + 1}
                     </span>
                     <span>{s}</span>
@@ -987,15 +1060,16 @@ export const Slide11SchneiderProductionLine: React.FC = () => {
               </div>
             </div>
 
-            {/* Equipment + Acceptance Criteria Footer */}
-            <div className="px-2.5 pb-2 pt-1.5 border-t border-[#EEF2FA] bg-[#FAFBFD] space-y-0.5">
-              <div className="text-[9px] text-slate-600 leading-snug">
-                <strong className="text-[#323D7A]">设备与物料：</strong>
-                {task.equipment}
-              </div>
-              <div className="text-[9px] text-slate-600 leading-snug">
+            <div className={`px-3.5 ${isXionganExec ? 'py-2.5' : 'pb-2 pt-1.5'} border-t border-[#EEF2FA] bg-[#FAFBFD] space-y-0.5`}>
+              {!isXionganExec && (
+                <div className="text-[9px] text-slate-600 leading-snug">
+                  <strong className="text-[#323D7A]">设备与物料：</strong>
+                  {task.equipment}
+                </div>
+              )}
+              <div className={`${isXionganExec ? 'text-[12.5px] font-semibold text-[#141D40]' : 'text-[9px] text-slate-600'} leading-snug`}>
                 <strong className={task.accentText}>
-                  {isUniversity ? '校企联合攻关课题：' : '验收与适配：'}
+                  {isUniversity ? '校企联合攻关课题：' : '验收指标：'}
                 </strong>
                 {isUniversity ? task.universityRND : task.criteria}
               </div>
@@ -1005,17 +1079,19 @@ export const Slide11SchneiderProductionLine: React.FC = () => {
       </div>
 
       {/* Bottom Executive Synthesis Strip */}
-      <div className="shrink-0 bg-[#323D7A] text-white rounded px-3.5 py-2 flex items-center gap-3">
-        <div className="shrink-0 pr-3 border-r border-white/15">
-          <div className="text-[11px] font-bold text-[#E66F33]">
-            {isUniversity ? '校企联合研发 · 三方共赢实证' : '龙头企业「三维赋能」实证'}
+      <div className="shrink-0 bg-[#263166] text-white rounded px-4 py-2.5 flex items-center gap-3.5">
+        <div className="shrink-0 pr-3.5 border-r border-white/15">
+          <div className={`${isXionganExec ? 'text-[14px]' : 'text-[11px]'} font-bold text-[#F4935E]`}>
+            {isUniversity ? '校企联合研发 · 三方共赢实证' : '「三维赋能」实证'}
           </div>
-          <div className="text-[9.5px] text-[#C7D4FF] mt-0.5">
+          <div className={`${isXionganExec ? 'text-[11.5px]' : 'text-[9.5px]'} text-[#C7D4FF] mt-0.5`}>
             {isUniversity
               ? '一条真产线 → 科研×育人×转化'
-              : isXiongan
+              : isXionganExec
                 ? '单条真产线 → 标准化复制'
-                : '真产线直通重庆“33618”'}
+                : isXiongan
+                  ? '单条真产线 → 区域标准化复制'
+                  : '真产线直通重庆“33618”'}
           </div>
         </div>
         {isUniversity ? (
@@ -1040,25 +1116,33 @@ export const Slide11SchneiderProductionLine: React.FC = () => {
             </div>
           </div>
         ) : (
-          <div className="flex-1 grid grid-cols-3 gap-2">
-            <div className="bg-white/10 rounded px-2.5 py-1.5">
-              <div className="text-[10px] font-bold text-[#9FB8FF]">01 场景共建 · 筑牢真景基座</div>
-              <div className="text-[9px] text-white/90 mt-0.5 leading-snug">
-                1:1复刻三工站真实工装与节拍，沉淀 3 门场景课 + 3 组标定数据集
+          <div className="flex-1 grid grid-cols-3 gap-2.5">
+            <div className="bg-white/10 rounded px-3 py-1.5">
+              <div className={`${isXionganExec ? 'text-[13px]' : 'text-[10px]'} font-bold text-[#9FB8FF]`}>
+                01 场景共建 · 真景基座
+              </div>
+              <div className={`${isXionganExec ? 'text-[12px]' : 'text-[9px]'} text-white/90 mt-0.5 leading-snug truncate`}>
+                {isXionganExec ? '1:1 复刻三工站 · 沉淀 3 门课' : '1:1复刻三工站真实工装与节拍，沉淀 3 门场景课 + 3 组标定数据集'}
               </div>
             </div>
-            <div className="bg-white/10 rounded px-2.5 py-1.5">
-              <div className="text-[10px] font-bold text-[#D4C5FF]">02 业务定训 · 锚定双维能力</div>
-              <div className="text-[9px] text-white/90 mt-0.5 leading-snug">
-                产线专家直定视觉/力控/MES 具身指标与 4 类转岗工程师能力标准
+            <div className="bg-white/10 rounded px-3 py-1.5">
+              <div className={`${isXionganExec ? 'text-[13px]' : 'text-[10px]'} font-bold text-[#D4C5FF]`}>
+                02 业务定训 · 双维标准
+              </div>
+              <div className={`${isXionganExec ? 'text-[12px]' : 'text-[9px]'} text-white/90 mt-0.5 leading-snug truncate`}>
+                {isXionganExec ? '产线专家定视觉/力控与岗位标准' : '产线专家直定视觉/力控/MES 具身指标与 4 类转岗工程师能力标准'}
               </div>
             </div>
-            <div className="bg-white/10 rounded px-2.5 py-1.5">
-              <div className="text-[10px] font-bold text-[#FFB088]">03 就业托底 · 贯通产教出口</div>
-              <div className="text-[9px] text-white/90 mt-0.5 leading-snug">
-                {isXiongan
-                  ? '实景考评直认，定向输送至链主工厂与生态集成商产线岗位'
-                  : '实景考评直认，定向输送至重庆汽车、3C 笔电与装备链主产线'}
+            <div className="bg-white/10 rounded px-3 py-1.5">
+              <div className={`${isXionganExec ? 'text-[13px]' : 'text-[10px]'} font-bold text-[#FFB088]`}>
+                03 就业托底 · 产教出口
+              </div>
+              <div className={`${isXionganExec ? 'text-[12px]' : 'text-[9px]'} text-white/90 mt-0.5 leading-snug truncate`}>
+                {isXionganExec
+                  ? '实景考评直认 · 定向输送链主工厂'
+                  : isXiongan
+                    ? '实景考评直认，定向输送至区域汽车、3C 电子与装备链主产线'
+                    : '实景考评直认，定向输送至重庆汽车、3C 笔电与装备链主产线'}
               </div>
             </div>
           </div>
@@ -1106,48 +1190,48 @@ export const Slide11SchneiderProductionLine: React.FC = () => {
  * P11 — Dedicated 6-Layer Twinverse4.0 Architecture (Fully Unfolded for PPT)
  * ========================================================================== */
 export const Slide11TwinverseArchitecture: React.FC = () => {
-  const { isUniversity } = useDeckEdition();
+  const { isXionganExec, isUniversity } = useDeckEdition();
   const subsystems = [
     {
       id: 'robot-data',
       name: '数采平台',
       en: 'Robot-Data',
-      tags: '异构数采 · 质检清洗 · 标注审核',
+      tags: '异构数采 · 质检清洗 · 标注',
       detail: '统一多品牌视频/力控/关节格式，无缝对接 OPC 加密网关与 25% 质检流水线。',
     },
     {
       id: 'robot-me',
       name: '本体控制',
       en: 'Robot ME',
-      tags: 'Dora节点图 · 状态机 · 推理组态',
+      tags: 'Dora节点 · 状态机 · 联锁',
       detail: '低时延数据流编排，支持多形态本体状态机控制、推理部署与急停联锁。',
     },
     {
       id: 'dtstudio',
       name: '设备运维SOP',
       en: 'DTStudio',
-      tags: '三维拆装 · 原理/实操考试',
+      tags: '三维拆装 · 标定排障',
       detail: '三维虚拟拆装、传感器标定排障与考核，直接支撑故障停机压降 -22.5%。',
     },
     {
       id: 'train-mgm',
       name: '模型训练',
       en: 'TrainMgm',
-      tags: 'VLA大模型 · 超参微调 · SwanLab',
+      tags: 'VLA微调 · SwanLab追踪',
       detail: '纳管 OpenPI / PyTorch 栈，支持 ACT/DP/VLA 微调与全程实验追踪。',
     },
     {
       id: 'sim-me',
       name: '仿真平台',
       en: 'SimME2.0',
-      tags: '场景搭建 · 批量评估 · HDF5回放',
+      tags: '2Sim合成 · 批量评估',
       detail: '集成 ManiSkill 引擎，支撑 2Sim 数据合成与策略安全前置批量评估。',
     },
     {
       id: 'class-mgm',
       name: '课程管理',
       en: 'ClassMgm',
-      tags: '排课考勤 · 学情预警 · 结业评价',
+      tags: '56课排课 · 考评证据',
       detail: '承接 56 门课程、50 人班轮转排课、学情预警与 L1–L6 考核证据归档。',
     },
   ];
@@ -1192,13 +1276,13 @@ export const Slide11TwinverseArchitecture: React.FC = () => {
   const infraHardwareCards = [
     {
       label: 'GPU 算力集群',
-      sub: 'RTX5090 主服 + 27 节点',
+      sub: 'RTX5090 + 27 节点',
       src: gpuComputeClusterImg,
       alt: 'GPU 算力集群服务器机柜与 RTX 工作站',
     },
     {
       label: '分布式存储',
-      sub: '160TB 主备模数空间',
+      sub: '160TB 模数空间',
       src: distributedStorageArrayImg,
       alt: '企业级分布式存储阵列机柜',
     },
@@ -1206,22 +1290,21 @@ export const Slide11TwinverseArchitecture: React.FC = () => {
 
   return (
     <div className="h-full flex flex-col justify-between gap-1.5">
-      {/* Layer 0: 多场景与课程融合层（右1·多场景 + 右2·56课程与配套教材） */}
+      {/* Layer 0: 多场景与课程融合层 */}
       <div className="grid grid-cols-12 gap-1.5 items-stretch h-[140px] shrink-0">
         <div className="col-span-2 bg-digitwin-gradient text-white rounded flex flex-col items-center justify-center text-center px-2 py-1.5 leading-tight">
-          <span className="text-[12px] font-bold">多场景与课程融合层</span>
-          <span className="text-[9.5px] text-white/90 mt-1 font-mono-num">
-            7大类11子场景 · 56门课
+          <span className={`${isXionganExec ? 'text-[14.5px]' : 'text-[12px]'} font-bold`}>多场景与课程层</span>
+          <span className={`${isXionganExec ? 'text-[11.5px]' : 'text-[9.5px]'} text-white/95 mt-1 font-mono-num`}>
+            7大类11子 · 56门课
           </span>
         </div>
 
         <div className="col-span-10 bg-[#FFF8F4] border border-[#F5D8C8] rounded p-2 grid grid-cols-12 gap-2.5 overflow-hidden">
-          {/* 右1：多场景 */}
           <div className="col-span-3 flex flex-col justify-between pr-2.5 border-r border-[#F5D8C8] min-w-0">
             <div className="flex items-baseline justify-between gap-1 pb-1 border-b border-[#F5D8C8]/70">
-              <span className="text-[11.5px] font-bold text-[#262E5C]">多场景</span>
-              <span className="text-[9.5px] font-mono-num font-semibold text-[#E66F33]">
-                7大类 · 11子场景
+              <span className={`${isXionganExec ? 'text-[14px]' : 'text-[11.5px]'} font-bold text-[#141D40]`}>多场景</span>
+              <span className={`${isXionganExec ? 'text-[11.5px]' : 'text-[9.5px]'} font-mono-num font-bold text-[#E66F33]`}>
+                7大类 · 11子
               </span>
             </div>
 
@@ -1229,38 +1312,42 @@ export const Slide11TwinverseArchitecture: React.FC = () => {
               {SCENARIO_PILLS.map((sc) => (
                 <div
                   key={sc.name}
-                  className="flex items-center justify-between text-[9.5px] bg-white border border-[#F1DFD3] rounded px-1.5 py-0.5"
+                  className={`flex items-center justify-between ${
+                    isXionganExec ? 'text-[11.5px]' : 'text-[9.5px]'
+                  } bg-white border border-[#F1DFD3] rounded px-1.5 py-0.5`}
                 >
-                  <span className="font-bold text-[#262E5C] truncate">{sc.name}</span>
-                  <span className="text-[8.5px] font-mono-num text-[#3559E0] shrink-0 ml-1">
+                  <span className="font-bold text-[#141D40] truncate">{sc.name}</span>
+                  <span className={`${isXionganExec ? 'text-[10px]' : 'text-[8.5px]'} font-mono-num text-[#2B50D8] shrink-0 ml-1`}>
                     {sc.sub.replace('子场景', '子')}
                   </span>
                 </div>
               ))}
             </div>
 
-            <div className="text-[9px] text-slate-600 truncate">
-              真实产线任务书直挂底座 · 三训共用
-            </div>
+            {!isXionganExec && (
+              <div className="text-[9px] text-slate-600 truncate">
+                真实产线任务书直挂底座 · 三训共用
+              </div>
+            )}
           </div>
 
-          {/* 右2：56课程 + 配套教材 */}
           <div className="col-span-9 flex flex-col justify-between min-w-0">
             <div className="flex items-baseline justify-between gap-2 pb-1 border-b border-[#F5D8C8]/70">
               <div className="flex items-baseline gap-2 min-w-0">
-                <span className="text-[11.5px] font-bold text-[#262E5C] shrink-0">56课程</span>
-                <span className="text-[10px] text-slate-700 truncate">
-                  <strong className="text-[#3559E0] font-mono-num">14</strong>通识 ＋{' '}
-                  <strong className="text-[#3559E0] font-mono-num">24</strong>专业 ＋{' '}
+                <span className={`${isXionganExec ? 'text-[14px]' : 'text-[11.5px]'} font-bold text-[#141D40] shrink-0`}>
+                  56 门课程
+                </span>
+                <span className={`${isXionganExec ? 'text-[12.5px] font-semibold' : 'text-[10px]'} text-slate-700 truncate`}>
+                  <strong className="text-[#2B50D8] font-mono-num">14</strong>通识 ＋{' '}
+                  <strong className="text-[#2B50D8] font-mono-num">24</strong>专业 ＋{' '}
                   <strong className="text-[#E66F33] font-mono-num">18</strong>场景 ＋ 实训教材
                 </span>
               </div>
-              <span className="text-[9.5px] font-semibold text-[#323D7A] shrink-0">
-                {isUniversity ? '原生兼容开源栈 · 科研零阻力上真机' : '配套教材'}
+              <span className={`${isXionganExec ? 'text-[11.5px]' : 'text-[9.5px]'} font-bold text-[#263166] shrink-0`}>
+                {isUniversity ? '原生兼容开源栈 · 科研零阻力上真机' : '配套实训教材'}
               </span>
             </div>
 
-            {/* Readable Textbook Covers */}
             <div className="flex-1 min-h-0 pt-1.5 grid grid-cols-10 gap-1.5 items-center">
               {COURSE_TEXTBOOKS.map((book) => (
                 <div
@@ -1282,7 +1369,7 @@ export const Slide11TwinverseArchitecture: React.FC = () => {
 
       {/* Layer 1: 应用接入层 */}
       <div className="grid grid-cols-12 gap-1.5 items-stretch shrink-0">
-        <div className="col-span-2 bg-[#323D7A] text-white rounded flex items-center justify-center text-[11px] font-bold px-2 py-1.5">
+        <div className={`col-span-2 bg-[#263166] text-white rounded flex items-center justify-center ${isXionganExec ? 'text-[13.5px]' : 'text-[11px]'} font-bold px-2 py-1.5`}>
           应用接入层
         </div>
         <div className="col-span-10 bg-white border border-[#E2E8F6] rounded p-1 grid grid-cols-3 gap-1.5">
@@ -1292,15 +1379,23 @@ export const Slide11TwinverseArchitecture: React.FC = () => {
                 '导师 / 博士后科研工作台（自研算法热插拔与 SwanLab 追踪）',
                 '学生实训与毕设空间（仿真评测、真机烧写与考评）',
               ]
-            : [
-                '管理员工作空间（基地总控与排期）',
-                '讲师 / 助教中心（授课评估与抽检）',
-                '学员 / 操作员中心（实操任务与证据）',
-              ]
+            : isXionganExec
+              ? [
+                  '管理员空间（基地总控与排期）',
+                  '讲师中心（授课评估与抽检）',
+                  '学员中心（实操任务与证据）',
+                ]
+              : [
+                  '管理员工作空间（基地总控与排期）',
+                  '讲师 / 助教中心（授课评估与抽检）',
+                  '学员 / 操作员中心（实操任务与证据）',
+                ]
           ).map((item) => (
             <div
               key={item}
-              className="bg-[#3559E0] text-white rounded py-1.5 px-2 text-center text-[10.5px] font-bold flex items-center justify-center"
+              className={`bg-[#2B50D8] text-white rounded py-1.5 px-2 text-center ${
+                isXionganExec ? 'text-[13px]' : 'text-[10.5px]'
+              } font-bold flex items-center justify-center`}
             >
               {item}
             </div>
@@ -1310,10 +1405,10 @@ export const Slide11TwinverseArchitecture: React.FC = () => {
 
       {/* Layer 2: 六大业务子系统 */}
       <div className="grid grid-cols-12 gap-1.5 items-stretch flex-1 min-h-0 max-h-[120px]">
-        <div className="col-span-2 bg-[#3559E0] text-white rounded flex flex-col items-center justify-center text-[11px] font-bold px-2 text-center leading-tight">
+        <div className={`col-span-2 bg-[#2B50D8] text-white rounded flex flex-col items-center justify-center ${isXionganExec ? 'text-[13.5px]' : 'text-[11px]'} font-bold px-2 text-center leading-tight`}>
           <span>六大业务</span>
           <span>子系统</span>
-          <span className="text-[8.5px] font-normal text-[#C7D4FF] mt-0.5">
+          <span className={`${isXionganExec ? 'text-[10.5px]' : 'text-[8.5px]'} font-normal text-[#D2DFFA] mt-0.5`}>
             {isUniversity ? '科研 · 实训闭环' : '教 · 训 · 考闭环'}
           </span>
         </div>
@@ -1324,21 +1419,31 @@ export const Slide11TwinverseArchitecture: React.FC = () => {
               className="rounded border border-[#C9D6FF] bg-[#F7F9FE] flex flex-col overflow-hidden"
             >
               <div
-                className={`px-1 py-0.5 text-white text-center shrink-0 ${
-                  idx === 0 || idx === 3 ? 'bg-[#323D7A]' : 'bg-[#3559E0]'
+                className={`px-1 ${isXionganExec ? 'py-1.5' : 'py-0.5'} text-white text-center shrink-0 ${
+                  idx === 0 || idx === 3 ? 'bg-[#263166]' : 'bg-[#2B50D8]'
                 }`}
               >
-                <div className="text-[10.5px] font-bold leading-tight">{sub.name}</div>
-                <div className="text-[8px] font-mono-num text-[#C7D4FF] leading-tight">
+                <div className={`${isXionganExec ? 'text-[14px]' : 'text-[10.5px]'} font-extrabold leading-tight`}>
+                  {sub.name}
+                </div>
+                <div className={`${isXionganExec ? 'text-[10.5px] mt-0.5' : 'text-[8px]'} font-mono-num text-[#C7D4FF] leading-tight`}>
                   {sub.en}
                 </div>
               </div>
-              <div className="px-1 py-0.5 bg-white border-b border-[#E6ECFA] text-[8.5px] font-semibold text-[#3559E0] text-center leading-tight shrink-0 truncate">
-                {sub.tags}
-              </div>
-              <div className="flex-1 px-1.5 py-0.5 text-[9px] text-slate-600 leading-snug flex items-center">
-                {sub.detail}
-              </div>
+              {isXionganExec ? (
+                <div className="flex-1 px-2 py-1.5 bg-white text-[12px] font-semibold text-[#141D40] text-center leading-snug flex items-center justify-center">
+                  {sub.tags}
+                </div>
+              ) : (
+                <>
+                  <div className="px-1 py-0.5 bg-white border-b border-[#E6ECFA] text-[8.5px] font-semibold text-[#3559E0] text-center leading-tight shrink-0 truncate">
+                    {sub.tags}
+                  </div>
+                  <div className="flex-1 px-1.5 py-0.5 text-[9px] text-slate-600 leading-snug flex items-center">
+                    {sub.detail}
+                  </div>
+                </>
+              )}
             </div>
           ))}
         </div>
@@ -1346,19 +1451,24 @@ export const Slide11TwinverseArchitecture: React.FC = () => {
 
       {/* Layer 3: 平台支撑层 */}
       <div className="grid grid-cols-12 gap-1.5 items-stretch shrink-0">
-        <div className="col-span-2 bg-[#3A2D8F] text-white rounded flex items-center justify-center text-[11px] font-bold px-2 py-1.5">
+        <div className={`col-span-2 bg-[#3A2D8F] text-white rounded flex items-center justify-center ${isXionganExec ? 'text-[13.5px]' : 'text-[11px]'} font-bold px-2 py-1.5`}>
           平台支撑层
         </div>
         <div className="col-span-10 bg-white border border-[#E2E8F6] rounded p-1 grid grid-cols-4 gap-1.5">
-          {[
-            '统一身份认证（多租户隔离）',
-            '跨应用授权与角色映射',
-            '设备资产与凭证中心（Daemon）',
-            '任务调度与全链路审计',
-          ].map((item) => (
+          {(isXionganExec
+            ? ['统一身份认证 · 多租户', '跨应用授权与角色', '设备资产凭证中心', '任务调度与全审计']
+            : [
+                '统一身份认证（多租户隔离）',
+                '跨应用授权与角色映射',
+                '设备资产与凭证中心（Daemon）',
+                '任务调度与全链路审计',
+              ]
+          ).map((item) => (
             <div
               key={item}
-              className="bg-[#EEF2FF] text-[#262E5C] border border-[#C9D6FF] rounded py-1.5 px-1.5 text-center text-[10px] font-bold flex items-center justify-center"
+              className={`bg-[#EEF2FF] text-[#141D40] border border-[#C9D6FF] rounded py-1.5 px-1.5 text-center ${
+                isXionganExec ? 'text-[12.5px]' : 'text-[10px]'
+              } font-bold flex items-center justify-center`}
             >
               {item}
             </div>
@@ -1368,20 +1478,25 @@ export const Slide11TwinverseArchitecture: React.FC = () => {
 
       {/* Layer 4: 技术与引擎层 */}
       <div className="grid grid-cols-12 gap-1.5 items-stretch shrink-0">
-        <div className="col-span-2 bg-[#7862E8] text-white rounded flex items-center justify-center text-[11px] font-bold px-2 py-1.5">
+        <div className={`col-span-2 bg-[#7862E8] text-white rounded flex items-center justify-center ${isXionganExec ? 'text-[13.5px]' : 'text-[11px]'} font-bold px-2 py-1.5`}>
           技术与引擎层
         </div>
         <div className="col-span-10 bg-white border border-[#E2E8F6] rounded p-1 grid grid-cols-5 gap-1.5">
-          {[
-            'Dora Runtime / ROS 2 / URDF',
-            'ManiSkill 物理仿真引擎',
-            'OpenPI / Wall-OSS / PyTorch',
-            'K8S 容器编排调度',
-            '分布式对象存储',
-          ].map((item) => (
+          {(isXionganExec
+            ? ['Dora / ROS 2 / URDF', 'ManiSkill 物理仿真', 'OpenPI / PyTorch', 'K8S 容器编排调度', '分布式对象存储']
+            : [
+                'Dora Runtime / ROS 2 / URDF',
+                'ManiSkill 物理仿真引擎',
+                'OpenPI / Wall-OSS / PyTorch',
+                'K8S 容器编排调度',
+                '分布式对象存储',
+              ]
+          ).map((item) => (
             <div
               key={item}
-              className="bg-[#F6F4FF] text-[#262E5C] border border-[#D8CCFF] rounded py-1.5 px-1.5 text-center text-[9.5px] font-bold flex items-center justify-center leading-tight"
+              className={`bg-[#F6F4FF] text-[#141D40] border border-[#D8CCFF] rounded py-1.5 px-1.5 text-center ${
+                isXionganExec ? 'text-[12px]' : 'text-[9.5px]'
+              } font-bold flex items-center justify-center leading-tight`}
             >
               {item}
             </div>
@@ -1391,38 +1506,37 @@ export const Slide11TwinverseArchitecture: React.FC = () => {
 
       {/* Layer 5: 基础设施层 */}
       <div className="grid grid-cols-12 gap-1.5 items-stretch shrink-0">
-        <div className="col-span-2 bg-[#22284E] text-white rounded flex items-center justify-center text-[11px] font-bold px-2 py-1.5">
+        <div className={`col-span-2 bg-[#141D40] text-white rounded flex items-center justify-center ${isXionganExec ? 'text-[13.5px]' : 'text-[11px]'} font-bold px-2 py-1.5`}>
           基础设施层
         </div>
         <div className="col-span-10 bg-white border border-[#E2E8F6] rounded p-1 grid grid-cols-12 gap-1.5">
-          <div className="col-span-6 bg-[#323D7A] text-white rounded py-1.5 px-3 flex items-center justify-between gap-2">
+          <div className="col-span-6 bg-[#263166] text-white rounded py-1.5 px-3 flex items-center justify-between gap-2">
             <div className="min-w-0">
-              <div className="text-[10.5px] font-bold truncate">
-                异构具身机器人本体（多品牌 · 全形态 · 48台套集群）
+              <div className={`${isXionganExec ? 'text-[13px]' : 'text-[10.5px]'} font-bold truncate`}>
+                {isXionganExec ? '异构具身机器人集群（多品牌 · 全形态）' : '异构具身机器人本体（多品牌 · 全形态 · 48台套集群）'}
               </div>
-              <div className="text-[8.5px] text-[#B8CAFF] truncate">
-                双足(17) · 轮式(17) · 六轴协作臂(9) · 四足/轮足(3) · UMI/Ego套件(2)
+              <div className={`${isXionganExec ? 'text-[11px]' : 'text-[8.5px]'} text-[#C7D4FF] truncate`}>
+                双足 · 轮式双臂 · 协作臂 · 四足/轮足 · UMI/Ego
               </div>
             </div>
           </div>
-          <div className="col-span-3 bg-[#323D7A] text-white rounded py-1.5 px-2 text-center flex flex-col justify-center">
-            <div className="text-[10.5px] font-bold">GPU 算力集群</div>
-            <div className="text-[8.5px] text-[#B8CAFF]">
-              {isUniversity ? 'RTX5090 主服 + 27节点（824GB显存）' : 'RTX5090 主服 + 27台移动节点'}
+          <div className="col-span-3 bg-[#263166] text-white rounded py-1.5 px-2 text-center flex flex-col justify-center">
+            <div className={`${isXionganExec ? 'text-[13px]' : 'text-[10.5px]'} font-bold`}>GPU 算力集群</div>
+            <div className={`${isXionganExec ? 'text-[11px]' : 'text-[8.5px]'} text-[#C7D4FF]`}>
+              {isUniversity ? 'RTX5090 主服 + 27节点（824GB显存）' : 'RTX5090 + 27台节点'}
             </div>
           </div>
-          <div className="col-span-3 bg-[#323D7A] text-white rounded py-1.5 px-2 text-center flex flex-col justify-center">
-            <div className="text-[10.5px] font-bold">分布式存储</div>
-            <div className="text-[8.5px] text-[#B8CAFF]">
-              {isUniversity ? '160TB 高校多租户科研数据池' : '160TB 主备模数空间 + 密文池'}
+          <div className="col-span-3 bg-[#263166] text-white rounded py-1.5 px-2 text-center flex flex-col justify-center">
+            <div className={`${isXionganExec ? 'text-[13px]' : 'text-[10.5px]'} font-bold`}>分布式存储</div>
+            <div className={`${isXionganExec ? 'text-[11px]' : 'text-[8.5px]'} text-[#C7D4FF]`}>
+              {isUniversity ? '160TB 高校多租户科研数据池' : '160TB 主备模数空间'}
             </div>
           </div>
         </div>
       </div>
 
-      {/* Bottom Connected Physical Base Strip: Multi-Morphology Robots + GPU Compute + Distributed Storage */}
+      {/* Bottom Connected Physical Base Strip */}
       <div className="shrink-0 grid grid-cols-12 gap-1.5 -mt-1">
-        {/* Left 8 Cols: Multi-Morphology Embodied Robot Fleet */}
         <div className="col-span-8 flex flex-col items-center">
           <svg
             viewBox="0 0 220 16"
@@ -1445,10 +1559,10 @@ export const Slide11TwinverseArchitecture: React.FC = () => {
             {bottomFleetGroups.map((grp) => (
               <div key={grp.label} className="h-full flex items-center justify-between gap-1 px-1.5 min-w-0">
                 <div className="shrink-0">
-                  <div className="text-[10.5px] font-bold text-[#262E5C] leading-tight">
+                  <div className={`${isXionganExec ? 'text-[12px]' : 'text-[10.5px]'} font-bold text-[#141D40] leading-tight`}>
                     {grp.label}
                   </div>
-                  <div className="text-[8px] text-slate-500 mt-0.5 leading-tight">
+                  <div className={`${isXionganExec ? 'text-[9.5px]' : 'text-[8px]'} text-slate-500 mt-0.5 leading-tight`}>
                     {grp.sub}
                   </div>
                 </div>
@@ -1525,36 +1639,38 @@ export const Slide11TwinverseArchitecture: React.FC = () => {
  * P12 — Standalone 56-Course System & 10 Published Textbook Covers Showcase
  * ========================================================================== */
 export const Slide12CourseTextbooks: React.FC = () => {
-  const { isXiongan, isUniversity } = useDeckEdition();
+  const { isXiongan, isXionganExec, isUniversity } = useDeckEdition();
   const [inspectBook, setInspectBook] = useState<CourseTextbookItem | null>(null);
 
   return (
     <div className="h-full flex flex-col justify-between gap-2.5 relative">
       {/* Top 56-Course Structure Bar */}
-      <div className="flex items-center justify-between gap-3 bg-[#F7F9FE] border border-[#E2E8F6] rounded px-3.5 py-2 shrink-0">
-        <div className="flex items-center gap-3 text-[11.5px]">
-          <span className="font-bold text-[#262E5C]">
-            56 门分层课程体系 ＝ <span className="text-[#3559E0] font-mono-num">14</span> 通识 ＋{' '}
-            <span className="text-[#3559E0] font-mono-num">24</span> 专业 ＋{' '}
+      <div className="flex items-center justify-between gap-3 bg-[#F7F9FE] border border-[#E2E8F6] rounded px-4 py-2 shrink-0">
+        <div className={`flex items-center gap-3 ${isXionganExec ? 'text-[14.5px]' : 'text-[11.5px]'}`}>
+          <span className="font-bold text-[#141D40]">
+            56 门分层课程 ＝ <span className="text-[#2B50D8] font-mono-num">14</span> 通识 ＋{' '}
+            <span className="text-[#2B50D8] font-mono-num">24</span> 专业 ＋{' '}
             <span className="text-[#E66F33] font-mono-num">18</span> 场景
           </span>
           <span className="text-slate-300">|</span>
-          <span className="text-[11px] font-semibold text-[#7862E8]">7大类 · 11子场景</span>
+          <span className={`${isXionganExec ? 'text-[13.5px]' : 'text-[11px]'} font-bold text-[#7862E8]`}>
+            7大类 · 11子场景
+          </span>
         </div>
 
-        <span className="text-[11px] font-semibold text-[#323D7A] shrink-0">
-          {isUniversity ? '开箱嵌入培养方案 · 支持校企联编规划教材' : '实训系列教材 · 开箱即教'}
+        <span className={`${isXionganExec ? 'text-[13.5px]' : 'text-[11px]'} font-bold text-[#263166] shrink-0`}>
+          {isUniversity ? '开箱嵌入培养方案 · 支持校企联编规划教材' : '配套实训教材 · 开箱即教'}
         </span>
       </div>
 
-      {/* Spacious 5x2 Native-Aspect Book Cover Grid (All 10 Textbooks Visible!) */}
+      {/* Spacious 5x2 Native-Aspect Book Cover Grid */}
       <div className="flex-1 min-h-0 grid grid-cols-5 grid-rows-2 gap-2.5">
         {COURSE_TEXTBOOKS.map((book) => (
           <button
             key={book.id}
             type="button"
             onClick={() => setInspectBook(book)}
-            className="group bg-white border border-[#E2E8F6] hover:border-[#3559E0] rounded-lg overflow-hidden flex flex-col text-left transition-all cursor-pointer min-h-0"
+            className="group bg-white border border-[#E2E8F6] hover:border-[#2B50D8] rounded-lg overflow-hidden flex flex-col text-left transition-all cursor-pointer min-h-0"
           >
             <div className="flex-1 min-h-0 relative bg-[#F7F9FE] p-1.5 flex items-center justify-center overflow-hidden">
               <img
@@ -1564,22 +1680,26 @@ export const Slide12CourseTextbooks: React.FC = () => {
                 className="max-w-full max-h-full object-contain rounded-[2px] shadow-xs transition-transform duration-200 group-hover:scale-105"
               />
               <span
-                className={`absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded text-[8.5px] font-bold ${
+                className={`absolute top-1.5 left-1.5 px-2 py-0.5 rounded ${
+                  isXionganExec ? 'text-[10.5px]' : 'text-[8.5px]'
+                } font-bold ${
                   book.track === 'core'
-                    ? 'bg-[#3559E0] text-white'
+                    ? 'bg-[#2B50D8] text-white'
                     : 'bg-[#E66F33] text-white'
                 }`}
               >
                 {book.trackLabel}
               </span>
-              <span className="no-print absolute top-1.5 right-1.5 opacity-0 group-hover:opacity-100 transition-opacity p-1 rounded bg-[#323D7A] text-white">
+              <span className="no-print absolute top-1.5 right-1.5 opacity-0 group-hover:opacity-100 transition-opacity p-1 rounded bg-[#263166] text-white">
                 <Eye className="w-3 h-3" />
               </span>
             </div>
 
             <div className="shrink-0 bg-white border-t border-[#E6ECFA] px-2.5 py-1.5">
-              <div className="text-[11px] font-bold text-[#262E5C] truncate">{book.title}</div>
-              <div className="text-[9.5px] text-[#3559E0] font-medium truncate mt-0.5">
+              <div className={`${isXionganExec ? 'text-[13.5px]' : 'text-[11px]'} font-extrabold text-[#141D40] truncate`}>
+                {book.title}
+              </div>
+              <div className={`${isXionganExec ? 'text-[11.5px]' : 'text-[9.5px]'} text-[#2B50D8] font-medium truncate mt-0.5`}>
                 {isUniversity ? book.universityFit : isXiongan ? book.generalFit : book.chongqingFit}
               </div>
             </div>
@@ -1588,19 +1708,25 @@ export const Slide12CourseTextbooks: React.FC = () => {
       </div>
 
       {/* Bottom Pedagogical Alignment Bar */}
-      <div className="shrink-0 bg-[#323D7A] text-white rounded px-4 py-2 flex items-center justify-between gap-4">
-        <div className="flex items-center gap-2 text-[11px]">
-          <BookOpen className="w-4 h-4 text-[#E66F33] shrink-0" />
+      <div className="shrink-0 bg-[#263166] text-white rounded px-4 py-2.5 flex items-center justify-between gap-4">
+        <div className={`flex items-center gap-2.5 ${isXionganExec ? 'text-[13.5px]' : 'text-[11px]'}`}>
+          <BookOpen className="w-4 h-4 text-[#F4935E] shrink-0" />
           {isUniversity ? (
             <span>
               <strong className="text-[#E66F33]">对高校教研的三大直接价值：</strong>
               ① 开箱补齐具身新专业课程与真机实验包；② 联合四校教授修订出版“十五五”规划教材与申报一流课程；③ 直供毕业设计工业真题库与国赛/白名单赛事辅导。
             </span>
+          ) : isXionganExec ? (
+            <span>
+              <strong className="text-[#F4935E]">同课三训 · 开箱即教：</strong>
+              56 门课程与配套教材直挂 ClassMgm 引擎，实操即产技能与定版数据，院校与实训中心拎包开课
+            </span>
           ) : (
             <span>
               <strong className="text-[#E66F33]">同一门场景任务课 · 三训共用：</strong>
-              实训系列教材与 56 门课程直接挂载至 ClassMgm 与任务书引擎，学员实操即产出真机技能与定版数据，
-              {isXiongan ? '合作高校/职院与区域实训中心开箱即教。' : '重庆高校/职院开箱即教。'}
+              {isXiongan
+                ? '实训系列教材与 56 门课程直接挂载至 ClassMgm 与任务书引擎，学员实操即产出真机技能与定版数据，区域高校/职院开箱即教。'
+                : '实训系列教材与 56 门课程直接挂载至 ClassMgm 与任务书引擎，学员实操即产出真机技能与定版数据，重庆高校/职院开箱即教。'}
             </span>
           )}
         </div>
@@ -1686,7 +1812,7 @@ export const Slide12CourseTextbooks: React.FC = () => {
  * P13 — Standalone 48-Robot Heterogeneous Embodied Fleet Gallery (10 Models)
  * ========================================================================== */
 export const Slide13RobotFleet: React.FC = () => {
-  const { isXiongan, isUniversity } = useDeckEdition();
+  const { isXiongan, isXionganExec, isUniversity } = useDeckEdition();
   const [inspectRobot, setInspectRobot] = useState<RobotHardwareItem | null>(null);
   const [inspectAngle, setInspectAngle] = useState<'primary' | 'secondary'>('primary');
 
@@ -1698,30 +1824,30 @@ export const Slide13RobotFleet: React.FC = () => {
   return (
     <div className="h-full flex flex-col justify-between gap-2.5 relative">
       {/* Top Heterogeneous Fleet Category Bar */}
-      <div className="flex items-center justify-between gap-3 bg-[#F7F9FE] border border-[#E2E8F6] rounded px-3.5 py-2 shrink-0">
-        <div className="flex items-center gap-2.5 text-[11px]">
-          <span className="font-bold text-[#262E5C]">全形态异构集群覆盖：</span>
-          <span className="px-2.5 py-0.5 rounded bg-[#3559E0] text-white font-semibold">双足人形</span>
-          <span className="px-2.5 py-0.5 rounded bg-[#7862E8] text-white font-semibold">轮式双臂</span>
-          <span className="px-2.5 py-0.5 rounded bg-[#323D7A] text-white font-semibold">协作机械臂</span>
-          <span className="px-2.5 py-0.5 rounded bg-[#E66F33] text-white font-semibold">四足/轮足</span>
-          <span className="px-2.5 py-0.5 rounded bg-white border border-[#E2E8F6] text-[#262E5C] font-semibold">
-            UMI/Ego 数采套件
+      <div className="flex items-center justify-between gap-3 bg-[#F7F9FE] border border-[#E2E8F6] rounded px-4 py-2 shrink-0">
+        <div className={`flex items-center gap-2.5 ${isXionganExec ? 'text-[13px]' : 'text-[11px]'}`}>
+          <span className="font-bold text-[#141D40]">全形态覆盖：</span>
+          <span className="px-2.5 py-0.5 rounded bg-[#2B50D8] text-white font-bold">双足人形</span>
+          <span className="px-2.5 py-0.5 rounded bg-[#7862E8] text-white font-bold">轮式双臂</span>
+          <span className="px-2.5 py-0.5 rounded bg-[#263166] text-white font-bold">协作机械臂</span>
+          <span className="px-2.5 py-0.5 rounded bg-[#E66F33] text-white font-bold">四足/轮足</span>
+          <span className="px-2.5 py-0.5 rounded bg-white border border-[#E2E8F6] text-[#141D40] font-bold">
+            UMI/Ego 套件
           </span>
         </div>
-        <span className="text-[11px] font-bold text-[#E66F33] shrink-0">
+        <span className={`${isXionganExec ? 'text-[13.5px]' : 'text-[11px]'} font-extrabold text-[#E66F33] shrink-0`}>
           {isUniversity ? '高校零采购经费 · 破解单一机型科研瓶颈' : '跨品牌开放中立 · 不绑定单一厂商'}
         </span>
       </div>
 
-      {/* Spacious 5x2 Clean Studio Robot Gallery (Zero Distortion with object-contain) */}
+      {/* Spacious 5x2 Clean Studio Robot Gallery */}
       <div className="flex-1 min-h-0 grid grid-cols-5 grid-rows-2 gap-2.5">
         {ROBOT_FLEET_MODELS.map((robot) => (
           <button
             key={robot.id}
             type="button"
             onClick={() => openRobotModal(robot)}
-            className="group bg-white border border-[#E2E8F6] hover:border-[#3559E0] rounded-lg overflow-hidden flex flex-col text-left transition-all cursor-pointer min-h-0"
+            className="group bg-white border border-[#E2E8F6] hover:border-[#2B50D8] rounded-lg overflow-hidden flex flex-col text-left transition-all cursor-pointer min-h-0"
           >
             <div
               className={`flex-1 min-h-0 relative flex items-center justify-center p-2 overflow-hidden ${
@@ -1735,9 +1861,11 @@ export const Slide13RobotFleet: React.FC = () => {
                 className="max-w-full max-h-full object-contain transition-transform duration-200 group-hover:scale-105"
               />
               <span
-                className={`absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded text-[8.5px] font-bold ${
+                className={`absolute top-1.5 left-1.5 px-2 py-0.5 rounded ${
+                  isXionganExec ? 'text-[10.5px]' : 'text-[8.5px]'
+                } font-bold ${
                   robot.category === 'bipedal'
-                    ? 'bg-[#3559E0] text-white'
+                    ? 'bg-[#2B50D8] text-white'
                     : robot.category === 'wheeled'
                       ? 'bg-[#7862E8] text-white'
                       : 'bg-[#E66F33] text-white'
@@ -1745,19 +1873,17 @@ export const Slide13RobotFleet: React.FC = () => {
               >
                 {robot.categoryLabel}
               </span>
-              <span className="no-print absolute top-1.5 right-1.5 opacity-0 group-hover:opacity-100 transition-opacity p-1 rounded bg-[#323D7A] text-white">
+              <span className="no-print absolute top-1.5 right-1.5 opacity-0 group-hover:opacity-100 transition-opacity p-1 rounded bg-[#263166] text-white">
                 <Eye className="w-3 h-3" />
               </span>
             </div>
 
             <div className="shrink-0 bg-[#F7F9FE] border-t border-[#E6ECFA] px-2.5 py-1.5">
-              <div className="flex items-baseline justify-between gap-1">
-                <span className="text-[11px] font-bold text-[#262E5C] truncate">
-                  {robot.brand} · {robot.model}
-                </span>
+              <div className={`${isXionganExec ? 'text-[13.5px]' : 'text-[11px]'} font-extrabold text-[#141D40] truncate`}>
+                {robot.brand} · {robot.model}
               </div>
-              <div className="text-[9.5px] text-slate-600 truncate mt-0.5">
-                {isUniversity ? robot.universityFit : isXiongan ? robot.generalFit : robot.chongqingFit}
+              <div className={`${isXionganExec ? 'text-[11.5px]' : 'text-[9.5px]'} text-slate-600 font-medium truncate mt-0.5`}>
+                {isUniversity ? robot.universityFit : isXionganExec ? robot.scenarios : isXiongan ? robot.generalFit : robot.chongqingFit}
               </div>
             </div>
           </button>
@@ -1765,26 +1891,30 @@ export const Slide13RobotFleet: React.FC = () => {
       </div>
 
       {/* Bottom Neutral Architecture Anchor */}
-      <div className="shrink-0 bg-[#323D7A] text-white rounded px-4 py-2 flex items-center justify-between gap-4">
-        <div className="flex items-center gap-2 text-[11px]">
-          <ShieldCheck className="w-4 h-4 text-[#E66F33] shrink-0" />
+      <div className="shrink-0 bg-[#263166] text-white rounded px-4 py-2.5 flex items-center justify-between gap-4">
+        <div className={`flex items-center gap-2.5 ${isXionganExec ? 'text-[13.5px]' : 'text-[11px]'}`}>
+          <ShieldCheck className="w-4 h-4 text-[#F4935E] shrink-0" />
           {isUniversity ? (
             <span>
               <strong className="text-[#E66F33]">对高校科研与学科的三大吸引力：</strong>
               ① 省去千万级采购与维保负担；② 一次性提供稀缺的“跨本体泛化（Cross-Embodiment）”顶会实验集群；③ 强力背书重点实验室与国家重大专项申报。
             </span>
+          ) : isXionganExec ? (
+            <span>
+              <strong className="text-[#F4935E]">开放中立底座：</strong>
+              全面兼容优必选、乐聚、智元、自变量、云深处及协作臂，支持新机型即插即用
+            </span>
           ) : (
             <span>
               <strong className="text-[#E66F33]">开放中立的跨本体底座：</strong>
-              全面兼容优必选、乐聚、智元、自变量、云深处及睿尔曼力控臂，
               {isXiongan
-                ? '支持各区域及行业机器人生态新机型即插即用接入。'
-                : '支持重庆本地及成渝机器人生态新机型即插即用接入。'}
+                ? '全面兼容优必选、乐聚、智元、自变量、云深处及睿尔曼力控臂，支持区域机器人生态新机型即插即用接入。'
+                : '全面兼容优必选、乐聚、智元、自变量、云深处及睿尔曼力控臂，支持重庆本地及成渝机器人生态新机型即插即用接入。'}
             </span>
           )}
         </div>
-        <span className="shrink-0 text-[10px] font-mono-num text-[#B8CAFF]">
-          5大品牌 · 10款主力机型实拍
+        <span className={`shrink-0 ${isXionganExec ? 'text-[12.5px] font-bold' : 'text-[10px]'} font-mono-num text-[#B8CAFF]`}>
+          5大品牌 · 10款主力机型
         </span>
       </div>
 

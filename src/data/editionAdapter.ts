@@ -22,6 +22,15 @@ export const EDITION_META: Record<
     docTitle: '具身智能训练场建设方案（雄安标准版 V3.2）',
     docSubject: '雄安示范 → 区域复制 · 具身智能训练场标准建设与运营方案 V3.2',
   },
+  'xiongan-exec': {
+    name: '雄安精简版 V3.3（高管速览）',
+    shortBadge: '雄安精简版 V3.3',
+    headerTitle: '具身智能训练场',
+    footerWatermark: '具身智能训练场 · 雄安示范 → 区域复制（精简版）',
+    fileBaseName: '具身智能训练场建设方案_雄安精简版_V3.3',
+    docTitle: '具身智能训练场建设方案（雄安精简版 V3.3）',
+    docSubject: '雄安示范 → 区域复制 · 具身智能训练场高管速览大字精简汇报方案 V3.3',
+  },
   chongqing: {
     name: '重庆专版 V3.2',
     shortBadge: '重庆专版 V3.2',
@@ -296,6 +305,89 @@ export function getChaptersForEdition(edition: DeckEdition): ChapterMeta[] {
   );
 }
 
+const XIONGAN_EXEC_OVERRIDES: Partial<Record<number, Partial<SlideMeta>>> = {
+  1: {
+    title: '具身智能训练场标准建设与运营方案',
+    takeaway: '训人 · 训机器 · 训模型 ｜ 育人 · 留人 · 服产 · 聚产',
+  },
+  2: {
+    title: '缺人、缺数据、缺场景——训练场成国家刚需基建',
+    takeaway: '国家战略同向叠加，实景训练场破局“缺人 · 缺数 · 缺景”三大瓶颈',
+  },
+  3: {
+    title: '雄安“三叉戟”协同范式——四步跑通聚产闭环',
+    takeaway: '研究院+创训基地+OPC社区协同，先育人留人、再服务链主、反向聚产',
+  },
+  4: {
+    title: '雄安旗舰训练场已投运——全链路实证可现场核验',
+    takeaway: '7万㎡基地、1000㎡实景与多形态本体已投运，日采3.2h、合格率96.7%',
+  },
+  5: {
+    title: '1000㎡创训中心实测布局——双区联动 · 27台算力落位',
+    takeaway: '左实景测训10台 + 右基础实训17台全移动算力，支持区域模块化复刻',
+  },
+  6: {
+    title: '一套“一次执行、三份成果”的标准化生产系统',
+    takeaway: '一次真机任务同步产出“上岗人才 + 稳定机器人 + 可信数据集/模型”',
+  },
+  7: {
+    title: 'T型人才模型 × 三层金字塔课程——重塑供给标准',
+    takeaway: '横向筑基 + 纵向三专精，楼上25室学原理、楼下1000㎡做真机实训',
+  },
+  8: {
+    title: '“岗-课-赛-证”四位一体——6工位轮转与双部委认证',
+    takeaway: '先理论后实训再验收、安全一票否决，国证+企证+赛证直通产线就业',
+  },
+  9: {
+    title: 'L1–L6能力坐标 × 三类培养班 × “1+1”区域辐射',
+    takeaway: '80%仿真+20%真机降损耗，“1+1”轻资产联动院校辐射区域招生',
+  },
+  10: {
+    title: '龙头企业「三维赋能」——7大类11子真实工业场景',
+    takeaway: '场景共建保真景、业务定训定标准、就业托底稳出口，7大行业全落位',
+  },
+  11: {
+    title: '世界500强产线解剖：低压电气装配“三工站”实训',
+    takeaway: '1:1复刻施耐德三工站真产线，企业专家定标准、链主工厂直通就业',
+  },
+  12: {
+    title: 'Twinverse4.0 六层融合技术架构——中立开放全栈纳管',
+    takeaway: '顶层挂7大场景56门课，中层6大自研子系统，底层纳管多品牌异构本体',
+  },
+  13: {
+    title: '56门分层课程 × 10本实训教材——同课三训开箱即教',
+    takeaway: '14通识 + 24专业 + 18场景课配套全套教材，训人、训机、产数同课共用',
+  },
+  14: {
+    title: '全形态异构本体集群——5大厂商中立纳管按需选配',
+    takeaway: '双足、轮式双臂、四足/轮足统一接入开放底座，不绑定单一硬件厂商',
+  },
+  15: {
+    title: '三源成集 × 虚实融合——三大工具链贯通7态质控',
+    takeaway: '三源真机+2Sim合成降本60%，单向7态质控与四版本强绑定确保可复现',
+  },
+  16: {
+    title: '采集即加密、平台不见明文——OPC数据可信底座',
+    takeaway: '一客一UKey近源加密、密文核验、水印受控加工与用途分开审批闭环',
+  },
+  17: {
+    title: '三环自转飞轮 × 分层商业产品——跑通可持续造血',
+    takeaway: '基础班稳现金流 + 精英班促OPC孵化 + 定制班签产线订单，长效自造血',
+  },
+  18: {
+    title: '实战交付见证——雄安旗舰、500强产线与300+高校',
+    takeaway: '央视网报道旗舰场 + 500强灯塔产线 + 300+院校积淀，成熟交付可验证',
+  },
+  19: {
+    title: '雄安样板 → 区域复制：五大模块映射与三阶段路线',
+    takeaway: '一期90天快建投运、二期育人服产自造血、三期跨区标准与数据互联',
+  },
+  20: {
+    title: '以雄安成熟标准，共建具身智能区域示范标杆',
+    takeaway: '三步先行：定载体选址、签首批龙头三维共建、筹建区域产教联盟',
+  },
+};
+
 export function getSlidesForEdition(edition: DeckEdition): SlideMeta[] {
   if (edition === 'chongqing') {
     return SLIDES.map((slide, idx) => ({ ...slide, displayNumber: idx + 1 }));
@@ -312,8 +404,24 @@ export function getSlidesForEdition(edition: DeckEdition): SlideMeta[] {
       };
     });
   }
+  if (edition === 'xiongan-exec') {
+    return SLIDES.map((slide, idx) => {
+      const patch = XIONGAN_SLIDE_OVERRIDES[slide.id];
+      const execPatch = XIONGAN_EXEC_OVERRIDES[slide.id];
+      return {
+        ...slide,
+        ...(patch ?? {}),
+        ...(execPatch ?? {}),
+        displayNumber: idx + 1,
+      };
+    });
+  }
   return SLIDES.map((slide, idx) => {
     const patch = XIONGAN_SLIDE_OVERRIDES[slide.id];
-    return patch ? { ...slide, ...patch, displayNumber: idx + 1 } : { ...slide, displayNumber: idx + 1 };
+    return {
+      ...slide,
+      ...(patch ?? {}),
+      displayNumber: idx + 1,
+    };
   });
 }

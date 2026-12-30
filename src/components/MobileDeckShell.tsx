@@ -50,11 +50,20 @@ const EDITION_CARDS: Array<{
   {
     key: 'xiongan',
     title: '雄安标准版 V3.2',
-    styleTag: '精密工程蓝图风',
+    styleTag: '精密工程蓝图风 · 完整详尽版',
     pages: 20,
-    subtitle: '雄安旗舰示范基地与区域标准化复制建设方案，面向各省市政府与产业园区汇报。',
+    subtitle: '雄安旗舰示范基地与区域标准化复制完整版，面向各省市政府与产业园区深度汇报。',
     accent: '#2B50D8',
     cardClass: 'bg-white border-[#D9E1EE]',
+  },
+  {
+    key: 'xiongan-exec',
+    title: '雄安精简版 V3.3',
+    styleTag: '高管速览大字风 · 后排清晰版',
+    pages: 20,
+    subtitle: '专为大会场后排阅读与 10 秒速览提炼的雄安精简汇报版，字号放大、重点直出。',
+    accent: '#E66F33',
+    cardClass: 'bg-white border-[#F2CEB8]',
   },
   {
     key: 'chongqing',
@@ -207,7 +216,12 @@ export const MobileDeckShell: React.FC<MobileDeckShellProps> = ({
   };
 
   const feedbackCountByEdition = useMemo(() => {
-    const map: Record<DeckEdition, number> = { xiongan: 0, chongqing: 0, university: 0 };
+    const map: Record<DeckEdition, number> = {
+      xiongan: 0,
+      'xiongan-exec': 0,
+      chongqing: 0,
+      university: 0,
+    };
     for (const item of entries) {
       map[item.edition] = (map[item.edition] ?? 0) + 1;
     }
@@ -270,7 +284,7 @@ export const MobileDeckShell: React.FC<MobileDeckShellProps> = ({
           <div className="space-y-1">
             <h1 className="text-lg font-bold text-[#1B2446]">选择汇报方案 · 手机横屏快览</h1>
             <p className="text-xs text-slate-500 leading-relaxed">
-              三套方案保持孪数企业主色调并采用差异化视觉风格，点击立即横屏播放，支持划屏与按键切页。
+              四套方案保持孪数企业主色调并采用差异化视觉风格，点击立即横屏播放，支持划屏与按键切页。
             </p>
           </div>
 

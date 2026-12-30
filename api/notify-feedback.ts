@@ -1,7 +1,7 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import nodemailer from 'nodemailer';
 
-type DeckEdition = 'xiongan' | 'chongqing' | 'university';
+type DeckEdition = 'xiongan' | 'xiongan-exec' | 'chongqing' | 'university';
 
 interface NotifyFeedbackItem {
   id?: string;
@@ -30,9 +30,10 @@ interface VercelResponse extends ServerResponse {
   json?: (payload: unknown) => void;
 }
 
-const VALID_EDITIONS = new Set<DeckEdition>(['xiongan', 'chongqing', 'university']);
+const VALID_EDITIONS = new Set<DeckEdition>(['xiongan', 'xiongan-exec', 'chongqing', 'university']);
 const EDITION_LABELS: Record<DeckEdition, string> = {
   xiongan: '雄安标准版 V3.2',
+  'xiongan-exec': '雄安精简版 V3.3',
   chongqing: '重庆专版 V3.2',
   university: '雄安高校版 V1.1',
 };
